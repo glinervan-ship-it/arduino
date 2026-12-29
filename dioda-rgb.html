@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programowanie mikrokontrolerów SP58 - Dioda RGB</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="dioda-rgb">
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu główne">
+      <a class="sidebar-brand" href="index.html">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/>
+            <path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/>
+          </svg>
+        </div>
+        <span class="brand-text">Programowanie mikrokontrolerów SP58</span>
+      </a>
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Strona główna</span></a></li>
+          <li><a class="nav-link" href="parking-helikopterow.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span>Parking helikopterów</span></a></li>
+          <li><a class="nav-link" href="czujnik-ds18b20.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg><span>Czujnik DS18B20</span></a></li>
+          <li><a class="nav-link" href="edison-v3.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg><span>Edison V3</span></a></li>
+          <li><a class="nav-link" href="sygnalizacja-swietlna.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg><span>Sygnalizacja świetlna</span></a></li>
+          <li><a class="nav-link active" href="dioda-rgb.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Dioda RGB</span></a></li>
+          <li><a class="nav-link" href="listwa-led-8xws2812.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="6" cy="12" r="1"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg><span>Listwa LED 8xWS2812</span></a></li>
+          <li><a class="nav-link" href="fotorezystor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Fotorezystor</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Pokaż pasek boczny" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-site">Programowanie mikrokontrolerów SP58</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-current">Dioda RGB</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="search-trigger" id="searchTrigger" aria-label="Otwórz pasek wyszukiwania">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Szukaj...</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Zmień motyw"></button>
+        </div>
+      </header>
+
+      <section class="page-hero">
+        <div class="hero-inner">
+          <div class="hero-badge"><span class="hero-dot" aria-hidden="true"></span><span>Programowanie mikrokontrolerów SP58</span></div>
+          <h1>Dioda RGB</h1>
+        </div>
+      </section>
+
+      <main class="content-layout">
+        <article class="article-content">
+          
+<section class="content-card" id="teoria" data-toc="Budowa i model RGB">
+  <h3>1. Budowa i rodzaje</h3>
+  <ul>
+    <li><strong>Wspólna Katoda (Twoja wersja):</strong> Wszystkie trzy diody mają jeden wspólny &quot;minus&quot; (najdłuższą nóżkę), który podpinamy do <strong>GND</strong>. Aby zapalić kolor, na pozostałe nóżki podajemy napięcie (stan wysoki).</li>
+    <li><strong>Wspólna Anoda:</strong> Wszystkie trzy diody mają wspólny &quot;plus&quot;, który podpinamy do <strong>5V</strong>.</li>
+  </ul>
+
+  <h3>2. Model barw RGB</h3>
+  <p>Dioda działa w oparciu o <strong>syntezę addytywną</strong>:</p>
+  <ul>
+    <li>Czerwony + Zielony = <strong>Żółty</strong></li>
+    <li>Czerwony + Niebieski = <strong>Magneta (Fioletowy)</strong></li>
+    <li>Zielony + Niebieski = <strong>Cyjan (Błękitny)</strong></li>
+    <li>Czerwony + Zielony + Niebieski = <strong>Biały</strong></li>
+  </ul>
+
+  <h3>3. Sterowanie (PWM)</h3>
+  <p>Aby uzyskać kolory pośrednie (np. pomarańczowy czy różowy), nie wystarczy włączyć lub wyłączyć diody. Używamy funkcji <code>analogWrite()</code>, która dzięki technice <strong>PWM</strong> (szybkiemu miganiu diody) pozwala regulować jasność każdego z trzech kolorów w skali od <strong>0 do 255</strong>.</p>
+  <ul>
+    <li><code>analogWrite(pin, 255)</code> – dioda świeci z pełną mocą.</li>
+    <li><code>analogWrite(pin, 127)</code> – dioda świeci z połową mocy.</li>
+    <li><code>analogWrite(pin, 0)</code> – dioda jest zgaszona.</li>
+  </ul>
+
+  <h3>4. Dlaczego rezystor 330Ω</h3>
+  <p>Dioda LED jest delikatna. Rezystor ogranicza prąd płynący przez układ. Bez niego dioda mogłaby się spalić, a port Arduino przeciążyć. Wartość 330Ω jest bezpiecznym standardem, który chroni komponenty, zapewniając jednocześnie jasne światło.</p>
+</section>
+
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/rgb-01.jpg" alt="Dioda RGB — ilustracja 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/rgb-02.jpg" alt="Dioda RGB — ilustracja 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<section class="content-card" id="co-bedzie-potrzebne" data-toc="Co będzie potrzebne?">
+  <h2 class="section-heading">Co będzie potrzebne?</h2>
+  <ul class="parts-list">
+    <li><span>Arduino UNO + kabel USB.</span></li>
+    <li><span>Dioda RGB Wspólna katoda</span></li>
+    <li><span>Płytka stykowa</span></li>
+    <li><span>Przewody połączeniowe żeńsko-żeńskie</span></li>
+    <li><span>Przewody połączeniowe męsko-męskie</span></li>
+    <li><span>Rezystor 330Ω</span></li>
+    <li><span>Komputer z Arduino IDE.</span></li>
+  </ul>
+</section>
+
+<div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/rgb-03.jpg" alt="Elementy projektu Dioda RGB" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="projekt-1" data-toc="PROJEKT 1">
+  <h2>PROJEKT 1</h2>
+</div>
+
+<section class="content-card">
+  <h2 class="section-heading">Schemat podłączenia</h2>
+  <div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/rgb-04.png" alt="Projekt 1 — schemat podłączenia 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+  <div style="margin-top: 16px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/rgb-05.png" alt="Projekt 1 — schemat podłączenia 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+</section>
+
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/rgb-06.jpg" alt="Projekt 1 — zdjęcie 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/rgb-07.jpg" alt="Projekt 1 — zdjęcie 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/rgb-08.jpg" alt="Projekt 1 — zdjęcie 3" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/rgb-09.jpg" alt="Projekt 1 — zdjęcie 4" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/rgb-10.jpg" alt="Projekt 1 — zdjęcie 5" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h2 class="section-heading">Oprogramowanie</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Definicja pinów
+const int redPin = 9;
+const int greenPin = 10;
+const int bluePin = 11;
+
+void setup() {
+  // Ustawienie pinów jako wyjścia
+  pinMode(redPin, OUTPUT);
+  pinMode(greenPin, OUTPUT);
+  pinMode(bluePin, OUTPUT);
+}
+
+void loop() {
+  // 1. Pokaz podstawowych kolorów
+  setColor(255, 0, 0);   // Czerwony
+  delay(1000);
+  setColor(0, 255, 0);   // Zielony
+  delay(1000);
+  setColor(0, 0, 255);   // Niebieski
+  delay(1000);
+  setColor(255, 255, 255); // Biały
+  delay(1000);
+
+  // 2. Płynne przejście kolorów (Tęcza)
+  for (int i = 0; i &lt; 255; i++) {
+    setColor(255 - i, i, 0); // Od czerwonego do zielonego
+    delay(10);
+  }
+  for (int i = 0; i &lt; 255; i++) {
+    setColor(0, 255 - i, i); // Od zielonego do niebieskiego
+    delay(10);
+  }
+}
+
+// Funkcja pomocnicza do ustawiania koloru (0-255)
+void setColor(int redValue, int greenValue, int blueValue) {
+  analogWrite(redPin, redValue);
+  analogWrite(greenPin, greenValue);
+  analogWrite(bluePin, blueValue);
+}</code></pre></div>
+  <p style="margin-top: 16px;">Program najpierw wykonuje test diagnostyczny, zapalając diodę na jedną sekundę kolejno w kolorze czerwonym, zielonym, niebieskim i białym. Następnie przechodzi w tryb płynnej animacji, w której barwy przenikają się bez gwałtownych skoków: najpierw czerwień powoli ustępuje miejsca zieleni (tworząc po drodze odcień żółty), a potem zieleń płynnie zamienia się w niebieski (przechodząc przez błękit). Całość opiera się na precyzyjnej regulacji jasności trzech składowych kolorów, co daje efekt nowoczesnego, nastrojowego oświetlenia typu &quot;tęcza&quot;.</p>
+</section>
+
+<section class="content-card" id="zadania-p1">
+  <div class="accordion-controls" style="margin-bottom: 14px;">
+    <h2 class="section-heading" style="margin: 0;">Zadania — Projekt 1</h2>
+    <button type="button" class="toggle-all-btn" data-accordion-toggle="zadania-p1">Rozwiń wszystkie</button>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:12px;">
+    <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 1<span><strong>Mieszanie barw:</strong> Spróbujcie ustawić kolor pomarańczowy (np. <code>setColor(255, 165, 0)</code>) lub fioletowy.</span></div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><ul><li><strong>Pomarańczowy:</strong> <code>setColor(255, 165, 0);</code> (Dużo czerwonego, trochę zielonego, brak niebieskiego).</li><li><strong>Fioletowy:</strong> <code>setColor(128, 0, 128);</code> (Mieszanka czerwonego i niebieskiego po połowie).</li></ul></div></details>
+    <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 2<span><strong>Sygnalizator:</strong> Zaprogramujcie diodę tak, aby migała na czerwono (alarm) przez 5 sekund, a potem świeciła na zielono.</span></div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Funkcja zmieniająca kolory
+void setColor(int redValue, int greenValue, int blueValue) {
+  analogWrite(redLED, redValue);
+  analogWrite(greenLED, greenValue);
+  analogWrite(blueLED, blueValue);
+}
+
+// Miganie na czerwono przez 5 sekund (5 powtórzeń po 1 sekundzie)
+for (int i = 0; i &lt; 5; i++) {
+  setColor(255, 0, 0); // Czerwony ON
+  delay(500);
+  setColor(0, 0, 0);   // Czerwony OFF
+  delay(500);
+}
+
+// Stałe światło zielone
+setColor(0, 255, 0);
+delay(3000); // Świeci przez 3 sekundy przed powrotem do alarmu</code></pre></div></div></details>
+    <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 3<span><strong>Kwestia techniczna:</strong> Co by się stało, gdybyśmy zamienili funkcję <code>analogWrite</code> na <code>digitalWrite</code>?</span></div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><p>Odpowiedź: Stracimy możliwość mieszania barw pośrednich, będziemy mieć tylko 7 podstawowych kolorów.</p><p>Zamiana <code>analogWrite</code> na <code>digitalWrite</code> zmieniłaby sterowanie z <strong>płynnego</strong> na <strong>zero-jedynkowe</strong>.</p><ul><li><strong>Efekt:</strong> Dioda mogłaby być tylko całkowicie włączona (255) lub całkowicie wyłączona (0).</li><li><strong>Skutek:</strong> Stracilibyśmy aż 16 milionów kombinacji kolorów. Zamiast płynnej tęczy, moglibyśmy uzyskać tylko <strong>7 kolorów bazowych</strong> (czerwony, zielony, niebieski, żółty, cyjan, magenta, biały) oraz stan wyłączony (czarny).</li></ul></div></details>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="projekt-2" data-toc="PROJEKT 2 (przyciski)">
+  <h2>PROJEKT 2 (dodajemy przyciski)</h2>
+</div>
+
+<section class="content-card">
+  <h2 class="section-heading">Co będzie potrzebne?</h2>
+  <ul class="parts-list">
+    <li><span>dodatkowo przycisk</span></li>
+  </ul>
+</section>
+
+<div class="media-single"><figure class="media-frame media-frame--compact"><img src="assets/images/rgb-11.jpg" alt="Przycisk — dodatkowy element do Projektu 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h2 class="section-heading">Schemat podłączenia</h2>
+  <div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/rgb-12.png" alt="Projekt 2 — schemat podłączenia 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+  <div style="margin-top: 16px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/rgb-13.png" alt="Projekt 2 — schemat podłączenia 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+</section>
+
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/rgb-14.jpg" alt="Projekt 2 — zdjęcie 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/rgb-15.jpg" alt="Projekt 2 — zdjęcie 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/rgb-16.jpg" alt="Projekt 2 — zdjęcie 3" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/rgb-17.jpg" alt="Projekt 2 — zdjęcie 4" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/rgb-18.jpg" alt="Projekt 2 — zdjęcie 5" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h2 class="section-heading">Oprogramowanie</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// --- KONFIGURACJA PINÓW ---
+// Piny dla kolorów diody RGB (PWM)
+const int redLED = 9;
+const int greenLED = 10;
+const int blueLED = 11;
+
+// Piny dla przycisków
+const int btnRed = 2;
+const int btnGreen = 3;
+const int btnBlue = 4;
+
+void setup() {
+  // Ustawienie pinów diody jako wyjścia
+  pinMode(redLED, OUTPUT);
+  pinMode(greenLED, OUTPUT);
+  pinMode(blueLED, OUTPUT);
+
+  // Ustawienie pinów przycisków z wewnętrznym rezystorem PULLUP
+  // Przycisk łączymy między pinem a masą (GND)
+  pinMode(btnRed, INPUT_PULLUP);
+  pinMode(btnGreen, INPUT_PULLUP);
+  pinMode(btnBlue, INPUT_PULLUP);
+}
+
+void loop() {
+  // Odczytujemy stan przycisków.
+  // Dzięki INPUT_PULLUP stan LOW oznacza, że przycisk jest wciśnięty.
+  int rState = digitalRead(btnRed);
+  int gState = digitalRead(btnGreen);
+  int bState = digitalRead(btnBlue);
+
+  // --- LOGIKA STEROWANIA ---
+
+  // Sterowanie kolorem czerwonym
+  if (rState == LOW) {
+    digitalWrite(redLED, HIGH); // Włącz czerwony
+  } else {
+    digitalWrite(redLED, LOW);  // Wyłącz czerwony
+  }
+
+  // Sterowanie kolorem zielonym
+  if (gState == LOW) {
+    digitalWrite(greenLED, HIGH); // Włącz zielony
+  } else {
+    digitalWrite(greenLED, LOW);  // Wyłącz zielony
+  }
+
+  // Sterowanie kolorem niebieskim
+  if (bState == LOW) {
+    digitalWrite(blueLED, HIGH); // Włącz niebieski
+  } else {
+    digitalWrite(blueLED, LOW);  // Wyłącz niebieski
+  }
+}</code></pre></div>
+  <p style="margin-top: 16px;">Program ten działa jako dwufunkcyjny sterownik oświetlenia, który w czasie rzeczywistym monitoruje stan trzech przycisków odpowiadających za kolory czerwony, zielony i niebieski. W standardowym trybie pracy mikrokontroler przelicza sygnały z przycisków na światło, pozwalając użytkownikowi na ręczne mieszanie barw poprzez fizyczne dodawanie poszczególnych składowych RGB. Jeśli jednak system wykryje, że wszystkie trzy przyciski zostały wciśnięte jednocześnie, porzuca tryb ręczny i uruchamia automatyczną sekwencję bezpieczeństwa. W tym trybie Arduino wykonuje zaprogramowany cykl ostrzegawczy, polegający na pięciokrotnym mignięciu światłem czerwonym, a następnie przechodzi w stan ciągłego świecenia na zielono przez trzy sekundy, po czym powraca do sprawdzania stanu przycisków. Całość opiera się na wykorzystaniu wewnętrznych rezystorów Arduino, co upraszcza budowę układu i pozwala na bezpośrednią interakcję użytkownika z elektroniką.</p>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card" id="zadania-p2">
+  <div class="accordion-controls" style="margin-bottom: 14px;">
+    <h2 class="section-heading" style="margin: 0;">Zadania — Projekt 2</h2>
+    <button type="button" class="toggle-all-btn" data-accordion-toggle="zadania-p2">Rozwiń wszystkie</button>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:12px;">
+    <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 1<span><strong>Super-kolor</strong><br>Zmodyfikuj kod w taki sposób, aby czerwona dioda zapalała się tylko wtedy, gdy jednocześnie trzymasz wciśnięty przycisk czerwony oraz przycisk zielony. Jeśli puścisz choć jeden z nich, dioda powinna zgasnąć.</span></div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>if (rState == LOW &amp;&amp; gState == LOW) {
+  digitalWrite(redLED, HIGH);
+} else {
+  digitalWrite(redLED, LOW);
+}</code></pre></div></div></details>
+    <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 2<span><strong>Odwrócone działanie</strong><br>Zmień program tak, aby niebieska dioda świeciła się cały czas, gdy przycisk nie jest dotykany. Naciśnięcie niebieskiego przycisku ma spowodować jej zgaszenie.</span></div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>if (bState == LOW) {
+  digitalWrite(blueLED, LOW);
+} else {
+  digitalWrite(blueLED, HIGH);
+}</code></pre></div></div></details>
+    <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 3<span><strong>Ustawianie jasności</strong><br>Zastąp funkcję <code>digitalWrite</code> funkcją <code>analogWrite</code>. Spraw, aby po wciśnięciu czerwonego przycisku dioda świeciła słabo (wartość 20), a po wciśnięciu zielonego przycisku – z maksymalną jasnością (wartość 255).</span></div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>if (rState == LOW) {
+  analogWrite(redLED, 20);
+} else {
+  analogWrite(redLED, 0);
+}
+
+if (gState == LOW) {
+  analogWrite(greenLED, 255);
+} else {
+  analogWrite(greenLED, 0);
+}</code></pre></div></div></details>
+    <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 4<span><strong>Włącznik &quot;On/Off&quot;</strong><br>Dopisz do programu nową zmienną typu <code>bool</code> o nazwie <code>czySwieci</code>. Zmień kod tak, aby każde pojedyncze kliknięcie czerwonego przycisku zmieniało stan diody na przeciwny (jeśli zgaszona – zapala, jeśli zapalona – gasi). Pamiętaj o dodaniu krótkiego <code>delay(200);</code>, aby uniknąć błędów przy wciskaniu.</span></div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Dodaj przed setup():
+bool czySwieci = false;
+
+// W loop():
+if (rState == LOW) {
+  czySwieci = !czySwieci;
+  digitalWrite(redLED, czySwieci);
+  delay(200);
+}</code></pre></div></div></details>
+    <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 5<span><strong>Sygnał alarmowy</strong><br>Zaprogramuj specjalny tryb: jeśli wciśniesz jednocześnie przycisk czerwony i niebieski, dioda ma automatycznie migać na zmianę tymi dwoma kolorami (seria 10 mignięć), po czym ma wrócić do normalnego działania.</span></div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>if (rState == LOW &amp;&amp; bState == LOW) {
+  for (int i = 0; i &lt; 10; i++) {
+    digitalWrite(redLED, HIGH);
+    digitalWrite(blueLED, LOW);
+    delay(200);
+    digitalWrite(redLED, LOW);
+    digitalWrite(blueLED, HIGH);
+    delay(200);
+  }
+}</code></pre></div></div></details>
+    <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 6<span><strong>Tęcza (Dla mistrzów)</strong><br>Wykorzystaj model kolorów RGB i napisz program, który po wciśnięciu trzech przycisków naraz zaświeci diodę na biało, a przy kombinacji przycisku czerwonego i zielonego – na żółto.</span></div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Żółty (Czerwony + Zielony)
+if (rState == LOW &amp;&amp; gState == LOW) {
+  digitalWrite(redLED, HIGH);
+  digitalWrite(greenLED, HIGH);
+}
+
+// Biały (Wszystkie trzy)
+if (rState == LOW &amp;&amp; gState == LOW &amp;&amp; bState == LOW) {
+  digitalWrite(redLED, HIGH);
+  digitalWrite(greenLED, HIGH);
+  digitalWrite(blueLED, HIGH);
+}</code></pre></div></div></details>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="projekt-3" data-toc="PROJEKT 3 (dalmierz)">
+  <h2>PROJEKT 3 (dodajemy dalmierz ultradźwiękowy)</h2>
+</div>
+
+<section class="content-card">
+  <h2 class="section-heading">Co będzie potrzebne?</h2>
+  <ul class="parts-list">
+    <li><span>dodatkowo dalmierz ultradźwiękowy HC-SR04</span></li>
+  </ul>
+</section>
+
+<div class="media-single"><figure class="media-frame media-frame--compact"><img src="assets/images/rgb-19.jpg" alt="Dalmierz ultradźwiękowy HC-SR04" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h2 class="section-heading">Schemat podłączenia</h2>
+  <div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/rgb-20.png" alt="Projekt 3 — schemat podłączenia z dalmierzem HC-SR04" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+</section>
+
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/rgb-21.jpg" alt="Projekt 3 — zdjęcie 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/rgb-22.jpg" alt="Projekt 3 — zdjęcie 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/rgb-23.jpg" alt="Projekt 3 — zdjęcie 3" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/rgb-24.jpg" alt="Projekt 3 — zdjęcie 4" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/rgb-25.jpg" alt="Projekt 3 — zdjęcie 5" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/rgb-26.jpg" alt="Projekt 3 — zdjęcie 6" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/rgb-27.jpg" alt="Projekt 3 — zdjęcie 7" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h2 class="section-heading">Oprogramowanie</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>const int RED = 9;
+const int GREEN = 10;
+const int BLUE = 11;
+const int TRIG = 6;
+const int ECHO = 7;
+
+long czas;
+int dystans;
+
+void setup() {
+  pinMode(RED, OUTPUT);
+  pinMode(GREEN, OUTPUT);
+  pinMode(BLUE, OUTPUT);
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // Pomiar odległości
+  digitalWrite(TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+ 
+  czas = pulseIn(ECHO, HIGH);
+  dystans = czas * 0.034 / 2;
+
+  // Wyświetlanie wyniku
+  Serial.print(&quot;Dystans: &quot;);
+  Serial.print(dystans);
+  Serial.println(&quot; cm&quot;);
+
+  // Logika trzech kolorów:
+  if (dystans &lt; 15) {
+    // 1. BLISKO: Kolor Czerwony
+    analogWrite(RED, 255); analogWrite(GREEN, 0); analogWrite(BLUE, 0);
+  }
+  else if (dystans &gt;= 15 &amp;&amp; dystans &lt;= 40) {
+    // 2. ŚREDNIO: Kolor Niebieski
+    analogWrite(RED, 0); analogWrite(GREEN, 0); analogWrite(BLUE, 255);
+  }
+  else {
+    // 3. DALEKO: Kolor Zielony
+    analogWrite(RED, 0); analogWrite(GREEN, 255); analogWrite(BLUE, 0);
+  }
+
+  delay(100); // Odczekaj chwilę przed kolejnym pomiarem
+}</code></pre></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h3>Wyjaśnienie:</h3>
+  <ul>
+    <li><strong>Dystans &lt; 15 cm (Czerwony):</strong> Uwaga! Jesteś bardzo blisko przeszkody.</li>
+    <li><strong>Dystans 15 - 40 cm (Niebieski):</strong> Przeszkoda wykryta, ale masz jeszcze trochę miejsca.</li>
+    <li><strong>Dystans &gt; 40 cm (Zielony):</strong> Droga wolna, przeszkoda jest daleko.</li>
+  </ul>
+  <h3>Wskazówka techniczna:</h3>
+  <p>Jeśli dioda &quot;miga&quot; lub kolory zmieniają się chaotycznie, sprawdź, czy dalmierz nie jest skierowany na miękką powierzchnię (np. sweter), która pochłania dźwięk zamiast go odbijać. Najlepiej testować na płaskiej ścianie lub książce.</p>
+</section>
+
+          <nav class="page-pager" aria-label="Nawigacja między zakładkami"><a class="pager-link" href="sygnalizacja-swietlna.html"><span class="pager-label">&larr; Poprzednia zakładka</span><span class="pager-title">Sygnalizacja świetlna</span></a><a class="pager-link pager-link--next" href="listwa-led-8xws2812.html"><span class="pager-label">Następna zakładka &rarr;</span><span class="pager-title">Listwa LED 8xWS2812</span></a></nav>
+        </article>
+        <aside class="toc-rail" id="tocRail" aria-label="Na tej stronie"><p class="toc-heading">Na tej stronie</p><ul class="toc-list" id="tocList"></ul></aside>
+      </main>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Wróć na górę strony" title="Wróć na górę">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="js/search-index.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

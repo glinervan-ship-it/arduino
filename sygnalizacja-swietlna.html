@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programowanie mikrokontrolerów SP58 - Sygnalizacja świetlna</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="sygnalizacja-swietlna">
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu główne">
+      <a class="sidebar-brand" href="index.html">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/>
+            <path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/>
+          </svg>
+        </div>
+        <span class="brand-text">Programowanie mikrokontrolerów SP58</span>
+      </a>
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Strona główna</span></a></li>
+          <li><a class="nav-link" href="parking-helikopterow.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span>Parking helikopterów</span></a></li>
+          <li><a class="nav-link" href="czujnik-ds18b20.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg><span>Czujnik DS18B20</span></a></li>
+          <li><a class="nav-link" href="edison-v3.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg><span>Edison V3</span></a></li>
+          <li><a class="nav-link active" href="sygnalizacja-swietlna.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg><span>Sygnalizacja świetlna</span></a></li>
+          <li><a class="nav-link" href="dioda-rgb.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Dioda RGB</span></a></li>
+          <li><a class="nav-link" href="listwa-led-8xws2812.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="6" cy="12" r="1"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg><span>Listwa LED 8xWS2812</span></a></li>
+          <li><a class="nav-link" href="fotorezystor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Fotorezystor</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Pokaż pasek boczny" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-site">Programowanie mikrokontrolerów SP58</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-current">Sygnalizacja świetlna</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="search-trigger" id="searchTrigger" aria-label="Otwórz pasek wyszukiwania">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Szukaj...</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Zmień motyw"></button>
+        </div>
+      </header>
+
+      <section class="page-hero">
+        <div class="hero-inner">
+          <div class="hero-badge"><span class="hero-dot" aria-hidden="true"></span><span>Programowanie mikrokontrolerów SP58</span></div>
+          <h1>Sygnalizacja świetlna</h1>
+        </div>
+      </section>
+
+      <main class="content-layout">
+        <article class="article-content">
+          
+<section class="content-card" id="co-bedzie-potrzebne" data-toc="Co będzie potrzebne?">
+  <h2 class="section-heading">Co będzie potrzebne?</h2>
+  <ul class="parts-list">
+    <li><span>Arduino UNO + kabel USB.</span></li>
+    <li><span>Płytka stykowa</span></li>
+    <li><span>Przewody połączeniowe męsko-męskie</span></li>
+    <li><span>Przewody połączeniowe żeńsko-żeńskie</span></li>
+    <li><span>Dioda LED (czerwona,  żółta,  zielona)</span></li>
+    <li><span>Rezystor 330Ω</span></li>
+    <li><span>Wyświetlacz 7-segmentowy</span></li>
+    <li><span>Brzęczyk z generatorem</span></li>
+    <li><span>Komputer z Arduino IDE x 2</span></li>
+  </ul>
+</section>
+
+<div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/sygnalizacja-01.jpg" alt="Elementy projektu Sygnalizacja świetlna" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<section class="content-card" id="schemat-podlaczenia" data-toc="Schemat podłączenia">
+  <h2 class="section-heading">Schemat podłączenia</h2>
+  <div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/sygnalizacja-02.png" alt="Schemat podłączenia diod sygnalizacji świetlnej" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+  <p style="margin-top: 18px;">Zanim przejdziesz do kodu, musisz poprawnie połączyć komponenty. Pamiętaj, że diody LED zawsze wymagają rezystorów (najlepiej <strong>220Ω</strong> lub <strong>330Ω</strong>), aby się nie przepaliły!</p>
+  <ul>
+    <li><strong>Dioda Zielona:</strong> Anoda (dłuższa nóżka) do <strong>Pin 11</strong>, Katoda (krótsza) przez rezystor do <strong>GND</strong>.</li>
+    <li><strong>Dioda Żółta:</strong> Anoda do <strong>Pin 12</strong>, Katoda przez rezystor do <strong>GND</strong>.</li>
+    <li><strong>Dioda Czerwona:</strong> Anoda do <strong>Pin 13</strong>, Katoda przez rezystor do <strong>GND</strong>.</li>
+  </ul>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card" id="oprogramowanie-podstawowe" data-toc="Oprogramowanie (podstawowe)">
+  <h2 class="section-heading">Oprogramowanie</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Definicja pinów
+const int zielona = 11;
+const int zolta = 12;
+const int czerwona = 13;
+
+void setup() {
+  // Ustawienie pinów jako wyjścia
+  pinMode(zielona, OUTPUT);
+  pinMode(zolta, OUTPUT);
+  pinMode(czerwona, OUTPUT);
+}
+
+void loop() {
+  // 1. CZERWONE
+  digitalWrite(czerwona, HIGH);
+  delay(3000); // Czekaj 3 sekundy
+
+  // 2. CZERWONE I ŻÓŁTE (Przygotowanie do jazdy)
+  digitalWrite(zolta, HIGH);
+  delay(1000); // Czekaj 1 sekundę
+
+  // 3. ZIELONE
+  digitalWrite(czerwona, LOW);
+  digitalWrite(zolta, LOW);
+  digitalWrite(zielona, HIGH);
+  delay(3000); // Czekaj 3 sekundy
+
+  // 4. ŻÓŁTE (Przygotowanie do zatrzymania)
+  digitalWrite(zielona, LOW);
+  digitalWrite(zolta, HIGH);
+  delay(1500); // Czekaj 1,5 sekundy
+
+  // Wyłączenie żółtego przed powrotem do czerwonego
+  digitalWrite(zolta, LOW);
+}</code></pre></div>
+  <h3>Jak to działa?</h3>
+  <ul>
+    <li><strong><code>pinMode</code></strong>: Informuje Arduino, że piny 11, 12 i 13 będą wysyłać prąd (OUTPUT), a nie go odbierać.</li>
+    <li><strong><code>digitalWrite(pin, HIGH)</code></strong>: Włącza napięcie na danym pinie (zapala diodę).</li>
+    <li><strong><code>digitalWrite(pin, LOW)</code></strong>: Odcina napięcie (gasi diodę).</li>
+    <li><strong><code>delay(ms)</code></strong>: Zatrzymuje wykonywanie programu na określoną liczbę milisekund (1000 ms = 1 sekunda).</li>
+  </ul>
+</section>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="dodajemy-wyswietlacz" data-toc="Dodajemy wyświetlacz">
+  <h2>Dodajemy wyświetlacz - pomoc dla kierowców i pieszych</h2>
+</div>
+
+<div class="media-single"><figure class="media-frame media-frame--compact"><img src="assets/images/sygnalizacja-03.jpg" alt="Wyświetlacz 7-segmentowy — zdjęcie 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-single"><figure class="media-frame media-frame--compact"><img src="assets/images/sygnalizacja-04.jpg" alt="Wyświetlacz 7-segmentowy — zdjęcie 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<section class="content-card">
+  <h2 class="section-heading">Schemat podłączenia</h2>
+  <div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/sygnalizacja-05.png" alt="Schemat podłączenia wyświetlacza 7-segmentowego" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+  <p style="margin-top: 18px;"><strong>Wyświetlacz 7-segmentowy:</strong></p>
+  <ul>
+    <li>Segment <strong>A</strong>: Pin 2</li>
+    <li>Segment <strong>B</strong>: Pin 3</li>
+    <li>Segment <strong>C</strong>: Pin 4</li>
+    <li>Segment <strong>D</strong>: Pin 5</li>
+    <li>Segment <strong>E</strong>: Pin 6</li>
+    <li>Segment <strong>F</strong>: Pin 7</li>
+    <li>Segment <strong>G</strong>: Pin 8</li>
+    <li><strong>Wspólna Katoda (środkowy pin):</strong> Do <strong>GND</strong></li>
+  </ul>
+  <p><em>Układ pinów na samym wyświetlaczu (patrząc od przodu):</em> Góra (od lewej): G(8), F(7), Common, A(2), B(3) Dół (od lewej): E(6), D(5), Common, C(4), DP(nieużywany)</p>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h2 class="section-heading">Oprogramowanie</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Piny dla świateł
+const int zielona = 11;
+const int zolta = 12;
+const int czerwona = 13;
+
+// Piny dla segmentów A-G (2-8)
+const int segmenty[7] = {2, 3, 4, 5, 6, 7, 8};
+
+// Mapowanie cyfr 0-9 dla wspólnej katody (1 = świeci, 0 = zgaszony)
+byte cyfry[10][7] = {
+  {1,1,1,1,1,1,0}, // 0
+  {0,1,1,0,0,0,0}, // 1
+  {1,1,0,1,1,0,1}, // 2
+  {1,1,1,1,0,0,1}, // 3
+  {0,1,1,0,0,1,1}, // 4
+  {1,0,1,1,0,1,1}, // 5
+  {1,0,1,1,1,1,1}, // 6
+  {1,1,1,0,0,0,0}, // 7
+  {1,1,1,1,1,1,1}, // 8
+  {1,1,1,1,0,1,1}  // 9
+};
+
+void setup() {
+  pinMode(zielona, OUTPUT);
+  pinMode(zolta, OUTPUT);
+  pinMode(czerwona, OUTPUT);
+ 
+  for(int i=0; i&lt;7; i++) {
+    pinMode(segmenty[i], OUTPUT);
+  }
+}
+
+// Funkcja pomocnicza do wyświetlania cyfry
+void wyswietl(int n) {
+  for(int i=0; i&lt;7; i++) {
+    digitalWrite(segmenty[i], cyfry[n][i]);
+  }
+}
+
+// Funkcja czyszcząca wyświetlacz
+void wygas() {
+  for(int i=0; i&lt;7; i++) {
+    digitalWrite(segmenty[i], LOW);
+  }
+}
+
+void loop() {
+  // --- CZERWONE (Odliczanie 5 sek) ---
+  digitalWrite(czerwona, HIGH);
+  for(int i=8; i&gt;0; i--) {
+    wyswietl(i);
+    delay(1000);
+  }
+ 
+  // --- CZERWONE + ŻÓŁTE (1 sek) ---
+  digitalWrite(zolta, HIGH);
+  wyswietl(0);
+  delay(1000);
+ 
+  // --- ZIELONE (Odliczanie 5 sek) ---
+  digitalWrite(czerwona, LOW);
+  digitalWrite(zolta, LOW);
+  digitalWrite(zielona, HIGH);
+  for(int i=8; i&gt;0; i--) {
+    wyswietl(i);
+    delay(1000);
+  }
+ 
+  // --- ŻÓŁTE (2 sek) ---
+  digitalWrite(zielona, LOW);
+  digitalWrite(zolta, HIGH);
+  wygas(); // Żółte zwykle nie ma odliczania, wygaszamy ekran
+  delay(2000);
+  digitalWrite(zolta, LOW);
+}</code></pre></div>
+  <h3>Jak to działa?</h3>
+  <ul>
+    <li><strong>Tablica <code>cyfry</code></strong>: Przechowuje informację, które segmenty (A, B, C...) mają się zapalić, aby utworzyć konkretną liczbę.</li>
+    <li><strong>Pętle <code>for</code></strong>: Używamy ich do odliczania od 5 do 1. W każdej sekundzie wywoływana jest funkcja <code>wyswietl(i)</code>, która aktualizuje stan pinów 2-8.</li>
+    <li><strong>Sekwencja</strong>: Kod pilnuje, aby odpowiednie diody LED (11, 12, 13) zapalały się synchronicznie z tym, co dzieje się na wyświetlaczu.</li>
+  </ul>
+  <p><strong>Wskazówka:</strong> Jeśli po podłączeniu cyfry wyglądają dziwnie (np. są &quot;odwrócone&quot;), upewnij się, czy Twój wyświetlacz to na pewno wspólna katoda. Jeśli to wspólna anoda, zmień w tablicy cyfry wszystkie 1 na 0 i odwrotnie.</p>
+</section>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="dodajemy-buzzer" data-toc="Dodajemy buzzer">
+  <h2>Dodajemy buzzer - pomoc dla niewidomych</h2>
+</div>
+
+<div class="media-single"><figure class="media-frame media-frame--compact"><img src="assets/images/sygnalizacja-06.jpg" alt="Buzzer z generatorem" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<section class="content-card">
+  <h2 class="section-heading">Schemat podłączenia</h2>
+  <div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/sygnalizacja-07.png" alt="Schemat podłączenia buzzera do sygnalizacji świetlnej" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+  <p style="margin-top: 18px;">Buzzer najlepiej podłączyć do wolnego pinu PWM (np. <strong>Pin 10</strong>), co pozwoli nam kontrolować częstotliwość dźwięku.</p>
+  <ul>
+    <li><strong>Buzzer (+) (dłuższa nóżka):</strong> Pin 10 Arduino.</li>
+    <li><strong>Buzzer (-) (krótsza nóżka):</strong> GND.</li>
+  </ul>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h2 class="section-heading">Oprogramowanie</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// --- Definicja pinów ---
+const int zielona = 11;
+const int zolta = 12;
+const int czerwona = 13;
+const int buzzer = 10;
+
+// Piny dla segmentów wyświetlacza 7-segmentowego (A, B, C, D, E, F, G)
+const int segmenty[7] = {2, 3, 4, 5, 6, 7, 8};
+
+// Mapowanie cyfr 0-9 dla wspólnej katody
+byte cyfry[10][7] = {
+  {1,1,1,1,1,1,0}, // 0
+  {0,1,1,0,0,0,0}, // 1
+  {1,1,0,1,1,0,1}, // 2
+  {1,1,1,1,0,0,1}, // 3
+  {0,1,1,0,0,1,1}, // 4
+  {1,0,1,1,0,1,1}, // 5
+  {1,0,1,1,1,1,1}, // 6
+  {1,1,1,0,0,0,0}, // 7
+  {1,1,1,1,1,1,1}, // 8
+  {1,1,1,1,0,1,1}  // 9
+};
+
+void setup() {
+  pinMode(zielona, OUTPUT);
+  pinMode(zolta, OUTPUT);
+  pinMode(czerwona, OUTPUT);
+  pinMode(buzzer, OUTPUT);
+ 
+  for(int i=0; i&lt;7; i++) {
+    pinMode(segmenty[i], OUTPUT);
+  }
+}
+
+// Funkcja pomocnicza do wyświetlania cyfry
+void wyswietl(int n) {
+  for(int i=0; i&lt;7; i++) {
+    digitalWrite(segmenty[i], cyfry[n][i]);
+  }
+}
+
+// Funkcja gasząca wyświetlacz
+void wygas() {
+  for(int i=0; i&lt;7; i++) {
+    digitalWrite(segmenty[i], LOW);
+  }
+}
+
+void loop() {
+  // --- 1. CZERWONE (8 sekund) ---
+  // Sygnał naprowadzający: wolne, niskie pikanie
+  digitalWrite(czerwona, HIGH);
+  for(int i=8; i&gt;0; i--) {
+    wyswietl(i);
+    tone(buzzer, 300, 100);
+    delay(1000);
+  }
+ 
+  // --- 2. CZERWONE I ŻÓŁTE (1 sekunda) ---
+  // Przygotowanie do wejścia
+  digitalWrite(zolta, HIGH);
+  wyswietl(0);
+  delay(1000);
+ 
+  // --- 3. ZIELONE (8 sekund z ostrzeżeniem) ---
+  digitalWrite(czerwona, LOW);
+  digitalWrite(zolta, LOW);
+  digitalWrite(zielona, HIGH);
+
+  for(int i=8; i&gt;0; i--) {
+    wyswietl(i);
+
+    if (i &gt; 3) {
+      // FAZA BEZPIECZNA (8, 7, 6, 5, 4 sekunda)
+      // Standardowe pikanie (4 razy na sekundę)
+      for(int j=0; j&lt;4; j++) {
+        tone(buzzer, 1000, 50);
+        delay(250);
+      }
+    }
+    else {
+      // FAZA OSTRZEGAWCZA (3, 2, 1 sekunda)
+      // Bardzo szybkie i wyższe pikanie (8 razy na sekundę)
+      // Informuje niewidomego, że czas na opuszczenie pasów
+      for(int j=0; j&lt;8; j++) {
+        tone(buzzer, 1300, 30);
+        delay(125);
+      }
+    }
+  }
+ 
+  // --- 4. ŻÓŁTE (2 sekundy) ---
+  // Brak sygnału dźwiękowego (standardowe zachowanie)
+  digitalWrite(zielona, LOW);
+  digitalWrite(zolta, HIGH);
+  wygas();
+  noTone(buzzer);
+  delay(2000);
+ 
+  // Koniec cyklu
+  digitalWrite(zolta, LOW);
+}</code></pre></div>
+  <h3>Najważniejsze zmiany w tej wersji:</h3>
+  <ul>
+    <li><strong>Synchronizacja dźwięku:</strong> Przy zielonym świetle buzzer pika 4 razy w ciągu każdej z 8 sekund (razem 32 sygnały), co daje jasny sygnał: &quot;można iść szybko&quot;.</li>
+    <li><strong>Tonacja:</strong> Czerwone światło ma teraz nieco niższy ton (300 Hz), a zielone wyższy (1000 Hz), co lepiej symuluje prawdziwe urządzenia dla niewidomych.</li>
+  </ul>
+  <p><strong>Wskazówka:</strong> Jeśli chcesz, aby przy ostatniej sekundzie zielonego światła buzzer pikał jeszcze szybciej (jako ostrzeżenie), możesz dodać prostą instrukcję <code>if (i == 1)</code> wewnątrz pętli zielonego światła.</p>
+</section>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="synchronizacja-dwoch" data-toc="Dwie sygnalizacje">
+  <h2>Łączymy i synchronizujemy dwie sygnalizacje</h2>
+</div>
+
+<section class="content-card">
+  <h3>Komunikacja bezprzewodowa (System dwóch sygnalizatorów)</h3>
+  <p>Jeśli masz drugie Arduino, możesz stworzyć pełne skrzyżowanie, gdzie dwa sygnalizatory &quot;rozmawiają&quot; ze sobą, by nigdy nie puścić zielonego światła z obu stron jednocześnie.</p>
+  <p>Najprostszym i najbardziej niezawodnym sposobem na początek (bez walki z bibliotekami radiowymi) jest <strong>połączenie przewodowe</strong>. Wykorzystamy dwa piny: jeden do wysyłania sygnału &quot;Twoja kolej&quot;, a drugi do odbierania potwierdzenia &quot;Skończyłem, teraz Ty&quot;.</p>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h2 class="section-heading">Schemat podłączenia</h2>
+  <h3>Schemat połączeń (Logika krzyżowa)</h3>
+  <p>Musisz połączyć oba Arduino trzema przewodami. Piny 0 i 1 (RX/TX) zostawiamy wolne, użyjemy pinów cyfrowych (np. <strong>Pin 9</strong> jako wyjście i <strong>Pin 1</strong> jako wejście – upewnij się, że Pin 1 nie jest zajęty przez wyświetlacz).</p>
+  <div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/sygnalizacja-08.png" alt="Schemat połączeń dwóch sygnalizacji świetlnych" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+  <h3>Logika działania (Algorytm)</h3>
+  <p>Zamiast zapętlać kod w nieskończoność, wprowadzamy <strong>stan oczekiwania</strong>:</p>
+  <ol>
+    <li><strong>Master</strong> wykonuje swój cykl (Zielone -&gt; Żółte -&gt; Czerwone).</li>
+    <li>Gdy Master ma Czerwone, wysyła sygnał <code>HIGH</code> do <strong>Slave</strong>.</li>
+    <li><strong>Slave</strong> widzi sygnał, wykonuje swój pełny cykl (Zielone -&gt; Żółte -&gt; Czerwone).</li>
+    <li>Gdy Slave kończy, wysyła sygnał do <strong>Mastera</strong>, że droga wolna.</li>
+  </ol>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h2 class="section-heading">Kod dla Arduino A (Master)</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino A (Master)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Piny sygnalizacji i dźwięku
+const int zielona = 11;
+const int zolta = 12;
+const int czerwona = 13;
+const int buzzer = 10;
+
+// Piny komunikacji
+const int triggerOut = 9; // Wysyła sygnał do Slave
+const int echoIn = 1;     // Odbiera sygnał od Slave
+
+// Piny wyświetlacza 7-segmentowego
+const int segmenty[7] = {2, 3, 4, 5, 6, 7, 8};
+
+byte cyfry[10][7] = {
+  {1,1,1,1,1,1,0}, {0,1,1,0,0,0,0}, {1,1,0,1,1,0,1}, {1,1,1,1,0,0,1}, {0,1,1,0,0,1,1},
+  {1,0,1,1,0,1,1}, {1,0,1,1,1,1,1}, {1,1,1,0,0,0,0}, {1,1,1,1,1,1,1}, {1,1,1,1,0,1,1}
+};
+
+void setup() {
+  pinMode(zielona, OUTPUT); pinMode(zolta, OUTPUT); pinMode(czerwona, OUTPUT);
+  pinMode(buzzer, OUTPUT); pinMode(triggerOut, OUTPUT);
+  pinMode(echoIn, INPUT);
+  for(int i=0; i&lt;7; i++) pinMode(segmenty[i], OUTPUT);
+ 
+  digitalWrite(triggerOut, LOW);
+}
+
+void wyswietl(int n) {
+  for(int i=0; i&lt;7; i++) digitalWrite(segmenty[i], cyfry[n][i]);
+}
+
+void wygas() {
+  for(int i=0; i&lt;7; i++) digitalWrite(segmenty[i], LOW);
+}
+
+void loop() {
+  // --- 1. ZIELONE DLA MASTERA (8 sekund) ---
+  digitalWrite(czerwona, LOW);
+  digitalWrite(zielona, HIGH);
+  for(int i=8; i&gt;0; i--) {
+    wyswietl(i);
+    for(int j=0; j&lt;4; j++) { tone(buzzer, 1000, 50); delay(250); }
+  }
+
+  // --- 2. ZMIANA NA CZERWONE ---
+  digitalWrite(zielona, LOW);
+  digitalWrite(zolta, HIGH);
+  wygas();
+  delay(2000);
+  digitalWrite(zolta, LOW);
+  digitalWrite(czerwona, HIGH);
+
+  // --- 3. SYGNAŁ DLA SLAVE I OCZEKIWANIE ---
+  delay(1000); // Przerwa bezpieczeństwa (oba czerwone)
+  digitalWrite(triggerOut, HIGH); // Daj znać Slave, że może jechać
+ 
+  while(digitalRead(echoIn) == LOW) {
+    wyswietl(0); // Master stoi na czerwonym i czeka
+    tone(buzzer, 300, 100);
+    delay(1000);
+  }
+ 
+  digitalWrite(triggerOut, LOW); // Resetuj sygnał po otrzymaniu potwierdzenia
+  delay(1000); // Przerwa przed restartem cyklu
+}</code></pre></div>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Kod dla Arduino B (Slave)</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino B (Slave)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Piny identyczne jak w Masterze
+const int zielona = 11;
+const int zolta = 12;
+const int czerwona = 13;
+const int buzzer = 10;
+const int echoIn = 1;      // Odbiera sygnał od Mastera
+const int triggerOut = 9;  // Wysyła sygnał potwierdzenia do Mastera
+const int segmenty[7] = {2, 3, 4, 5, 6, 7, 8};
+
+byte cyfry[10][7] = {
+  {1,1,1,1,1,1,0}, {0,1,1,0,0,0,0}, {1,1,0,1,1,0,1}, {1,1,1,1,0,0,1}, {0,1,1,0,0,1,1},
+  {1,0,1,1,0,1,1}, {1,0,1,1,1,1,1}, {1,1,1,0,0,0,0}, {1,1,1,1,1,1,1}, {1,1,1,1,0,1,1}
+};
+
+void setup() {
+  pinMode(zielona, OUTPUT); pinMode(zolta, OUTPUT); pinMode(czerwona, OUTPUT);
+  pinMode(buzzer, OUTPUT); pinMode(triggerOut, OUTPUT);
+  pinMode(echoIn, INPUT);
+  for(int i=0; i&lt;7; i++) pinMode(segmenty[i], OUTPUT);
+ 
+  digitalWrite(triggerOut, LOW);
+}
+
+void wyswietl(int n) {
+  for(int i=0; i&lt;7; i++) digitalWrite(segmenty[i], cyfry[n][i]);
+}
+
+void loop() {
+  // --- 1. OCZEKIWANIE NA MASTERA ---
+  digitalWrite(czerwona, HIGH);
+  wyswietl(0);
+  while(digitalRead(echoIn) == LOW) {
+    // Czekaj pasywnie
+    delay(50);
+  }
+
+  // --- 2. PRZYGOTOWANIE (Czerwone + Żółte) ---
+  digitalWrite(zolta, HIGH);
+  delay(1000);
+
+  // --- 3. ZIELONE DLA SLAVE (8 sekund) ---
+  digitalWrite(czerwona, LOW);
+  digitalWrite(zolta, LOW);
+  digitalWrite(zielona, HIGH);
+  for(int i=8; i&gt;0; i--) {
+    wyswietl(i);
+    for(int j=0; j&lt;4; j++) { tone(buzzer, 1000, 50); delay(250); }
+  }
+
+  // --- 4. ZMIANA NA CZERWONE ---
+  digitalWrite(zielona, LOW);
+  digitalWrite(zolta, HIGH);
+  for(int i=0; i&lt;7; i++) digitalWrite(segmenty[i], LOW);
+  delay(2000);
+  digitalWrite(zolta, LOW);
+  digitalWrite(czerwona, HIGH);
+
+  // --- 5. POTWIERDZENIE KOŃCA CYKLU ---
+  digitalWrite(triggerOut, HIGH); // Powiedz Masterowi: &quot;Skończyłem&quot;
+  delay(1000);
+  digitalWrite(triggerOut, LOW);
+}</code></pre></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h3>Jak połączyć kable między Arduino?</h3>
+  <ol>
+    <li>Połącz <strong>GND</strong> obu płytek (czarny kabel).</li>
+    <li>Połącz <strong>Pin 9 (Master)</strong> z <strong>Pin 1 (Slave)</strong>.</li>
+    <li>Połącz <strong>Pin 1 (Master)</strong> z <strong>Pin 9 (Slave)</strong>.</li>
+  </ol>
+  <h3>Co warto wiedzieć:</h3>
+  <ul>
+    <li><strong>Bezpieczeństwo (Interlock):</strong> Dzięki pętlom <code>while(digitalRead(...) == LOW)</code>, programy będą na siebie czekać. Jeśli jedno Arduino się zawiesi, drugie nie puści zielonego światła &quot;na oślep&quot;.</li>
+    <li><strong>Synchronizacja:</strong> Na początku oba światła będą czerwone przez 1 sekundę, co symuluje tzw. &quot;all-red interval&quot; na prawdziwych skrzyżowaniach (czas na opuszczenie skrzyżowania przez auta).</li>
+  </ul>
+</section>
+
+<hr class="section-divider">
+
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/sygnalizacja-09.jpg" alt="Realizacja układu sygnalizacji świetlnej — zdjęcie 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/sygnalizacja-10.jpg" alt="Realizacja układu sygnalizacji świetlnej — zdjęcie 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/sygnalizacja-11.jpg" alt="Realizacja układu sygnalizacji świetlnej — zdjęcie 3" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/sygnalizacja-12.jpg" alt="Realizacja układu sygnalizacji świetlnej — zdjęcie 4" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/sygnalizacja-13.jpg" alt="Realizacja układu sygnalizacji świetlnej — zdjęcie 5" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/sygnalizacja-14.jpg" alt="Realizacja układu sygnalizacji świetlnej — zdjęcie 6" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="trzy-sygnalizacje" data-toc="3 sygnalizacje v 2.0">
+  <h2>3 sygnalizacje v 2.0</h2>
+</div>
+
+<section class="content-card">
+  <h3>Schemat połączeń komunikacyjnych:</h3>
+  <ul>
+    <li>Master (Pin 9) → Slave 1 (Pin A0)</li>
+    <li>Slave 1 (Pin 9) → Slave 2 (Pin A0)</li>
+    <li>Slave 2 (Pin 9) → Master (Pin A0)</li>
+    <li>Ważne: Wszystkie Arduino muszą mieć połączone GND (masę)!</li>
+  </ul>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Kod dla Arduino A (Master)</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">3 sygnalizacje v 2.0 — Arduino A (Master)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>const int zielona = 11, zolta = 12, czerwona = 13, buzzer = 10;
+const int triggerOut = 9, echoIn = A0;
+const int segmenty[7] = {2, 3, 4, 5, 6, 7, 8};
+
+byte cyfry[10][7] = {
+  {1,1,1,1,1,1,0}, {0,1,1,0,0,0,0}, {1,1,0,1,1,0,1}, {1,1,1,1,0,0,1}, {0,1,1,0,0,1,1},
+  {1,0,1,1,0,1,1}, {1,0,1,1,1,1,1}, {1,1,1,0,0,0,0}, {1,1,1,1,1,1,1}, {1,1,1,1,0,1,1}
+};
+
+void setup() {
+  pinMode(zielona, OUTPUT); pinMode(zolta, OUTPUT); pinMode(czerwona, OUTPUT);
+  pinMode(buzzer, OUTPUT); pinMode(triggerOut, OUTPUT); pinMode(echoIn, INPUT);
+  for(int i=0; i&lt;7; i++) pinMode(segmenty[i], OUTPUT);
+}
+
+void wyswietl(int n) {
+  for(int i=0; i&lt;7; i++) digitalWrite(segmenty[i], cyfry[n % 10][i]);
+}
+
+void loop() {
+  // --- ZIELONE DLA MASTERA ---
+  digitalWrite(czerwona, LOW); digitalWrite(zielona, HIGH);
+  for(int i=8; i&gt;0; i--) {
+    wyswietl(i);
+    int piki = (i &lt;= 3) ? 8 : 4;
+    for(int j=0; j&lt;piki; j++) { tone(buzzer, 1000, 50); delay(1000/piki); }
+  }
+
+  // --- ZMIANA NA CZERWONE ---
+  digitalWrite(zielona, LOW); digitalWrite(zolta, HIGH);
+  for(int i=0; i&lt;7; i++) digitalWrite(segmenty[i], LOW);
+  delay(2000);
+  digitalWrite(zolta, LOW); digitalWrite(czerwona, HIGH);
+
+  // --- SYGNAŁ DLA SLAVE 1 ---
+  delay(500);
+  digitalWrite(triggerOut, HIGH); delay(500); digitalWrite(triggerOut, LOW);
+
+  // --- ODLICZANIE NA CZERWONYM (Czekanie na Slave 1 i 2) ---
+  for(int i=20; i&gt;0; i--) {
+    wyswietl(i);
+    tone(buzzer, 300, 50); // Niski ton na czerwonym
+   
+    // Sprawdzaj czy Slave 2 już skończył (bezpiecznik)
+    if(digitalRead(echoIn) == HIGH &amp;&amp; i &lt; 3) break;
+    delay(1000);
+  }
+}</code></pre></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h2 class="section-heading">Arduino B (Slave 1)</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">3 sygnalizacje v 2.0 — Arduino B (Slave 1)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>const int zielona = 11, zolta = 12, czerwona = 13, buzzer = 10;
+const int echoIn = A0, triggerOut = 9;
+const int segmenty[7] = {2, 3, 4, 5, 6, 7, 8};
+
+byte cyfry[10][7] = { /* identyczna tablica */
+  {1,1,1,1,1,1,0}, {0,1,1,0,0,0,0}, {1,1,0,1,1,0,1}, {1,1,1,1,0,0,1}, {0,1,1,0,0,1,1},
+  {1,0,1,1,0,1,1}, {1,0,1,1,1,1,1}, {1,1,1,0,0,0,0}, {1,1,1,1,1,1,1}, {1,1,1,1,0,1,1}
+};
+
+void setup() {
+  pinMode(zielona, OUTPUT); pinMode(zolta, OUTPUT); pinMode(czerwona, OUTPUT);
+  pinMode(buzzer, OUTPUT); pinMode(triggerOut, OUTPUT); pinMode(echoIn, INPUT);
+  for(int i=0; i&lt;7; i++) pinMode(segmenty[i], OUTPUT);
+}
+
+void wyswietl(int n) {
+  for(int i=0; i&lt;7; i++) digitalWrite(segmenty[i], cyfry[n % 10][i]);
+}
+
+void loop() {
+  digitalWrite(czerwona, HIGH);
+ 
+  // 1. CZEKAJ NA SYGNAŁ OD MASTERA (Pikanie na czerwonym)
+  while(digitalRead(echoIn) == LOW) {
+    wyswietl(0);
+    tone(buzzer, 300, 50);
+    delay(1000);
+  }
+
+  // 2. PRZYGOTOWANIE I ZIELONE
+  digitalWrite(zolta, HIGH); delay(1000);
+  digitalWrite(czerwona, LOW); digitalWrite(zolta, LOW); digitalWrite(zielona, HIGH);
+  for(int i=8; i&gt;0; i--) {
+    wyswietl(i);
+    int piki = (i &lt;= 3) ? 8 : 4;
+    for(int j=0; j&lt;piki; j++) { tone(buzzer, 1000, 50); delay(1000/piki); }
+  }
+
+  // 3. POWRÓT NA CZERWONE
+  digitalWrite(zielona, LOW); digitalWrite(zolta, HIGH);
+  for(int i=0; i&lt;7; i++) digitalWrite(segmenty[i], LOW);
+  delay(2000);
+  digitalWrite(zolta, LOW); digitalWrite(czerwona, HIGH);
+
+  // 4. SYGNAŁ DO SLAVE 2
+  digitalWrite(triggerOut, HIGH); delay(500); digitalWrite(triggerOut, LOW);
+
+  // 5. ODLICZANIE CZERWONEGO (Gdy Slave 2 ma zielone - ok. 10s)
+  for(int i=10; i&gt;0; i--) {
+    wyswietl(i);
+    tone(buzzer, 300, 50);
+    delay(1000);
+  }
+}</code></pre></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h2 class="section-heading">Arduino B (Slave 2)</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">3 sygnalizacje v 2.0 — Arduino B (Slave 2)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>const int zielona = 11, zolta = 12, czerwona = 13, buzzer = 10;
+const int echoIn = A0, triggerOut = 9;
+const int segmenty[7] = {2, 3, 4, 5, 6, 7, 8};
+
+byte cyfry[10][7] = { /* identyczna tablica */
+  {1,1,1,1,1,1,0}, {0,1,1,0,0,0,0}, {1,1,0,1,1,0,1}, {1,1,1,1,0,0,1}, {0,1,1,0,0,1,1},
+  {1,0,1,1,0,1,1}, {1,0,1,1,1,1,1}, {1,1,1,0,0,0,0}, {1,1,1,1,1,1,1}, {1,1,1,1,0,1,1}
+};
+
+void setup() {
+  pinMode(zielona, OUTPUT); pinMode(zolta, OUTPUT); pinMode(czerwona, OUTPUT);
+  pinMode(buzzer, OUTPUT); pinMode(triggerOut, OUTPUT); pinMode(echoIn, INPUT);
+  for(int i=0; i&lt;7; i++) pinMode(segmenty[i], OUTPUT);
+}
+
+void wyswietl(int n) {
+  for(int i=0; i&lt;7; i++) digitalWrite(segmenty[i], cyfry[n % 10][i]);
+}
+
+void loop() {
+  digitalWrite(czerwona, HIGH);
+ 
+  // 1. CZEKAJ NA SYGNAŁ OD SLAVE 1 (Pikanie na czerwonym)
+  while(digitalRead(echoIn) == LOW) {
+    wyswietl(0);
+    tone(buzzer, 300, 50);
+    delay(1000);
+  }
+
+  // 2. PRZYGOTOWANIE I ZIELONE
+  digitalWrite(zolta, HIGH); delay(1000);
+  digitalWrite(czerwona, LOW); digitalWrite(zolta, LOW); digitalWrite(zielona, HIGH);
+  for(int i=8; i&gt;0; i--) {
+    wyswietl(i);
+    int piki = (i &lt;= 3) ? 8 : 4;
+    for(int j=0; j&lt;piki; j++) { tone(buzzer, 1000, 50); delay(1000/piki); }
+  }
+
+  // 3. POWRÓT NA CZERWONE
+  digitalWrite(zielona, LOW); digitalWrite(zolta, HIGH);
+  for(int i=0; i&lt;7; i++) digitalWrite(segmenty[i], LOW);
+  delay(2000);
+  digitalWrite(zolta, LOW); digitalWrite(czerwona, HIGH);
+
+  // 4. SYGNAŁ ZWROTNY DO MASTERA
+  digitalWrite(triggerOut, HIGH); delay(500); digitalWrite(triggerOut, LOW);
+}</code></pre></div>
+</section>
+
+          <nav class="page-pager" aria-label="Nawigacja między zakładkami"><a class="pager-link" href="edison-v3.html"><span class="pager-label">&larr; Poprzednia zakładka</span><span class="pager-title">Edison V3</span></a><a class="pager-link pager-link--next" href="dioda-rgb.html"><span class="pager-label">Następna zakładka &rarr;</span><span class="pager-title">Dioda RGB</span></a></nav>
+        </article>
+        <aside class="toc-rail" id="tocRail" aria-label="Na tej stronie"><p class="toc-heading">Na tej stronie</p><ul class="toc-list" id="tocList"></ul></aside>
+      </main>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Wróć na górę strony" title="Wróć na górę">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="js/search-index.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

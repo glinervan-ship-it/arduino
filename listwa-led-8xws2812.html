@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programowanie mikrokontrolerów SP58 - Listwa LED 8xWS2812</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="listwa-led-8xws2812">
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu główne">
+      <a class="sidebar-brand" href="index.html">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/>
+            <path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/>
+          </svg>
+        </div>
+        <span class="brand-text">Programowanie mikrokontrolerów SP58</span>
+      </a>
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Strona główna</span></a></li>
+          <li><a class="nav-link" href="parking-helikopterow.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span>Parking helikopterów</span></a></li>
+          <li><a class="nav-link" href="czujnik-ds18b20.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg><span>Czujnik DS18B20</span></a></li>
+          <li><a class="nav-link" href="edison-v3.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg><span>Edison V3</span></a></li>
+          <li><a class="nav-link" href="sygnalizacja-swietlna.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg><span>Sygnalizacja świetlna</span></a></li>
+          <li><a class="nav-link" href="dioda-rgb.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Dioda RGB</span></a></li>
+          <li><a class="nav-link active" href="listwa-led-8xws2812.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="6" cy="12" r="1"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg><span>Listwa LED 8xWS2812</span></a></li>
+          <li><a class="nav-link" href="fotorezystor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Fotorezystor</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Pokaż pasek boczny" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-site">Programowanie mikrokontrolerów SP58</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-current">Listwa LED 8xWS2812</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="search-trigger" id="searchTrigger" aria-label="Otwórz pasek wyszukiwania">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Szukaj...</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Zmień motyw"></button>
+        </div>
+      </header>
+
+      <section class="page-hero">
+        <div class="hero-inner">
+          <div class="hero-badge"><span class="hero-dot" aria-hidden="true"></span><span>Programowanie mikrokontrolerów SP58</span></div>
+          <h1>Listwa LED 8xWS2812</h1>
+        </div>
+      </section>
+
+      <main class="content-layout">
+        <article class="article-content">
+          
+<section class="content-card" id="wprowadzenie" data-toc="Co to jest WS2812?">
+  <ul>
+    <li><strong>Co to jest WS2812?</strong> To inteligentne źródła światła LED. Każda dioda ma wbudowany sterownik, dzięki czemu możemy kontrolować każdą z osobna za pomocą tylko jednego pinu Arduino.</li>
+    <li><strong>Zasilanie:</strong> Diody działają na 5V. Ważne: 8 diod można zasilić z Arduino, ale dłuższe paski wymagają zewnętrznego zasilania.</li>
+  </ul>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card" id="co-bedzie-potrzebne" data-toc="Co będzie potrzebne?">
+  <h2 class="section-heading">Co będzie potrzebne?</h2>
+  <ul class="parts-list">
+    <li><span>Arduino UNO + kabel USB.</span></li>
+    <li><span>Listwa/pasek LED 8xWS2812 (5V).</span></li>
+    <li><span>Płytka stykowa</span></li>
+    <li><span>Przewody połączeniowe żeńsko-męskie</span></li>
+    <li><span>Przewody połączeniowe męsko-męskie</span></li>
+    <li><span>Rezystor 330Ω</span></li>
+    <li><span>Komputer z Arduino IDE.</span></li>
+  </ul>
+</section>
+
+<div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/ws2812-01.jpg" alt="Listwa LED 8xWS2812 — zdjęcie 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/ws2812-02.jpg" alt="Listwa LED 8xWS2812 — zdjęcie 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<section class="content-card" id="schemat-podlaczenia" data-toc="Schemat podłączenia">
+  <h2 class="section-heading">Schemat podłączenia</h2>
+  <div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/ws2812-03.png" alt="Schemat podłączenia listwy LED 8xWS2812" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+</section>
+
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/ws2812-04.jpg" alt="Podłączenie listwy 8xWS2812 — zdjęcie 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/ws2812-05.jpg" alt="Podłączenie listwy 8xWS2812 — zdjęcie 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/ws2812-06.jpg" alt="Podłączenie listwy 8xWS2812 — zdjęcie 3" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/ws2812-07.jpg" alt="Podłączenie listwy 8xWS2812 — zdjęcie 4" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<section class="content-card" id="oprogramowanie" data-toc="Oprogramowanie">
+  <h2 class="section-heading">Oprogramowanie</h2>
+  <ul>
+    <li><strong>Instalacja biblioteki:</strong> Otwórz Arduino IDE -&gt; Szkic -&gt; Dołącz bibliotekę -&gt; Zarządzaj bibliotekami -&gt; Wpisz &quot;Adafruit NeoPixel&quot; i zainstaluj.</li>
+  </ul>
+  <div style="margin: 16px 0;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/ws2812-08.png" alt="Instalacja biblioteki Adafruit NeoPixel — krok 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+  <div style="margin: 16px 0;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/ws2812-09.png" alt="Instalacja biblioteki Adafruit NeoPixel — krok 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+  <ul>
+    <li><strong>Pierwszy kod (świecenie na biało):</strong></li>
+  </ul>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>#include &lt;Adafruit_NeoPixel.h&gt;
+
+#define PIN        6 // Pin, do którego podłączony jest DIN
+#define NUMPIXELS 8  // Liczba diod
+
+// Ustawienie biblioteki: liczba diod, pin, typ, prędkość
+Adafruit_NeoPixel strip(NUMPIXELS, PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  strip.begin();           // Inicjalizacja
+  strip.setBrightness(50); // Jasność 0-255 (ważne dla bezpieczeństwa)
+}
+
+void loop() {
+  for(int i=0; i&lt;NUMPIXELS; i++) {
+    strip.setPixelColor(i, strip.Color(0, 150, 0)); // Kolor zielony (R,G,B)
+  }
+  strip.show(); // Wyświetl kolory
+}
+
+
+Animacja - &quot;Ścigacz&quot; 
+
+void loop() {
+  for(int i=0; i&lt;NUMPIXELS; i++) {
+    strip.clear(); // Czyść poprzedni stan
+    strip.setPixelColor(i, strip.Color(255, 0, 255)); // Fioletowy
+    strip.show();
+    delay(100); // Czas oczekiwania
+  }</code></pre></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card" id="zadania-ws2812" data-toc="Zadania">
+  <div class="accordion-controls" style="margin-bottom: 16px;">
+    <h2 class="section-heading" style="margin: 0;">Zadania</h2>
+    <button type="button" class="toggle-all-btn" data-accordion-toggle="zadania-ws2812">Rozwiń wszystkie</button>
+  </div>
+
+  <h3>Zadanie 1: Pierwsze kroki (Podstawowe)</h3>
+  <p>Zmodyfikuj kod w pętli <code>loop()</code>, aby uzyskać następujące kolory na całej listwie:</p>
+  <ul>
+    <li>Wypełnij całą listwę kolorem <strong>niebieskim</strong>.</li>
+    <li>Zmień jasność w <code>setup()</code> z poziomu 50 na <strong>10</strong>. Jak zmieniło się światło?</li>
+    <li>Ustaw kolor <strong>żółty</strong> (podpowiedź: żółty to połączenie Czerwonego i Zielonego).</li>
+  </ul>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 1 - rozwiązanie</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>#include &lt;Adafruit_NeoPixel.h&gt;
+
+#define PIN        6
+#define NUMPIXELS  8
+
+Adafruit_NeoPixel strip(NUMPIXELS, PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  strip.begin();
+  strip.setBrightness(30); // Bezpieczna jasność
+}
+
+void loop() {
+  // Cała listwa na niebiesko
+  for(int i=0; i&lt;NUMPIXELS; i++) {
+    strip.setPixelColor(i, strip.Color(0, 0, 255));
+  }
+  strip.show();
+  delay(1000);
+
+  // Cała listwa na żółto (Czerwony + Zielony)
+  for(int i=0; i&lt;NUMPIXELS; i++) {
+    strip.setPixelColor(i, strip.Color(255, 255, 0));
+  }
+  strip.show();
+  delay(1000);
+}</code></pre></div></div></details>
+
+  <h3 style="margin-top: 26px;">Zadanie 2: Flaga (Logiczne)</h3>
+  <p>Wykorzystaj pętlę <code>for</code> lub wpisz komendy jedna po drugiej, aby stworzyć <strong>barwy flagi Polski</strong>:</p>
+  <ul>
+    <li>Diody o numerach <strong>0, 1, 2, 3</strong> mają świecić na biało: <code>strip.Color(255, 255, 255)</code>.</li>
+    <li>Diody o numerach <strong>4, 5, 6, 7</strong> mają świecić na czerwono: <code>strip.Color(255, 0, 0)</code>.</li>
+  </ul>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 2 - rozwiązanie</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>#include &lt;Adafruit_NeoPixel.h&gt;
+
+#define PIN        6
+#define NUMPIXELS  8
+
+Adafruit_NeoPixel strip(NUMPIXELS, PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  strip.begin();
+  strip.setBrightness(20); // Przy białym kolorze ustawiamy małą jasność!
+}
+
+void loop() {
+  // Pierwsze 4 diody (0-3) na biało
+  for(int i=0; i&lt;4; i++) {
+    strip.setPixelColor(i, strip.Color(255, 255, 255));
+  }
+  // Kolejne 4 diody (4-7) na czerwono
+  for(int i=4; i&lt;8; i++) {
+    strip.setPixelColor(i, strip.Color(255, 0, 0));
+  }
+  strip.show();
+}</code></pre></div></div></details>
+
+  <h3 style="margin-top: 26px;">Zadanie 3: Prędkość animacji (Eksperymentalne)</h3>
+  <p>Wróć do kodu &quot;Ścigacza&quot; (animacja z punktu 4 scenariusza).</p>
+  <ul>
+    <li>Zmień wartość w <code>delay(100)</code> na <code>delay(30)</code>. Co się stało z ruchem światła?</li>
+    <li>Zmień wartość na <code>delay(1000)</code>. Ile czasu zajmuje teraz przejście światła przez całą listwę?</li>
+  </ul>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 3 - rozwiązanie</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>#include &lt;Adafruit_NeoPixel.h&gt;
+
+#define PIN        6
+#define NUMPIXELS  8
+
+Adafruit_NeoPixel strip(NUMPIXELS, PIN, NEO_GRB + NEO_KHZ800);
+
+// Zmienna do regulacji prędkości (zadanie 3)
+int predkosc = 100; // 100 ms to wersja standardowa, 30 ms to szybka
+
+void setup() {
+  strip.begin();
+  strip.setBrightness(40);
+}
+
+void loop() {
+  // Pętla przechodząca przez każdą diodę po kolei
+  for(int i=0; i&lt;NUMPIXELS; i++) {
+    strip.clear(); // Wyłączamy wszystkie diody przed zapaleniem kolejnej
+   
+    // Zapalamy tylko diodę o numerze &#x27;i&#x27; na fioletowo
+    strip.setPixelColor(i, strip.Color(255, 0, 255));
+   
+    strip.show();  // Wyślij dane do listwy
+   
+    delay(predkosc); // Czekamy (to tutaj uczeń zmienia wartość)
+  }
+}</code></pre></div></div></details>
+
+  <h3 style="margin-top: 26px;">Zadanie 4: Efekt syreny (Średniozaawansowane)</h3>
+  <p>Napisz program, w którym cała listwa miga na zmianę:</p>
+  <ol>
+    <li>Wszystkie diody na <strong>czerwono</strong>.</li>
+    <li>Czekaj 200 ms.</li>
+    <li>Wszystkie diody na <strong>niebiesko</strong>.</li>
+    <li>Czekaj 200 ms. <em>Podpowiedź: Użyj funkcji <code>strip.fill(strip.Color(R, G, B))</code> dla ułatwienia.</em></li>
+  </ol>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 4 - rozwiązanie (efekt syreny - policja)</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>#include &lt;Adafruit_NeoPixel.h&gt;
+
+#define PIN        6
+#define NUMPIXELS  8
+
+Adafruit_NeoPixel strip(NUMPIXELS, PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  strip.begin();
+  strip.setBrightness(50);
+}
+
+void loop() {
+  strip.fill(strip.Color(255, 0, 0)); // Całość na czerwono
+  strip.show();
+  delay(200);
+
+  strip.fill(strip.Color(0, 0, 255)); // Całość na niebiesko
+  strip.show();
+  delay(200);
+}</code></pre></div></div></details>
+
+  <h3 style="margin-top: 26px;">Zadanie 5: Magia losowości (Dla &quot;Mistrzów Kodu&quot;)</h3>
+  <p>Spróbuj sprawić, aby każda dioda zapalała się na losowy kolor. Wykorzystaj funkcję <code>random(max)</code>. <em>Przykład:</em></p>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Przykład</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>int r = random(256); // Losuje liczbę od 0 do 255
+int g = random(256);
+int b = random(256);
+strip.setPixelColor(i, strip.Color(r, g, b));</code></pre></div>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Zadanie 5 - rozwiązanie</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>#include &lt;Adafruit_NeoPixel.h&gt;
+
+#define PIN        6
+#define NUMPIXELS  8
+
+Adafruit_NeoPixel strip(NUMPIXELS, PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  strip.begin();
+  strip.setBrightness(40);
+  randomSeed(analogRead(0)); // Inicjalizacja generatora liczb losowych
+}
+
+void loop() {
+  for(int i=0; i&lt;NUMPIXELS; i++) {
+    // Losowanie wartości R, G, B z zakresu 0-255
+    int r = random(256);
+    int g = random(256);
+    int b = random(256);
+   
+    strip.setPixelColor(i, strip.Color(r, g, b));
+  }
+  strip.show();
+  delay(200); // Szybka zmiana kolorów
+}</code></pre></div></div></details>
+</section>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="projekt-miernik" data-toc="Projekt (miernik odległości)">
+  <h2>Projekt</h2>
+</div>
+
+<section class="content-card">
+  <p>Ten projekt to interaktywny <strong>wizualny miernik odległości</strong>. Łączy on świat fizyczny (czujnik ultradźwiękowy) ze światem efektów wizualnych (listwa LED), tworząc urządzenie, które „widzi” otoczenie i reaguje na nie zmianą kolorów.</p>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Co będzie potrzebne?</h2>
+  <ul class="parts-list">
+    <li><span>Arduino UNO + kabel USB.</span></li>
+    <li><span>Listwa/pasek LED 8xWS2812 (5V).</span></li>
+    <li><span>Płytka stykowa</span></li>
+    <li><span>Przewody połączeniowe żeńsko-męskie</span></li>
+    <li><span>Przewody połączeniowe męsko-męskie</span></li>
+    <li><span>Rezystor 330Ω</span></li>
+    <li><span>Komputer z Arduino IDE.</span></li>
+    <li><span>Dalmierz ultradźwiękowy HC-SR04</span></li>
+  </ul>
+</section>
+
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/ws2812-10.jpg" alt="Elementy projektu miernika odległości — zdjęcie 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/ws2812-11.jpg" alt="Elementy projektu miernika odległości — zdjęcie 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<section class="content-card">
+  <h2 class="section-heading">Schemat podłączenia</h2>
+  <div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/ws2812-12.png" alt="Schemat podłączenia listwy LED 8xWS2812 z czujnikiem HC-SR04" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+</section>
+
+<div class="media-grid media-grid--3"><figure class="media-frame"><img src="assets/images/ws2812-13.jpg" alt="Miernik odległości — zdjęcie 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/ws2812-14.jpg" alt="Miernik odległości — zdjęcie 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/ws2812-15.jpg" alt="Miernik odległości — zdjęcie 3" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/ws2812-16.jpg" alt="Miernik odległości — zdjęcie 4" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/ws2812-17.jpg" alt="Miernik odległości — zdjęcie 5" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<section class="content-card" id="oprogramowanie-projekt" data-toc="Oprogramowanie projektu">
+  <h2 class="section-heading">Oprogramowanie</h2>
+  <p>Program realizuje 3 strefy odległości:</p>
+  <ol>
+    <li><strong>Blisko (poniżej 10 cm):</strong> Czerwone światło (ostrzeżenie).</li>
+    <li><strong>Średnio (10-30 cm):</strong> Żółte światło (uwaga).</li>
+    <li><strong>Daleko (powyżej 30 cm):</strong> Zielone światło (bezpiecznie).</li>
+  </ol>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>#include &lt;Adafruit_NeoPixel.h&gt;
+
+// Konfiguracja LED
+#define LED_PIN     6
+#define NUMPIXELS   8
+
+// Konfiguracja HC-SR04
+#define TRIG_PIN    9
+#define ECHO_PIN    10
+
+Adafruit_NeoPixel strip(NUMPIXELS, LED_PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  // Inicjalizacja czujnika
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+ 
+  // Inicjalizacja listwy LED
+  strip.begin();
+  strip.setBrightness(40);
+  strip.show(); // Wyłącz wszystkie na starcie
+ 
+  Serial.begin(9600); // Do podglądu odległości w Monitorze Szeregów
+}
+
+void loop() {
+  // --- POMIAR ODLEGŁOŚCI ---
+  long duration, distance;
+ 
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+ 
+  duration = pulseIn(ECHO_PIN, HIGH);
+  distance = duration * 0.034 / 2; // Przeliczenie na cm
+ 
+  Serial.print(&quot;Odleglosc: &quot;);
+  Serial.print(distance);
+  Serial.println(&quot; cm&quot;);
+
+  // --- EFEKTY ŚWIETLNE ---
+  if (distance &lt; 10) {
+    // BLISKO: Czerwony
+    strip.fill(strip.Color(255, 0, 0));
+  }
+  else if (distance &gt;= 10 &amp;&amp; distance &lt;= 30) {
+    // ŚREDNIO: Żółty
+    strip.fill(strip.Color(255, 255, 0));
+  }
+  else {
+    // DALEKO: Zielony
+    strip.fill(strip.Color(0, 255, 0));
+  }
+
+  strip.show(); // Odśwież listwę
+  delay(100);   // Krótka przerwa dla stabilności pomiaru
+}</code></pre></div>
+</section>
+
+<section class="content-card" id="opis-projektu" data-toc="Opis krok po kroku">
+  <p>Oto szczegółowy opis tego, co dzieje się w tym układzie krok po kroku:</p>
+  <h3>1. Percepcja (Czujnik HC-SR04)</h3>
+  <p>Czujnik działa jak sonar u nietoperza. Wysyła niesłyszalną dla nas falę dźwiękową (Trig), która odbija się od przeszkody i wraca do odbiornika (Echo).</p>
+  <ul>
+    <li><strong>W kodzie:</strong> Program oblicza czas, jaki upłynął między wysłaniem a powrotem fali, i zamienia go na centymetry.</li>
+  </ul>
+
+  <h3>2. Przetwarzanie (Arduino)</h3>
+  <p>Mikrokontroler pełni rolę „mózgu”. Pobiera wynik z czujnika i analizuje go za pomocą instrukcji warunkowych (<code>if</code>, <code>else if</code>). Arduino sprawdza, w którym z trzech zaprogramowanych przedziałów mieści się aktualna odległość:</p>
+  <ul>
+    <li><strong>Strefa niebezpieczna:</strong> &lt;10cm</li>
+    <li><strong>Strefa ostrzegawcza:</strong> 10-30 cm</li>
+    <li><strong>Strefa bezpieczna:</strong> &gt;30 cm</li>
+  </ul>
+
+  <h3>3. Reakcja (Listwa LED WS2812)</h3>
+  <p>Na podstawie analizy Arduino wysyła sygnał cyfrowy do listwy LED. Zamiast nudnych liczb na ekranie komputera, użytkownik otrzymuje natychmiastową informację kolorystyczną:</p>
+  <ul>
+    <li><strong>Czerwony:</strong> Stop! Przeszkoda jest bardzo blisko.</li>
+    <li><strong>Żółty:</strong> Uwaga, zbliżasz się do obiektu.</li>
+    <li><strong>Zielony:</strong> Droga wolna, przeszkoda jest daleko.</li>
+  </ul>
+
+  <h3>Praktyczne zastosowania takiego projektu:</h3>
+  <p>Uczniowie mogą zobaczyć, że budują uproszczoną wersję systemów stosowanych w prawdziwym świecie, takich jak:</p>
+  <ul>
+    <li><strong>Asystent parkowania w samochodzie:</strong> Informuje kierowcę, ile miejsca zostało do ściany.</li>
+    <li><strong>System BHP w fabrykach:</strong> Ostrzega pracowników, gdy wejdą w niebezpieczną strefę wokół maszyny.</li>
+    <li><strong>Interaktywna lampka nocna:</strong> Która zmienia kolor lub jasność, gdy do niej podejdziemy.</li>
+  </ul>
+</section>
+
+          <nav class="page-pager" aria-label="Nawigacja między zakładkami"><a class="pager-link" href="dioda-rgb.html"><span class="pager-label">&larr; Poprzednia zakładka</span><span class="pager-title">Dioda RGB</span></a><a class="pager-link pager-link--next" href="fotorezystor.html"><span class="pager-label">Następna zakładka &rarr;</span><span class="pager-title">Fotorezystor</span></a></nav>
+        </article>
+        <aside class="toc-rail" id="tocRail" aria-label="Na tej stronie"><p class="toc-heading">Na tej stronie</p><ul class="toc-list" id="tocList"></ul></aside>
+      </main>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Wróć na górę strony" title="Wróć na górę">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="js/search-index.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programowanie mikrokontrolerów SP58 - Fotorezystor</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="fotorezystor">
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu główne">
+      <a class="sidebar-brand" href="index.html">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/>
+            <path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/>
+          </svg>
+        </div>
+        <span class="brand-text">Programowanie mikrokontrolerów SP58</span>
+      </a>
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Strona główna</span></a></li>
+          <li><a class="nav-link" href="parking-helikopterow.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span>Parking helikopterów</span></a></li>
+          <li><a class="nav-link" href="czujnik-ds18b20.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg><span>Czujnik DS18B20</span></a></li>
+          <li><a class="nav-link" href="edison-v3.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg><span>Edison V3</span></a></li>
+          <li><a class="nav-link" href="sygnalizacja-swietlna.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg><span>Sygnalizacja świetlna</span></a></li>
+          <li><a class="nav-link" href="dioda-rgb.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Dioda RGB</span></a></li>
+          <li><a class="nav-link" href="listwa-led-8xws2812.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="6" cy="12" r="1"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg><span>Listwa LED 8xWS2812</span></a></li>
+          <li><a class="nav-link active" href="fotorezystor.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Fotorezystor</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Pokaż pasek boczny" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-site">Programowanie mikrokontrolerów SP58</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-current">Fotorezystor</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="search-trigger" id="searchTrigger" aria-label="Otwórz pasek wyszukiwania">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Szukaj...</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Zmień motyw"></button>
+        </div>
+      </header>
+
+      <section class="page-hero">
+        <div class="hero-inner">
+          <div class="hero-badge"><span class="hero-dot" aria-hidden="true"></span><span>Programowanie mikrokontrolerów SP58</span></div>
+          <h1>Fotorezystor</h1>
+        </div>
+      </section>
+
+      <main class="content-layout">
+        <article class="article-content">
+          
+<section class="content-card" id="co-bedzie-potrzebne" data-toc="Co będzie potrzebne?">
+  <h2 class="section-heading">Co będzie potrzebne?</h2>
+  <ul class="parts-list">
+    <li><span>Arduino UNO + kabel USB.</span></li>
+    <li><span>Fotorezystor 20-30Ω</span></li>
+    <li><span>Płytka stykowa</span></li>
+    <li><span>Przewody połączeniowe żeńsko-męskie</span></li>
+    <li><span>Przewody połączeniowe męsko-męskie</span></li>
+    <li><span>Rezystor 330Ω</span></li>
+    <li><span>Komputer z Arduino IDE.</span></li>
+  </ul>
+</section>
+
+<div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/fotorezystor-01.jpg" alt="Elementy projektu Fotorezystor" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<section class="content-card" id="schemat-podlaczenia" data-toc="Schemat podłączenia">
+  <h2 class="section-heading">Schemat podłączenia</h2>
+  <div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/fotorezystor-02.png" alt="Schemat podłączenia fotorezystora 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+  <div style="margin-top: 16px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/fotorezystor-03.png" alt="Schemat podłączenia fotorezystora 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+</section>
+
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/fotorezystor-04.jpg" alt="Układ z fotorezystorem — zdjęcie 1" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/fotorezystor-05.jpg" alt="Układ z fotorezystorem — zdjęcie 2" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-grid"><figure class="media-frame"><img src="assets/images/fotorezystor-06.jpg" alt="Układ z fotorezystorem — zdjęcie 3" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/fotorezystor-07.jpg" alt="Układ z fotorezystorem — zdjęcie 4" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+<div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/fotorezystor-08.jpg" alt="Układ z fotorezystorem — zdjęcie 5" loading="lazy"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+
+<hr class="section-divider">
+
+<section class="content-card" id="oprogramowanie" data-toc="Oprogramowanie">
+  <h2 class="section-heading">Oprogramowanie</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Definiujemy piny
+const int FOTOREZYSTOR_PIN = A0;
+const int LED_PIN = 13;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);    // Pin 13 będzie wysyłał prąd do LED
+  Serial.begin(9600);          // Uruchamiamy podgląd na komputerze
+}
+
+void loop() {
+  // Odczytujemy wartość z fotorezystora (od 0 do 1023)
+  int poziomSwiatla = analogRead(FOTOREZYSTOR_PIN);
+ 
+  // Wypisujemy wartość na ekran, żeby uczeń mógł ją zobaczyć
+  Serial.print(&quot;Jasnosc: &quot;);
+  Serial.println(poziomSwiatla);
+
+  // LOGIKA: Jeśli wartość spadnie poniżej progu, zapal światło
+  // Przy rezystorze 330 ohm, spróbujcie wartości ok. 600-800
+  if (poziomSwiatla &lt; 700) {
+    digitalWrite(LED_PIN, HIGH); // Ciemno -&gt; Włącz LED
+  } else {
+    digitalWrite(LED_PIN, LOW);  // Jasno -&gt; Wyłącz LED
+  }
+
+  delay(100); // Mała przerwa, żeby dane nie migały za szybko
+}</code></pre></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card" id="zadania-foto" data-toc="Zadania">
+  <div class="accordion-controls" style="margin-bottom: 16px;">
+    <h2 class="section-heading" style="margin: 0;">Zadania</h2>
+    <button type="button" class="toggle-all-btn" data-accordion-toggle="zadania-foto">Rozwiń wszystkie</button>
+  </div>
+
+  <h3>Zadanie 1: &quot;Odwrócony Świat&quot; (Alarm Słoneczny)</h3>
+  <p><strong>Zadanie:</strong> Zmień kod tak, aby dioda zapalała się, gdy jest <strong>jasno</strong>, a gasła, gdy jest <strong>ciemno</strong>. (Przykład: alarm, który budzi nas, gdy wzejdzie słońce).</p>
+  <ul>
+    <li><strong>Rozwiązanie:</strong> Wystarczy zmienić znak porównania w instrukcji <code>if</code>.</li>
+  </ul>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Rozwiązanie zadania 1</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Zamiast: if (swiatlo &gt; prog)
+if (swiatlo &lt; prog) { // Teraz: jeśli światło jest mniejsze niż próg (czyli jest jasno)
+  digitalWrite(LAMPA, HIGH);
+} else {
+  digitalWrite(LAMPA, LOW);
+}</code></pre></div></div></details>
+
+  <h3 style="margin-top: 26px;">Zadanie 2: &quot;Mrugający Alarm&quot;</h3>
+  <p><strong>Zadanie:</strong> Spraw, aby dioda nie świeciła światłem ciągłym, ale <strong>mrugała</strong> szybko, gdy zrobi się ciemno (ostrzeżenie).</p>
+  <ul>
+    <li><strong>Rozwiązanie:</strong> Wewnątrz sekcji <code>if</code> dodajemy funkcje <code>delay</code>.</li>
+  </ul>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Rozwiązanie zadania 2</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>if (swiatlo &gt; prog) {
+  digitalWrite(LAMPA, HIGH);
+  delay(100);               // Czekaj 0,1 sekundy
+  digitalWrite(LAMPA, LOW);
+  delay(100);               // Czekaj 0,1 sekundy
+} else {
+  digitalWrite(LAMPA, LOW);
+}</code></pre></div></div></details>
+
+  <h3 style="margin-top: 26px;">Zadanie 3: &quot;Sygnalizacja Stanu&quot; (Dwie diody)</h3>
+  <p><strong>Zadanie:</strong> Dodaj drugą diodę (np. zieloną na pinie 12). Niech zielona świeci, gdy jest jasno (bezpiecznie), a czerwona (pin 13) zapala się tylko, gdy jest ciemno.</p>
+  <ul>
+    <li><strong>Rozwiązanie:</strong> Musisz dodać konfigurację nowego pinu w <code>setup</code> i sterować nim w <code>loop</code>.</li>
+  </ul>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Rozwiązanie zadania 3</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// W setup:
+pinMode(12, OUTPUT);
+
+// W loop:
+if (swiatlo &gt; prog) {
+  digitalWrite(13, HIGH); // Czerwona ON
+  digitalWrite(12, LOW);  // Zielona OFF
+} else {
+  digitalWrite(13, LOW);  // Czerwona OFF
+  digitalWrite(12, HIGH); // Zielona ON
+}</code></pre></div></div></details>
+
+  <h3 style="margin-top: 26px;">Zadanie 4: &quot;Leniwa Lampka&quot;</h3>
+  <p><strong>Zadanie:</strong> Spraw, aby lampka po wykryciu ciemności zapalała się dopiero po 2 sekundach (symulacja ochrony przed chwilowym cieniem, np. przelatującym ptakiem).</p>
+  <ul>
+    <li><strong>Rozwiązanie:</strong> Dodajemy długi <code>delay</code> przed włączeniem diody.</li>
+  </ul>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Rozwiązanie zadania 4</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>if (swiatlo &gt; prog) {
+  delay(2000);              // Czekaj 2 sekundy zanim zareagujesz
+  digitalWrite(LAMPA, HIGH);
+} else {
+  digitalWrite(LAMPA, LOW);
+}</code></pre></div></div></details>
+
+  <h3 style="margin-top: 26px;">Zadanie 5: &quot;Super Czułość&quot;</h3>
+  <p><strong>Zadanie:</strong> Zmień wartość zmiennej <code>prog</code> (próg) bezpośrednio w kodzie, tak aby lampka zapalała się nawet przy bardzo delikatnym cieniu dłoni.</p>
+  <ul>
+    <li><strong>Rozwiązanie:</strong> Uczniowie muszą spojrzeć na Monitor Szeregowy i wpisać liczbę o 10-20 większą niż ta, która pojawia się przy pełnym świetle.</li>
+  </ul>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Rozwiązanie zadania 5</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Przykładowo, jeśli Monitor pokazuje 50 przy świetle:
+int prog = 65; // Zmień tę wartość na mniejszą, aby zwiększyć czułość</code></pre></div></div></details>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card" id="jak-to-dziala" data-toc="Jak to działa?">
+  <h3>Jak to działa? (Zasada prosta)</h3>
+  <ol>
+    <li>
+      <strong>Gdy jest CIEMNO:</strong><br>
+      Wewnątrz fotorezystora prąd ma bardzo trudną drogę. To tak, jakby na drodze stało mnóstwo przeszkód.<br>
+      Prąd płynie bardzo słabo, bo <strong>opór (rezystancja) jest ogromny</strong>.
+    </li>
+    <li>
+      <strong>Gdy świeci ŚWIATŁO:</strong><br>
+      Cząsteczki światła (fotony) uderzają w powierzchnię fotorezystora i „wybijają” elektrony, które stają się wolne.<br>
+      To tak, jakby ktoś nagle uprzątnął przeszkody z drogi i otworzył dodatkowe pasy ruchu. Prąd może płynąć swobodnie, bo <strong>opór (rezystancja) gwałtownie spada</strong>.
+    </li>
+  </ol>
+
+  <h3>Dlaczego to jest ważne w Twoim projekcie?</h3>
+  <p>Arduino nie potrafi zmierzyć bezpośrednio „oporu”. Potrafi mierzyć tylko <strong>napięcie</strong> (wolty).<br>
+  Dlatego używamy Twojego rezystora <strong>330</strong>Ω jako partnera dla fotorezystora. Tworzą oni „dzielnik napięcia”. Wygląda to jak przeciąganie liny:</p>
+  <ul>
+    <li>Gdy fotorezystor dostaje światło, staje się „słaby” (mały opór), więc napięcie ucieka do ziemi (GND).</li>
+    <li>Gdy robi się ciemno, fotorezystor staje się „silny” (duży opór) i wypycha napięcie w stronę pinu <strong>A0</strong>.</li>
+  </ul>
+  <p>Dzięki temu Arduino widzi zmieniające się liczby w Monitorze Szeregowym.</p>
+
+  <h3>Ciekawostka dla uczniów</h3>
+  <p>Fotorezystory są robione z materiałów półprzewodnikowych (najczęściej z siarczku kadmu). To te same materiały, dzięki którym działają procesory w ich telefonach, ale tutaj wykorzystujemy ich najbardziej podstawową magiczną cechę: <strong>reakcję na światło</strong>.</p>
+</section>
+
+          <nav class="page-pager" aria-label="Nawigacja między zakładkami"><a class="pager-link" href="listwa-led-8xws2812.html"><span class="pager-label">&larr; Poprzednia zakładka</span><span class="pager-title">Listwa LED 8xWS2812</span></a></nav>
+        </article>
+        <aside class="toc-rail" id="tocRail" aria-label="Na tej stronie"><p class="toc-heading">Na tej stronie</p><ul class="toc-list" id="tocList"></ul></aside>
+      </main>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Wróć na górę strony" title="Wróć na górę">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="js/search-index.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
