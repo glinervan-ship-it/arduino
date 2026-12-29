@@ -693,29 +693,51 @@ img {
   width: 100%;
   overflow-x: auto;
   border-radius: 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   margin: 14px 0 4px;
+  box-shadow: var(--shadow-sm);
 }
 
 .pin-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   text-align: left;
+  background: var(--bg-surface);
 }
 
 .pin-table thead th {
-  background: var(--bg-surface-alt);
-  color: var(--text-primary);
+  background: var(--accent);
+  color: #ffffff;
   font-weight: 700;
   padding: 13px 18px;
   border-bottom: 1px solid var(--border-strong);
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="dark"] .pin-table thead th {
+  background: rgba(45, 212, 191, 0.2);
+  color: #5eead4;
+  border-right-color: var(--border-strong);
+}
+
+.pin-table thead th:last-child {
+  border-right: 0;
 }
 
 .pin-table tbody td {
   padding: 13px 18px;
   color: var(--text-secondary);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
+}
+
+.pin-table tbody td:last-child {
+  border-right: 0;
+}
+
+.pin-table tbody tr:nth-child(even) td {
+  background: var(--bg-surface-alt);
 }
 
 .pin-table tbody tr:last-child td {
