@@ -19,6 +19,12 @@ window.SP58_SEARCH_INDEX = [
     keywords: "zadanie 1 2 3 4 5 sygnal policji knight rider sos biegnace swiatlo wspolny start rozny czas d8 d9 d10 d11 blink"
   },
   {
+    title: "Przycisk",
+    href: "przycisk.html",
+    snippet: "Przycisk chwilowy tact switch (2 wyprowadzenia, 6 mm) jako wejście cyfrowe INPUT_PULLUP na pinie D2 sterujące diodą LED na pinie D8",
+    keywords: "przycisk tact switch 6 mm input_pullup d2 d8 gnd digitalread rezystor podciagajacy 330 led chwilowy wejscie cyfrowe"
+  },
+  {
     title: "Parking helikopterów",
     href: "parking-helikopterow.html",
     snippet: "Bluetooth 4.0 BLE HM-10, czujnik zbliżeniowy Halla NJK-5002C, SoftwareSerial, brzęczyk, MIT App Inventor 2",

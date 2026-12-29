@@ -928,6 +928,11 @@ code:not(pre code) {
   margin-inline: auto;
 }
 
+.media-frame--small {
+  max-width: 300px;
+  margin-inline: auto;
+}
+
 .media-zoom-hint {
   position: absolute;
   right: 12px;
