@@ -7,6 +7,18 @@ window.SP58_SEARCH_INDEX = [
     keywords: "strona glowna arduino sp58 start projekty mikrokontrolery"
   },
   {
+    title: "Dioda LED",
+    href: "dioda-led.html",
+    snippet: "Włączanie i wyłączanie diody LED na pinie D8 w Arduino UNO, rezystor 330 Ω, schemat połączeń oraz 5 zadań (policja, Knight Rider, SOS, biegnące światło)",
+    keywords: "dioda led d8 pin 8 anoda katoda rezystor 330 plytka stykowa dupont digitalwrite pinmode delay sygnal policji knight rider sos biegnace swiatlo wspolny start"
+  },
+  {
+    title: "Dioda LED — Zadania (1–5)",
+    href: "dioda-led.html#zadania-led",
+    snippet: "Sygnał policji, efekt Knight Rider, sygnalizacja SOS, biegnące światło i dwie diody w trybie wspólny start – różny czas",
+    keywords: "zadanie 1 2 3 4 5 sygnal policji knight rider sos biegnace swiatlo wspolny start rozny czas d8 d9 d10 d11 blink"
+  },
+  {
     title: "Parking helikopterów",
     href: "parking-helikopterow.html",
     snippet: "Bluetooth 4.0 BLE HM-10, czujnik zbliżeniowy Halla NJK-5002C, SoftwareSerial, brzęczyk, MIT App Inventor 2",
