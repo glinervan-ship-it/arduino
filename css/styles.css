@@ -893,6 +893,15 @@ code:not(pre code) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.media-grid--proportional {
+  grid-template-columns: var(--cols, repeat(2, minmax(0, 1fr)));
+}
+
+.media-grid--proportional .media-frame img {
+  height: 100%;
+  object-fit: cover;
+}
+
 .media-frame {
   position: relative;
   margin: 0;
@@ -1620,7 +1629,8 @@ code:not(pre code) {
     padding: 18px 16px;
   }
   .media-grid,
-  .media-grid--3 {
+  .media-grid--3,
+  .media-grid--proportional {
     grid-template-columns: 1fr;
   }
   .page-pager {

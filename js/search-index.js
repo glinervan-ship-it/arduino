@@ -31,6 +31,12 @@ window.SP58_SEARCH_INDEX = [
     keywords: "brzeczyk buzzer z generatorem bez generatora aktywny pasywny tone millis sygnal alarmowy syrena dwutonowa d8 d9 rezystor 330 165 660 szeregowe rownolegle"
   },
   {
+    title: "Gra rewolwerowiec",
+    href: "gra-rewolwerowiec.html",
+    snippet: "Dwuosobowy układ badający czas reakcji na 2 przyciskach (D2, D3) i 3 diodach LED (D8, D9, D10) z nieblokującym millis(), zboczem opadającym i randomSeed(A0)",
+    keywords: "gra rewolwerowiec czas reakcji dwuosobowy przycisk d2 d3 input_pullup led czerwona niebieska zielona d8 d9 d10 millis zbocze opadajace randomseed a0 enum automat stanow"
+  },
+  {
     title: "Parking helikopterów",
     href: "parking-helikopterow.html",
     snippet: "Bluetooth 4.0 BLE HM-10, czujnik zbliżeniowy Halla NJK-5002C, SoftwareSerial, brzęczyk, MIT App Inventor 2",

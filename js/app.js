@@ -13,6 +13,7 @@
     { id: "dioda-led", title: "Dioda LED", href: "dioda-led.html", icon: "lightbulb" },
     { id: "przycisk", title: "Przycisk", href: "przycisk.html", icon: "toggle" },
     { id: "brzeczyk", title: "Brzęczyk (Buzzer)", href: "brzeczyk.html", icon: "volume" },
+    { id: "gra-rewolwerowiec", title: "Gra rewolwerowiec", href: "gra-rewolwerowiec.html", icon: "crosshair" },
     { id: "parking-helikopterow", title: "Parking helikopterów", href: "parking-helikopterow.html", icon: "radio" },
     { id: "czujnik-ds18b20", title: "Czujnik DS18B20", href: "czujnik-ds18b20.html", icon: "thermometer" },
     { id: "edison-v3", title: "Edison V3", href: "edison-v3.html", icon: "bot" },

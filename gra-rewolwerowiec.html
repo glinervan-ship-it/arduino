@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programowanie mikrokontrolerów SP58 - Gra rewolwerowiec</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="gra-rewolwerowiec">
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu główne">
+      <a class="sidebar-brand" href="index.html">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/>
+            <path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/>
+          </svg>
+        </div>
+        <span class="brand-text">Programowanie mikrokontrolerów SP58</span>
+      </a>
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Strona główna</span></a></li>
+          <li><a class="nav-link" href="dioda-led.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Dioda LED</span></a></li>
+          <li><a class="nav-link" href="przycisk.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/></svg><span>Przycisk</span></a></li>
+          <li><a class="nav-link" href="brzeczyk.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Brzęczyk (Buzzer)</span></a></li>
+          <li><a class="nav-link active" href="gra-rewolwerowiec.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg><span>Gra rewolwerowiec</span></a></li>
+          <li><a class="nav-link" href="parking-helikopterow.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span>Parking helikopterów</span></a></li>
+          <li><a class="nav-link" href="czujnik-ds18b20.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg><span>Czujnik DS18B20</span></a></li>
+          <li><a class="nav-link" href="edison-v3.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg><span>Edison V3</span></a></li>
+          <li><a class="nav-link" href="sygnalizacja-swietlna.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg><span>Sygnalizacja świetlna</span></a></li>
+          <li><a class="nav-link" href="dioda-rgb.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Dioda RGB</span></a></li>
+          <li><a class="nav-link" href="listwa-led-8xws2812.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="6" cy="12" r="1"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg><span>Listwa LED 8xWS2812</span></a></li>
+          <li><a class="nav-link" href="fotorezystor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Fotorezystor</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Pokaż pasek boczny" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-site">Programowanie mikrokontrolerów SP58</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-current">Gra rewolwerowiec</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="search-trigger" id="searchTrigger" aria-label="Otwórz pasek wyszukiwania">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Szukaj...</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Zmień motyw"></button>
+        </div>
+      </header>
+
+      <section class="page-hero">
+        <div class="hero-inner">
+          <div class="hero-badge"><span class="hero-dot" aria-hidden="true"></span><span>Programowanie mikrokontrolerów SP58</span></div>
+          <h1>Gra rewolwerowiec</h1>
+        </div>
+      </section>
+
+      <main class="content-layout">
+        <article class="article-content">
+          
+<section class="content-card" id="opis-projektu" data-toc="Opis projektu">
+  <h2 class="section-heading">Opis projektu</h2>
+  <p>Gra rewolwerowiec to dwuosobowy układ badający czas reakcji. Runda rozpoczyna się od losowego czasu oczekiwania (2–5 s), po którym zapala się niebieska dioda sygnałowa. Wygrywa gracz, który jako pierwszy wciśnie swój przycisk po pojawieniu się sygnału — zapala się wówczas jego dioda (czerwona dla Gracza 1 lub zielona dla Gracza 2) na 3 sekundy, po czym automatycznie startuje kolejna runda.</p>
+  <p>Program odmierza czas bez zatrzymywania pracy Arduino (za pomocą funkcji <code>millis()</code>) i reaguje wyłącznie na sam moment kliknięcia przycisku, a nie jego ciągłe przytrzymywanie. Dzięki temu nie da się oszukiwać, trzymając przycisk na zapas przed zapaleniem niebieskiej diody.</p>
+</section>
+
+<section class="content-card" id="lista-komponentow" data-toc="Lista komponentów">
+  <h2 class="section-heading">Lista komponentów</h2>
+  <ul class="parts-list">
+    <li><span>Arduino UNO z przewodem USB – 1 kpl.</span></li>
+    <li><span>Płytka stykowa (breadboard) – 1 szt.</span></li>
+    <li><span>Przycisk tact switch (2 wyprowadzenia, 6 mm) – 2 szt.</span></li>
+    <li><span>Dioda LED 5 mm czerwona (Gracz 1) – 1 szt.</span></li>
+    <li><span>Dioda LED 5 mm niebieska (sygnał startu) – 1 szt.</span></li>
+    <li><span>Dioda LED 5 mm zielona (Gracz 2) – 1 szt.</span></li>
+    <li><span>Rezystor 330 Ω – 3 szt. (po jednym na każdą diodę LED)</span></li>
+    <li><span>Przewody połączeniowe męsko-męskie – ok. 10 szt.</span></li>
+  </ul>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card" id="zestawienie-pinow" data-toc="Zestawienie połączeń pinów">
+  <h2 class="section-heading">Zestawienie połączeń pinów</h2>
+  <div style="margin-bottom: 20px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/gra-rewolwerowiec-schemat.webp" width="1280" height="527" alt="Schemat połączeń gry rewolwerowiec — dwa przyciski (D2, D3) i trzy diody LED z rezystorami 330 Ω (D8, D9, D10)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+  <div class="table-wrap"><table class="pin-table"><thead><tr><th>Element</th><th>Wyprowadzenie elementu</th><th>Pin Arduino UNO</th><th>Uwagi / elementy bierne</th></tr></thead><tbody><tr><td><strong>Przycisk Gracza 1 (tact switch 2-pin)</strong></td><td>Nóżka 1</td><td><span class="pin-badge">D2</span></td><td>Tryb <code>INPUT_PULLUP</code> (bez zewnętrznego rezystora)</td></tr><tr><td><strong>Przycisk Gracza 1 (tact switch 2-pin)</strong></td><td>Nóżka 2</td><td><span class="pin-badge">GND</span></td><td>Wspólna szyna masy</td></tr><tr><td><strong>Przycisk Gracza 2 (tact switch 2-pin)</strong></td><td>Nóżka 1</td><td><span class="pin-badge">D3</span></td><td>Tryb <code>INPUT_PULLUP</code> (bez zewnętrznego rezystora)</td></tr><tr><td><strong>Przycisk Gracza 2 (tact switch 2-pin)</strong></td><td>Nóżka 2</td><td><span class="pin-badge">GND</span></td><td>Wspólna szyna masy</td></tr><tr><td><strong>Dioda LED czerwona (Gracz 1)</strong></td><td>Anoda (+)</td><td><span class="pin-badge">D8</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Dioda LED czerwona (Gracz 1)</strong></td><td>Katoda (-)</td><td><span class="pin-badge">GND</span></td><td>Krótsza nóżka / spłaszczenie obudowy</td></tr><tr><td><strong>Dioda LED niebieska (Start)</strong></td><td>Anoda (+)</td><td><span class="pin-badge">D9</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Dioda LED niebieska (Start)</strong></td><td>Katoda (-)</td><td><span class="pin-badge">GND</span></td><td>Krótsza nóżka / spłaszczenie obudowy</td></tr><tr><td><strong>Dioda LED zielona (Gracz 2)</strong></td><td>Anoda (+)</td><td><span class="pin-badge">D10</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Dioda LED zielona (Gracz 2)</strong></td><td>Katoda (-)</td><td><span class="pin-badge">GND</span></td><td>Krótsza nóżka / spłaszczenie obudowy</td></tr><tr><td><strong>Generator liczb losowych</strong></td><td>Brak podłączenia</td><td><span class="pin-badge">A0</span></td><td>Pin pozostaje wolny (źródło szumu dla <code>randomSeed()</code>)</td></tr></tbody></table></div>
+  <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 16px;">
+    <div class="media-grid"><figure class="media-frame"><img src="assets/images/gra-rewolwerowiec-01.webp" width="1280" height="720" alt="Podłączenie przewodów do pinów D2, D3, D8, D9, D10 i GND w Arduino UNO" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/gra-rewolwerowiec-02.webp" width="1280" height="720" alt="Podłączenie przycisków, trzech diod LED i rezystorów 330 Ω na płytce stykowej" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+    <div class="media-grid media-grid--proportional" style="--cols: 1.022fr 1.778fr;"><figure class="media-frame"><img src="assets/images/gra-rewolwerowiec-03.webp" width="1280" height="1253" alt="Gotowy układ Gra rewolwerowiec podłączony do Arduino UNO — widok 1" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/gra-rewolwerowiec-04.webp" width="1280" height="720" alt="Gotowy układ Gra rewolwerowiec podłączony do Arduino UNO — widok 2" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card" id="kod-cpp" data-toc="Kod C++">
+  <h2 class="section-heading">Kod C++</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">C++</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Gra rewolwerowiec - wersja podstawowa (nieblokująca, oparta na millis())
+
+// Definicje pinów
+const int PIN_PRZYCISK_G1 = 2;   // Przycisk Gracza 1 (INPUT_PULLUP)
+const int PIN_PRZYCISK_G2 = 3;   // Przycisk Gracza 2 (INPUT_PULLUP)
+
+const int PIN_LED_G1 = 8;        // Dioda czerwona - wygrana Gracza 1
+const int PIN_LED_START = 9;     // Dioda niebieska - sygnał startu
+const int PIN_LED_G2 = 10;       // Dioda zielona - wygrana Gracza 2
+
+// Parametry czasowe (ms)
+const unsigned long MIN_OCZEKIWANIE = 2000;  // Minimalny czas do sygnału
+const unsigned long MAX_OCZEKIWANIE = 5000;  // Maksymalny czas do sygnału
+const unsigned long CZAS_WYNIKU = 3000;      // Czas świecenia diody zwycięzcy
+
+// Stany automatu gry
+enum StanGry {
+  OCZEKIWANIE,
+  SYGNAL,
+  WYNIK
+};
+
+StanGry stanGry = OCZEKIWANIE;
+
+unsigned long czasStartuStanu = 0;
+unsigned long losowyCzasOczekiwania = 0;
+
+// Poprzednie stany przycisków (wykrywanie zbocza opadającego blokuje przytrzymanie przycisku)
+int poprzedniStanG1 = HIGH;
+int poprzedniStanG2 = HIGH;
+
+// Reset diod i losowanie czasu dla nowej rundy
+void rozpocznijRunde() {
+  digitalWrite(PIN_LED_G1, LOW);
+  digitalWrite(PIN_LED_START, LOW);
+  digitalWrite(PIN_LED_G2, LOW);
+
+  losowyCzasOczekiwania = random(MIN_OCZEKIWANIE, MAX_OCZEKIWANIE + 1);
+  czasStartuStanu = millis();
+  stanGry = OCZEKIWANIE;
+
+  Serial.println(&quot;--- Nowa runda: czekaj na niebieska diode ---&quot;);
+}
+
+void setup() {
+  Serial.begin(9600);
+
+  // Przyciski podłączone do GND z wewnętrznym rezystorem podciągającym
+  pinMode(PIN_PRZYCISK_G1, INPUT_PULLUP);
+  pinMode(PIN_PRZYCISK_G2, INPUT_PULLUP);
+
+  // Wyjścia dla diod LED
+  pinMode(PIN_LED_G1, OUTPUT);
+  pinMode(PIN_LED_START, OUTPUT);
+  pinMode(PIN_LED_G2, OUTPUT);
+
+  // Inicjalizacja generatora losowego szumem z niepodłączonego pinu A0
+  randomSeed(analogRead(A0));
+
+  rozpocznijRunde();
+}
+
+void loop() {
+  unsigned long teraz = millis();
+
+  // Odczyt aktualnego stanu przycisków (LOW = wciśnięty)
+  int stanG1 = digitalRead(PIN_PRZYCISK_G1);
+  int stanG2 = digitalRead(PIN_PRZYCISK_G2);
+
+  // Wykrycie pojedynczego wciśnięcia (przejście HIGH -&gt; LOW)
+  bool wcisnietoG1 = (poprzedniStanG1 == HIGH &amp;&amp; stanG1 == LOW);
+  bool wcisnietoG2 = (poprzedniStanG2 == HIGH &amp;&amp; stanG2 == LOW);
+
+  switch (stanGry) {
+    case OCZEKIWANIE:
+      // Zapalenie diody sygnałowej po upływie wylosowanego czasu
+      if (teraz - czasStartuStanu &gt;= losowyCzasOczekiwania) {
+        digitalWrite(PIN_LED_START, HIGH);
+        czasStartuStanu = teraz;
+        stanGry = SYGNAL;
+        Serial.println(&quot;START!&quot;);
+      }
+      break;
+
+    case SYGNAL:
+      // Rejestracja zwycięzcy i pomiar czasu reakcji
+      if (wcisnietoG1) {
+        unsigned long czasReakcji = teraz - czasStartuStanu;
+        digitalWrite(PIN_LED_START, LOW);
+        digitalWrite(PIN_LED_G1, HIGH);
+        czasStartuStanu = teraz;
+        stanGry = WYNIK;
+        Serial.print(&quot;Wygrywa Gracz 1 (czerwona)! Czas reakcji: &quot;);
+        Serial.print(czasReakcji);
+        Serial.println(&quot; ms&quot;);
+      } else if (wcisnietoG2) {
+        unsigned long czasReakcji = teraz - czasStartuStanu;
+        digitalWrite(PIN_LED_START, LOW);
+        digitalWrite(PIN_LED_G2, HIGH);
+        czasStartuStanu = teraz;
+        stanGry = WYNIK;
+        Serial.print(&quot;Wygrywa Gracz 2 (zielona)! Czas reakcji: &quot;);
+        Serial.print(czasReakcji);
+        Serial.println(&quot; ms&quot;);
+      }
+      break;
+
+    case WYNIK:
+      // Automatyczne rozpoczęcie kolejnej rundy po upływie czasu prezentacji
+      if (teraz - czasStartuStanu &gt;= CZAS_WYNIKU) {
+        rozpocznijRunde();
+      }
+      break;
+  }
+
+  // Zapamiętanie stanu przycisków do kolejnego obiegu pętli
+  poprzedniStanG1 = stanG1;
+  poprzedniStanG2 = stanG2;
+}</code></pre></div>
+</section>
+
+          <nav class="page-pager" aria-label="Nawigacja między zakładkami"><a class="pager-link" href="brzeczyk.html"><span class="pager-label">&larr; Poprzednia zakładka</span><span class="pager-title">Brzęczyk (Buzzer)</span></a><a class="pager-link pager-link--next" href="parking-helikopterow.html"><span class="pager-label">Następna zakładka &rarr;</span><span class="pager-title">Parking helikopterów</span></a></nav>
+        </article>
+        <aside class="toc-rail" id="tocRail" aria-label="Na tej stronie"><p class="toc-heading">Na tej stronie</p><ul class="toc-list" id="tocList"></ul></aside>
+      </main>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Wróć na górę strony" title="Wróć na górę">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="js/search-index.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
