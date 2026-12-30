@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programowanie mikrokontrolerów SP58 - Brzęczyk (Buzzer)</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="brzeczyk">
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu główne">
+      <a class="sidebar-brand" href="index.html">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/>
+            <path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/>
+          </svg>
+        </div>
+        <span class="brand-text">Programowanie mikrokontrolerów SP58</span>
+      </a>
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Strona główna</span></a></li>
+          <li><a class="nav-link" href="dioda-led.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Dioda LED</span></a></li>
+          <li><a class="nav-link" href="przycisk.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/></svg><span>Przycisk</span></a></li>
+          <li><a class="nav-link active" href="brzeczyk.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Brzęczyk (Buzzer)</span></a></li>
+          <li><a class="nav-link" href="parking-helikopterow.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span>Parking helikopterów</span></a></li>
+          <li><a class="nav-link" href="czujnik-ds18b20.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg><span>Czujnik DS18B20</span></a></li>
+          <li><a class="nav-link" href="edison-v3.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg><span>Edison V3</span></a></li>
+          <li><a class="nav-link" href="sygnalizacja-swietlna.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg><span>Sygnalizacja świetlna</span></a></li>
+          <li><a class="nav-link" href="dioda-rgb.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Dioda RGB</span></a></li>
+          <li><a class="nav-link" href="listwa-led-8xws2812.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="6" cy="12" r="1"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg><span>Listwa LED 8xWS2812</span></a></li>
+          <li><a class="nav-link" href="fotorezystor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Fotorezystor</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Pokaż pasek boczny" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-site">Programowanie mikrokontrolerów SP58</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-current">Brzęczyk (Buzzer)</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="search-trigger" id="searchTrigger" aria-label="Otwórz pasek wyszukiwania">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Szukaj...</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Zmień motyw"></button>
+        </div>
+      </header>
+
+      <section class="page-hero">
+        <div class="hero-inner">
+          <div class="hero-badge"><span class="hero-dot" aria-hidden="true"></span><span>Programowanie mikrokontrolerów SP58</span></div>
+          <h1>Brzęczyk (Buzzer)</h1>
+          <p class="hero-subtitle">z generatorem i bez generatora</p>
+        </div>
+      </section>
+
+      <main class="content-layout">
+        <article class="article-content">
+          
+<section class="content-card" id="opis-komponentu" data-toc="Opis komponentu">
+  <h2 class="section-heading">Opis komponentu</h2>
+  <p>Brzęczyk (buzzer) to przetwornik elektroakustyczny służący do generowania sygnałów dźwiękowych w układach elektronicznych. Wykorzystuje się go do sygnalizacji stanów pracy urządzenia, alarmów, potwierdzania naciśnięcia przycisków oraz odtwarzania prostych melodii.</p>
+  <div style="margin-top: 20px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/brzeczyk-komponenty.webp" width="1280" height="901" alt="Komponenty do projektów z brzęczykiem — Arduino UNO, płytka stykowa, rezystory 330 Ω, przewody męsko-męskie i żeńsko-żeńskie oraz oba brzęczyki" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Różnica między brzęczykiem z generatorem a bez generatora</h2>
+  <ul>
+    <li><strong>Brzęczyk z generatorem (aktywny):</strong> posiada wbudowany układ elektroniczny generujący drgania o stałej częstotliwości. Do wydania dźwięku wystarczy podać stałe napięcie zasilania (stan wysoki <code>HIGH</code> na pinie Arduino). Zawsze gra jednym, fabrycznie ustalonym tonem – nie można programowo zmieniać jego wysokości.</li>
+    <li><strong>Brzęczyk bez generatora (pasywny):</strong> to sama membrana piezoelektryczna lub elektromagnetyczna bez wbudowanej elektroniki. Podanie stałego napięcia spowoduje jedynie ciche kliknięcie. Aby wydobyć dźwięk, mikrokontroler musi dostarczać sygnał zmienny (falę prostokątną o zadanej częstotliwości, np. za pomocą funkcji <code>tone()</code>). Pozwala to generować dźwięki o dowolnej wysokości i grać proste melodie.</li>
+  </ul>
+  <div style="margin-top: 20px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/brzeczyk-porownanie.webp" width="1280" height="861" alt="Porównanie brzęczyków — brzęczyk z generatorem (ON/OFF, GND) i brzęczyk bez generatora (-SIG)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+</section>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="projekt-1" data-toc="Projekt 1">
+  <h2>Projekt 1: Sygnał alarmowy (brzęczyk z generatorem)</h2>
+</div>
+
+<section class="content-card">
+  <h2 class="section-heading">Cel projektu</h2>
+  <p>Zbudowanie prostego sygnalizatora alarmowego, który w regularnych odstępach czasu włącza i wyłącza brzęczyk z generatorem bez blokowania programu (z wykorzystaniem <code>millis()</code>).</p>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Komponenty</h2>
+  <ul class="parts-list">
+    <li><span>Arduino UNO – 1 szt.</span></li>
+    <li><span>Brzęczyk (buzzer) 5 V z generatorem (aktywny) – 1 szt.</span></li>
+    <li><span>Rezystor 330 Ω – 1 szt. (lub 2 szt. połączone równolegle w celu zwiększenia głośności)</span></li>
+    <li><span>Płytka stykowa – 1 szt.</span></li>
+    <li><span>Przewody połączeniowe męsko-męskie – 1 kpl.</span></li>
+  </ul>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Zestawienie połączeń pinów</h2>
+  <div style="margin-bottom: 20px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/brzeczyk-p1-schemat.webp" width="1280" height="486" alt="Projekt 1 — schemat połączeń (brzęczyk z generatorem przez dwa rezystory 330 Ω równolegle na pinie D8)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+  <div class="table-wrap"><table class="pin-table"><thead><tr><th>Komponent</th><th>Wyprowadzenie komponentu</th><th>Pin Arduino UNO</th><th>Uwagi i elementy bierne</th></tr></thead><tbody><tr><td><strong>Brzęczyk z generatorem</strong></td><td>ON/OFF (czerwony / +)</td><td><span class="pin-badge">D8</span></td><td>Szeregowo przez rezystor 330 Ω (jeśli dźwięk jest zbyt cichy lub brzęczyk się nie wzbudza, połącz równolegle dwa rezystory 330 Ω = 165 Ω)</td></tr><tr><td><strong>Brzęczyk z generatorem</strong></td><td>GND (czarny / -)</td><td><span class="pin-badge">GND</span></td><td>Masa wspólna układu</td></tr></tbody></table></div>
+  <div style="margin-top: 20px;">
+    <div class="media-grid"><figure class="media-frame"><img src="assets/images/brzeczyk-p1-01.webp" width="1280" height="792" alt="Projekt 1 — podłączenie brzęczyka z generatorem i dwóch rezystorów 330 Ω do Arduino UNO — widok 1" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/brzeczyk-p1-02.webp" width="1280" height="813" alt="Projekt 1 — zbliżenie podłączenia brzęczyka z generatorem na płytce stykowej — widok 2" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+  </div>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Warto wiedzieć: połączenie szeregowe i równoległe rezystorów</h2>
+  <ul>
+    <li><strong>Połączenie szeregowe</strong> – rezystory łączy się jeden za drugim (koniec pierwszego z początkiem drugiego). Prąd ma tylko jedną drogę, dlatego opory sumują się (<em>R</em><sub>z</sub> = <em>R</em><sub>1</sub> + <em>R</em><sub>2</sub>). Dwa rezystory 330 Ω połączone szeregowo dają 660 Ω.</li>
+    <li><strong>Połączenie równoległe</strong> – rezystory łączy się obok siebie (ich początki razem i końce razem). Prąd rozdziela się na dwie ścieżki, więc opór zastępczy maleje. Dla dwóch identycznych rezystorów opór zmniejsza się dokładnie o połowę (<em>R</em><sub>z</sub> = <em>R</em> / 2). Dwa rezystory 330 Ω połączone równolegle dają 165 Ω, dzięki czemu przez brzęczyk płynie większy prąd i gra on głośniej.</li>
+  </ul>
+  <div style="margin-top: 20px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/brzeczyk-rezystory.webp" width="1344" height="756" alt="Połączenie rezystorów na płytce stykowej — szeregowe vs równoległe na przykładzie dwóch rezystorów 330 Ω" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Kod C++</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">C++</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Projekt 1: Sygnał alarmowy – brzęczyk z generatorem (aktywny)
+const int BUZZER = 8;
+unsigned long czas = 0;
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+}
+
+void loop() {
+  if (millis() - czas &gt;= 500) {
+    czas = millis();
+    digitalWrite(BUZZER, !digitalRead(BUZZER)); // Zmiana stanu co 500 ms
+  }
+}</code></pre></div>
+</section>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="projekt-2" data-toc="Projekt 2">
+  <h2>Projekt 2: Syrena dwutonowa (brzęczyk bez generatora)</h2>
+</div>
+
+<section class="content-card">
+  <h2 class="section-heading">Cel projektu</h2>
+  <p>Zbudowanie układu generującego naprzemiennie dwa różne tony (efekt syreny alarmowej) za pomocą funkcji <code>tone()</code> i nieblokującego odmierzania czasu <code>millis()</code>.</p>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Komponenty</h2>
+  <ul class="parts-list">
+    <li><span>Arduino UNO – 1 szt.</span></li>
+    <li><span>Brzęczyk (buzzer) bez generatora (pasywny) – 1 szt.</span></li>
+    <li><span>Rezystor 330 Ω – 1 szt.</span></li>
+    <li><span>Płytka stykowa – 1 szt.</span></li>
+    <li><span>Przewody połączeniowe męsko-męskie – 1 kpl.</span></li>
+    <li><span>Przewody połączeniowe żeńsko-żeńskie – 1 kpl.</span></li>
+  </ul>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Zestawienie połączeń pinów</h2>
+  <div style="margin-bottom: 20px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/brzeczyk-p2-schemat.webp" width="1280" height="525" alt="Projekt 2 — schemat połączeń (brzęczyk bez generatora przez rezystor 330 Ω na pinie D9)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+  <div class="table-wrap"><table class="pin-table"><thead><tr><th>Komponent</th><th>Wyprowadzenie komponentu</th><th>Pin Arduino UNO</th><th>Uwagi i elementy bierne</th></tr></thead><tbody><tr><td><strong>Brzęczyk bez generatora</strong></td><td>SIG (czerwony / +)</td><td><span class="pin-badge">D9</span></td><td>Szeregowo przez rezystor 330 Ω; sterowanie funkcją <code>tone()</code></td></tr><tr><td><strong>Brzęczyk bez generatora</strong></td><td>- (czarny / -)</td><td><span class="pin-badge">GND</span></td><td>Masa wspólna układu</td></tr></tbody></table></div>
+  <div style="margin-top: 20px;">
+    <div class="media-grid"><figure class="media-frame"><img src="assets/images/brzeczyk-p2-01.webp" width="1280" height="1135" alt="Projekt 2 — podłączenie brzęczyka bez generatora i rezystora 330 Ω do Arduino UNO — widok 1" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/brzeczyk-p2-02.webp" width="1280" height="720" alt="Projekt 2 — zbliżenie układu z brzęczykiem bez generatora na pinie D9 — widok 2" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+  </div>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Kod C++</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">C++</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Projekt 2: Syrena dwutonowa – brzęczyk bez generatora (pasywny)
+const int BUZZER = 9;
+unsigned long czas = 0;
+bool wysokiTon = false;
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+}
+
+void loop() {
+  if (millis() - czas &gt;= 400) {
+    czas = millis();
+    wysokiTon = !wysokiTon;
+    if (wysokiTon) tone(BUZZER, 900); // Wyższy ton [Hz]
+    else tone(BUZZER, 600);           // Niższy ton [Hz]
+  }
+}</code></pre></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card" id="zadania-brzeczyk" data-toc="Zadania">
+  <div class="accordion-controls" style="margin-bottom: 16px;">
+    <h2 class="section-heading" style="margin: 0;">Zadania</h2>
+    <button type="button" class="toggle-all-btn" data-accordion-toggle="zadania-brzeczyk">Rozwiń wszystkie</button>
+  </div>
+
+  <h3>Zadanie 1: Aparat do alfabetu Morse'a (brzęczyk z generatorem + przycisk)</h3>
+  <p><strong>Polecenie:</strong> Podłącz przycisk (tact switch) oraz brzęczyk z generatorem. Dopóki przycisk jest wciśnięty, brzęczyk ma wydawać ciągły dźwięk. Po puszczeniu przycisku powinien natychmiast zamilknąć.</p>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Rozwiązanie — Zadanie 1: Aparat do alfabetu Morse'a</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><p><strong>Rozwiązanie – zestawienie połączeń:</strong></p><div style="margin: 12px 0 18px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/brzeczyk-z1-schemat.webp" width="1280" height="522" alt="Zadanie 1 — schemat połączeń (brzęczyk z generatorem na D8 i przycisk na D2)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><div class="table-wrap"><table class="pin-table"><thead><tr><th>Komponent</th><th>Wyprowadzenie komponentu</th><th>Pin Arduino UNO</th><th>Uwagi i elementy bierne</th></tr></thead><tbody><tr><td><strong>Brzęczyk z generatorem</strong></td><td>ON/OFF (czerwony / +)</td><td><span class="pin-badge">D8</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Brzęczyk z generatorem</strong></td><td>GND (czarny / -)</td><td><span class="pin-badge">GND</span></td><td>Masa wspólna układu</td></tr><tr><td><strong>Przycisk – tact switch (2 wypr., 6 mm)</strong></td><td>Wyprowadzenie 1</td><td><span class="pin-badge">D2</span></td><td>Wewnętrzny rezystor <code>INPUT_PULLUP</code></td></tr><tr><td><strong>Przycisk – tact switch (2 wypr., 6 mm)</strong></td><td>Wyprowadzenie 2</td><td><span class="pin-badge">GND</span></td><td>Masa wspólna układu</td></tr></tbody></table></div><div style="margin-top: 18px;"><div class="media-grid"><figure class="media-frame"><img src="assets/images/brzeczyk-z1-01.webp" width="1280" height="720" alt="Zadanie 1 — układ z brzęczykiem z generatorem i przyciskiem — widok 1" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/brzeczyk-z1-02.webp" width="1280" height="720" alt="Zadanie 1 — układ z brzęczykiem z generatorem i przyciskiem — widok 2" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><p style="margin-top: 18px;"><strong>Rozwiązanie – kod C++:</strong></p><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">C++</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Zadanie 1: Aparat do alfabetu Morse&#x27;a – brzęczyk z generatorem + przycisk
+const int BUZZER = 8;
+const int PRZYCISK = 2;
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+  pinMode(PRZYCISK, INPUT_PULLUP); // Wciśnięcie podaje stan LOW
+}
+
+void loop() {
+  // Negacja (!): gdy przycisk daje LOW, na brzęczyk trafia HIGH
+  digitalWrite(BUZZER, !digitalRead(PRZYCISK));
+}</code></pre></div></div></details>
+
+  <h3 style="margin-top: 26px;">Zadanie 2: Sygnalizator przejazdu kolejowego (brzęczyk z generatorem + dioda LED)</h3>
+  <p><strong>Polecenie:</strong> Zbuduj układ ostrzegawczy, w którym dioda LED oraz brzęczyk z generatorem działają naprzemiennie co 300 ms: gdy dioda świeci, brzęczyk milczy; gdy dioda gaśnie, brzęczyk wydaje dźwięk.</p>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Rozwiązanie — Zadanie 2: Sygnalizator przejazdu kolejowego</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><p><strong>Rozwiązanie – zestawienie połączeń:</strong></p><div style="margin: 12px 0 18px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/brzeczyk-z2-schemat.webp" width="1280" height="461" alt="Zadanie 2 — schemat połączeń (brzęczyk z generatorem na D8 i dioda LED na D10)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><div class="table-wrap"><table class="pin-table"><thead><tr><th>Komponent</th><th>Wyprowadzenie komponentu</th><th>Pin Arduino UNO</th><th>Uwagi i elementy bierne</th></tr></thead><tbody><tr><td><strong>Brzęczyk z generatorem</strong></td><td>ON/OFF (czerwony / +)</td><td><span class="pin-badge">D8</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Brzęczyk z generatorem</strong></td><td>GND (czarny / -)</td><td><span class="pin-badge">GND</span></td><td>Masa wspólna układu</td></tr><tr><td><strong>Dioda LED</strong></td><td>Anoda (+, dłuższa nóżka)</td><td><span class="pin-badge">D10</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Dioda LED</strong></td><td>Katoda (-, krótsza nóżka)</td><td><span class="pin-badge">GND</span></td><td>Masa wspólna układu</td></tr></tbody></table></div><div style="margin-top: 18px;"><div class="media-grid"><figure class="media-frame"><img src="assets/images/brzeczyk-z2-01.webp" width="1280" height="1046" alt="Zadanie 2 — sygnalizator przejazdu kolejowego z brzęczykiem i diodą LED — widok 1" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/brzeczyk-z2-02.webp" width="1280" height="780" alt="Zadanie 2 — sygnalizator przejazdu kolejowego z brzęczykiem i diodą LED — widok 2" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><p style="margin-top: 18px;"><strong>Rozwiązanie – kod C++:</strong></p><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">C++</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Zadanie 2: Sygnalizator przejazdu – brzęczyk z generatorem + dioda LED
+const int BUZZER = 8;
+const int LED = 10;
+
+unsigned long czas = 0;
+bool stan = false;
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  if (millis() - czas &gt;= 300) {
+    czas = millis();
+    stan = !stan;
+    digitalWrite(LED, stan);     // Dioda świeci, gdy stan == true
+    digitalWrite(BUZZER, !stan); // Brzęczyk gra, gdy stan == false
+  }
+}</code></pre></div></div></details>
+
+  <h3 style="margin-top: 26px;">Zadanie 3: Gama muzyczna C-dur (brzęczyk bez generatora)</h3>
+  <p><strong>Polecenie:</strong> Zapisz w tablicy częstotliwości 8 dźwięków gamy C-dur (od C4 do C5) i odtwarzaj je kolejno na brzęczyku bez generatora co 350 ms. Po zagraniu ostatniej nuty zrób krótką przerwę i powtórz gamę od początku.</p>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Rozwiązanie — Zadanie 3: Gama muzyczna C-dur</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><p><strong>Rozwiązanie – zestawienie połączeń:</strong></p><div style="margin: 12px 0 18px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/brzeczyk-p2-schemat.webp" width="1280" height="525" alt="Zadanie 3 — schemat połączeń (brzęczyk bez generatora na D9 — taki sam układ jak w Projekcie 2)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><div class="table-wrap"><table class="pin-table"><thead><tr><th>Komponent</th><th>Wyprowadzenie komponentu</th><th>Pin Arduino UNO</th><th>Uwagi i elementy bierne</th></tr></thead><tbody><tr><td><strong>Brzęczyk bez generatora</strong></td><td>SIG (czerwony / +)</td><td><span class="pin-badge">D9</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Brzęczyk bez generatora</strong></td><td>- (czarny / -)</td><td><span class="pin-badge">GND</span></td><td>Masa wspólna układu</td></tr></tbody></table></div><p style="margin-top: 18px;"><strong>Rozwiązanie – kod C++:</strong></p><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">C++</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Zadanie 3: Gama C-dur – brzęczyk bez generatora
+const int BUZZER = 9;
+
+// Częstotliwości nut C4–C5 [Hz]; 0 oznacza pauzę
+const int NUTY[] = {262, 294, 330, 349, 392, 440, 494, 523, 0};
+const int LICZBA_NUT = 9;
+
+unsigned long czas = 0;
+int krok = 0;
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+}
+
+void loop() {
+  if (millis() - czas &gt;= 350) {
+    czas = millis();
+
+    if (NUTY[krok] &gt; 0) {
+      tone(BUZZER, NUTY[krok], 300); // Krótszy czas trwania (300 ms) oddziela nuty
+    } else {
+      noTone(BUZZER);
+    }
+
+    krok = (krok + 1) % LICZBA_NUT;
+  }
+}</code></pre></div></div></details>
+
+  <h3 style="margin-top: 26px;">Zadanie 4: Melodia „Wlazł kotek na płotek” na przycisk (brzęczyk bez generatora + przycisk)</h3>
+  <p><strong>Polecenie:</strong> Napisz program, który po naciśnięciu przycisku odtworzy na brzęczyku bez generatora początek melodii „Wlazł kotek na płotek” (G4, E4, E4, F4, D4, D4, C4, E4, G4). Po zakończeniu melodii układ ma ucichnąć i czekać na kolejne wciśnięcie przycisku.</p>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Rozwiązanie — Zadanie 4: Melodia „Wlazł kotek na płotek” na przycisk</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><p><strong>Rozwiązanie – zestawienie połączeń:</strong></p><div style="margin: 12px 0 18px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/brzeczyk-z4-schemat.webp" width="1280" height="470" alt="Zadanie 4 — schemat połączeń (brzęczyk bez generatora na D9 i przycisk na D2)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><div class="table-wrap"><table class="pin-table"><thead><tr><th>Komponent</th><th>Wyprowadzenie komponentu</th><th>Pin Arduino UNO</th><th>Uwagi i elementy bierne</th></tr></thead><tbody><tr><td><strong>Brzęczyk bez generatora</strong></td><td>SIG (czerwony / +)</td><td><span class="pin-badge">D9</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Brzęczyk bez generatora</strong></td><td>- (czarny / -)</td><td><span class="pin-badge">GND</span></td><td>Masa wspólna układu</td></tr><tr><td><strong>Przycisk – tact switch (2 wypr., 6 mm)</strong></td><td>Wyprowadzenie 1</td><td><span class="pin-badge">D2</span></td><td>Wewnętrzny rezystor <code>INPUT_PULLUP</code></td></tr><tr><td><strong>Przycisk – tact switch (2 wypr., 6 mm)</strong></td><td>Wyprowadzenie 2</td><td><span class="pin-badge">GND</span></td><td>Masa wspólna układu</td></tr></tbody></table></div><div style="margin-top: 18px;"><div class="media-grid"><figure class="media-frame"><img src="assets/images/brzeczyk-z4-01.webp" width="1280" height="984" alt="Zadanie 4 — układ z brzęczykiem bez generatora i przyciskiem — widok 1" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/brzeczyk-z4-02.webp" width="1280" height="720" alt="Zadanie 4 — układ z brzęczykiem bez generatora i przyciskiem — widok 2" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><p style="margin-top: 18px;"><strong>Rozwiązanie – kod C++:</strong></p><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">C++</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Zadanie 4: „Wlazł kotek na płotek” na przycisk – brzęczyk bez generatora
+const int BUZZER = 9;
+const int PRZYCISK = 2;
+
+// Nuty: G4, E4, E4, F4, D4, D4, C4, E4, G4 [Hz]
+const int MELODIA[] = {392, 330, 330, 349, 294, 294, 262, 330, 392};
+const int DLUGOSC = 9;
+
+unsigned long czas = 0;
+int krok = 0;
+bool gra = false;
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+  pinMode(PRZYCISK, INPUT_PULLUP);
+}
+
+void loop() {
+  // Start melodii po naciśnięciu przycisku
+  if (!gra &amp;&amp; digitalRead(PRZYCISK) == LOW) {
+    gra = true;
+    krok = 0;
+    czas = millis() - 350; // Natychmiastowe zagranie pierwszej nuty
+  }
+
+  if (gra &amp;&amp; millis() - czas &gt;= 350) {
+    czas = millis();
+
+    if (krok &lt; DLUGOSC) {
+      tone(BUZZER, MELODIA[krok], 280); // 280 ms dźwięku + 70 ms przerwy między nutami
+      krok++;
+    } else {
+      noTone(BUZZER);
+      gra = false; // Koniec melodii, powrót do oczekiwania
+    }
+  }
+}</code></pre></div></div></details>
+
+  <h3 style="margin-top: 26px;">Zadanie 5: Alarm dwustopniowy (oba brzęczyki + dioda LED + przycisk)</h3>
+  <p><strong>Polecenie:</strong> Połącz oba brzęczyki, diodę LED i przycisk. Domyślnie układ jest wyłączony (Tryb 0). Każde naciśnięcie przycisku przełącza tryb pracy:</p>
+  <ul>
+    <li><strong>Tryb 1 (Ostrzeżenie):</strong> brzęczyk z generatorem pika co 500 ms, dioda LED świeci ciągle.</li>
+    <li><strong>Tryb 2 (Alarm krytyczny):</strong> brzęczyk bez generatora gra syrenę (800 Hz / 1200 Hz co 250 ms), dioda LED mruga w rytm zmiany tonów.</li>
+    <li><strong>Tryb 0 (Wyłączony):</strong> oba brzęczyki i dioda są wyłączone.</li>
+  </ul>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Rozwiązanie — Zadanie 5: Alarm dwustopniowy</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><p><strong>Rozwiązanie – zestawienie połączeń:</strong></p><div style="margin: 12px 0 18px;"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/brzeczyk-z5-schemat.webp" width="1280" height="493" alt="Zadanie 5 — schemat połączeń (oba brzęczyki na D8 i D9, dioda LED na D10 oraz przycisk na D2)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><div class="table-wrap"><table class="pin-table"><thead><tr><th>Komponent</th><th>Wyprowadzenie komponentu</th><th>Pin Arduino UNO</th><th>Uwagi i elementy bierne</th></tr></thead><tbody><tr><td><strong>Brzęczyk z generatorem</strong></td><td>ON/OFF (czerwony / +)</td><td><span class="pin-badge">D8</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Brzęczyk z generatorem</strong></td><td>GND (czarny / -)</td><td><span class="pin-badge">GND</span></td><td>Masa wspólna układu</td></tr><tr><td><strong>Brzęczyk bez generatora</strong></td><td>SIG (czerwony / +)</td><td><span class="pin-badge">D9</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Brzęczyk bez generatora</strong></td><td>- (czarny / -)</td><td><span class="pin-badge">GND</span></td><td>Masa wspólna układu</td></tr><tr><td><strong>Dioda LED</strong></td><td>Anoda (+, dłuższa nóżka)</td><td><span class="pin-badge">D10</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Dioda LED</strong></td><td>Katoda (-, krótsza nóżka)</td><td><span class="pin-badge">GND</span></td><td>Masa wspólna układu</td></tr><tr><td><strong>Przycisk – tact switch (2 wypr., 6 mm)</strong></td><td>Wyprowadzenie 1</td><td><span class="pin-badge">D2</span></td><td>Wewnętrzny rezystor <code>INPUT_PULLUP</code></td></tr><tr><td><strong>Przycisk – tact switch (2 wypr., 6 mm)</strong></td><td>Wyprowadzenie 2</td><td><span class="pin-badge">GND</span></td><td>Masa wspólna układu</td></tr></tbody></table></div><div style="margin-top: 18px;"><div class="media-grid"><figure class="media-frame"><img src="assets/images/brzeczyk-z5-01.webp" width="1280" height="808" alt="Zadanie 5 — alarm dwustopniowy z oboma brzęczykami, diodą LED i przyciskiem — widok 1" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/brzeczyk-z5-02.webp" width="1280" height="732" alt="Zadanie 5 — zbliżenie podłączenia układu alarmu dwustopniowego — widok 2" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><p style="margin-top: 18px;"><strong>Rozwiązanie – kod C++:</strong></p><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">C++</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Zadanie 5: Alarm dwustopniowy – oba brzęczyki + LED + przycisk
+const int BUZZER_AKT = 8; // Brzęczyk z generatorem
+const int BUZZER_PAS = 9; // Brzęczyk bez generatora
+const int LED = 10;
+const int PRZYCISK = 2;
+
+int tryb = 0;                 // 0 = wył., 1 = ostrzeżenie, 2 = alarm
+bool ostatniPrzycisk = HIGH;
+bool stan = false;
+
+unsigned long czasAkcji = 0;
+unsigned long czasPrzycisku = 0;
+
+void setup() {
+  pinMode(BUZZER_AKT, OUTPUT);
+  pinMode(BUZZER_PAS, OUTPUT);
+  pinMode(LED, OUTPUT);
+  pinMode(PRZYCISK, INPUT_PULLUP);
+}
+
+void loop() {
+  unsigned long teraz = millis();
+
+  // Obsługa przycisku z eliminacją drgań styków (debouncing 200 ms)
+  bool aktualnyPrzycisk = digitalRead(PRZYCISK);
+  if (aktualnyPrzycisk == LOW &amp;&amp; ostatniPrzycisk == HIGH &amp;&amp; (teraz - czasPrzycisku &gt; 200)) {
+    czasPrzycisku = teraz;
+    tryb = (tryb + 1) % 3;
+
+    // Reset wyjść przy każdej zmianie trybu
+    digitalWrite(BUZZER_AKT, LOW);
+    noTone(BUZZER_PAS);
+    digitalWrite(LED, LOW);
+  }
+  ostatniPrzycisk = aktualnyPrzycisk;
+
+  // Realizacja wybranego trybu
+  if (tryb == 1) {
+    digitalWrite(LED, HIGH);
+    if (teraz - czasAkcji &gt;= 500) {
+      czasAkcji = teraz;
+      stan = !stan;
+      digitalWrite(BUZZER_AKT, stan);
+    }
+  } else if (tryb == 2) {
+    if (teraz - czasAkcji &gt;= 250) {
+      czasAkcji = teraz;
+      stan = !stan;
+      digitalWrite(LED, stan);
+      tone(BUZZER_PAS, stan ? 1200 : 800);
+    }
+  }
+}</code></pre></div></div></details>
+</section>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="bonus-melodie" data-toc="Bonus: Znane melodie">
+  <h2>Bonus: Znane melodie na brzęczyku bez generatora</h2>
+</div>
+
+<section class="content-card">
+  <p>Wszystkie poniższe programy korzystają z identycznego schematu połączeń jak w Projekcie 2 (brzęczyk bez generatora podłączony do pinu <code>D9</code> szeregowo przez rezystor 330 Ω oraz do masy <code>GND</code>).</p>
+</section>
+
+<section class="content-card" id="melodia-marsz-imperialny" data-toc="1. Marsz Imperialny">
+  <h3 class="section-heading">1. Marsz Imperialny (Gwiezdne Wojny)</h3>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">C++</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Bonus 2: Marsz Imperialny (Star Wars – część A i B) – brzęczyk bez generatora
+const uint8_t BUZZER = 9;
+
+const uint16_t NUTY[] = {
+  // Część A
+  440, 440, 440, 349, 523, 440, 349, 523, 440,
+  659, 659, 659, 698, 523, 415, 349, 523, 440,
+  // Część B
+  880, 440, 440, 880, 831, 784, 740, 698, 740, 0,
+  466, 622, 587, 554, 523, 494, 523, 0, 349, 415,
+  349, 415, 523, 440, 523, 659, 0
+};
+
+const uint16_t CZASY[] = {
+  500, 500, 500, 350, 150, 500, 350, 150, 650,
+  500, 500, 500, 350, 150, 500, 350, 150, 650,
+  500, 300, 150, 500, 325, 175, 125, 125, 250, 250,
+  250, 500, 325, 175, 125, 125, 250, 250, 250, 500,
+  350, 150, 500, 350, 150, 650, 1000
+};
+
+const uint8_t DLUGOSC = sizeof(NUTY) / sizeof(NUTY[0]);
+unsigned long czas = 0;
+uint16_t czasNuty = 0;
+uint8_t krok = 0;
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+}
+
+void loop() {
+  if (millis() - czas &gt;= czasNuty) {
+    czas = millis();
+    czasNuty = CZASY[krok];
+
+    if (NUTY[krok] &gt; 0) {
+      tone(BUZZER, NUTY[krok], czasNuty * 0.85);
+    } else {
+      noTone(BUZZER);
+    }
+
+    krok = (krok + 1) % DLUGOSC;
+  }
+}</code></pre></div>
+</section>
+
+<section class="content-card" id="melodia-super-mario" data-toc="2. Super Mario Bros">
+  <h3 class="section-heading">2. Super Mario Bros – intro i główny motyw</h3>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">C++</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Bonus 3: Super Mario Bros (intro + motyw główny) – brzęczyk bez generatora
+const uint8_t BUZZER = 9;
+
+const uint16_t NUTY[] = {
+  // Intro
+  659, 659, 0, 659, 0, 523, 659, 0, 784, 0, 392, 0,
+  // Motyw główny
+  523, 0, 392, 0, 330, 0, 440, 494, 466, 440, 0,
+  392, 659, 784, 880, 698, 784, 659, 523, 587, 494, 0
+};
+
+const uint16_t CZASY[] = {
+  150, 150, 150, 150, 150, 150, 150, 150, 300, 300, 300, 300,
+  300, 150, 300, 150, 300, 150, 200, 200, 150, 250, 100,
+  200, 200, 200, 300, 150, 200, 250, 150, 150, 300, 800
+};
+
+const uint8_t DLUGOSC = sizeof(NUTY) / sizeof(NUTY[0]);
+unsigned long czas = 0;
+uint16_t czasNuty = 0;
+uint8_t krok = 0;
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+}
+
+void loop() {
+  if (millis() - czas &gt;= czasNuty) {
+    czas = millis();
+    czasNuty = CZASY[krok];
+
+    if (NUTY[krok] &gt; 0) {
+      tone(BUZZER, NUTY[krok], czasNuty * 0.8);
+    } else {
+      noTone(BUZZER);
+    }
+
+    krok = (krok + 1) % DLUGOSC;
+  }
+}</code></pre></div>
+</section>
+
+<section class="content-card" id="melodia-piraci-z-karaibow" data-toc="3. Piraci z Karaibów">
+  <h3 class="section-heading">3. Piraci z Karaibów – He&#x27;s a Pirate</h3>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">C++</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Bonus 6: Piraci z Karaibów (He&#x27;s a Pirate) – brzęczyk bez generatora
+const uint8_t BUZZER = 9;
+
+const uint16_t NUTY[] = {
+  440, 523, 587, 587, 587, 659, 698, 698, 698, 784, 659, 659, 587, 523, 523, 587, 0,
+  440, 523, 587, 587, 587, 659, 698, 698, 698, 784, 659, 659, 587, 523, 587, 0,
+  440, 523, 587, 587, 587, 698, 784, 784, 784, 880, 932, 932, 880, 784, 880, 587, 0
+};
+
+const uint16_t CZASY[] = {
+  150, 150, 300, 300, 150, 150, 300, 300, 150, 150, 300, 300, 150, 150, 150, 450, 150,
+  150, 150, 300, 300, 150, 150, 300, 300, 150, 150, 300, 300, 150, 150, 450, 150,
+  150, 150, 300, 300, 150, 150, 300, 300, 150, 150, 300, 300, 150, 150, 150, 450, 1000
+};
+
+const uint8_t DLUGOSC = sizeof(NUTY) / sizeof(NUTY[0]);
+unsigned long czas = 0;
+uint16_t czasNuty = 0;
+uint8_t krok = 0;
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+}
+
+void loop() {
+  if (millis() - czas &gt;= czasNuty) {
+    czas = millis();
+    czasNuty = CZASY[krok];
+
+    if (NUTY[krok] &gt; 0) {
+      tone(BUZZER, NUTY[krok], czasNuty * 0.8);
+    } else {
+      noTone(BUZZER);
+    }
+
+    krok = (krok + 1) % DLUGOSC;
+  }
+}</code></pre></div>
+</section>
+
+<section class="content-card" id="melodia-sto-lat" data-toc="4. Sto lat">
+  <h3 class="section-heading">4. Sto lat (pełna melodia)</h3>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">C++</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Bonus 7: Sto lat – brzęczyk bez generatora
+const uint8_t BUZZER = 9;
+
+const uint16_t NUTY[] = {
+  // &quot;Sto lat, sto lat, niech żyje, żyje nam&quot;
+  392, 330, 392, 330, 392, 440, 392, 349, 330, 349, 0,
+  // &quot;Sto lat, sto lat, niech żyje, żyje nam&quot;
+  349, 294, 349, 294, 349, 392, 349, 330, 294, 330, 0,
+  // &quot;Jeszcze raz, jeszcze raz, niech żyje, żyje nam&quot;
+  392, 392, 330, 392, 392, 330, 392, 523, 494, 440, 392, 440, 0,
+  // &quot;Niech żyje nam!&quot;
+  494, 494, 523, 0
+};
+
+const uint16_t CZASY[] = {
+  400, 400, 400, 400, 400, 200, 200, 200, 200, 800, 200,
+  400, 400, 400, 400, 400, 200, 200, 200, 200, 800, 200,
+  200, 200, 400, 200, 200, 400, 400, 200, 200, 200, 200, 800, 200,
+  400, 400, 1000, 1000
+};
+
+const uint8_t DLUGOSC = sizeof(NUTY) / sizeof(NUTY[0]);
+unsigned long czas = 0;
+uint16_t czasNuty = 0;
+uint8_t krok = 0;
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+}
+
+void loop() {
+  if (millis() - czas &gt;= czasNuty) {
+    czas = millis();
+    czasNuty = CZASY[krok];
+
+    if (NUTY[krok] &gt; 0) {
+      tone(BUZZER, NUTY[krok], czasNuty * 0.85);
+    } else {
+      noTone(BUZZER);
+    }
+
+    krok = (krok + 1) % DLUGOSC;
+  }
+}</code></pre></div>
+</section>
+
+<section class="content-card" id="melodia-oda-do-radosci" data-toc="5. Oda do radości">
+  <h3 class="section-heading">5. Oda do radości (Ludwig van Beethoven)</h3>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">C++</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Bonus 8: Oda do radości (pełny temat) – brzęczyk bez generatora
+const uint8_t BUZZER = 9;
+
+const uint16_t NUTY[] = {
+  330, 330, 349, 392, 392, 349, 330, 294,
+  262, 262, 294, 330, 330, 294, 294,
+  330, 330, 349, 392, 392, 349, 330, 294,
+  262, 262, 294, 330, 294, 262, 262,
+  294, 294, 330, 262, 294, 330, 349, 330, 262,
+  294, 330, 349, 330, 294, 262, 294, 196,
+  330, 330, 349, 392, 392, 349, 330, 294,
+  262, 262, 294, 330, 294, 262, 262, 0
+};
+
+const uint16_t CZASY[] = {
+  350, 350, 350, 350, 350, 350, 350, 350,
+  350, 350, 350, 350, 525, 175, 700,
+  350, 350, 350, 350, 350, 350, 350, 350,
+  350, 350, 350, 350, 525, 175, 700,
+  350, 350, 350, 350, 350, 175, 175, 350, 350,
+  350, 175, 175, 350, 350, 350, 350, 700,
+  350, 350, 350, 350, 350, 350, 350, 350,
+  350, 350, 350, 350, 525, 175, 700, 1000
+};
+
+const uint8_t DLUGOSC = sizeof(NUTY) / sizeof(NUTY[0]);
+unsigned long czas = 0;
+uint16_t czasNuty = 0;
+uint8_t krok = 0;
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+}
+
+void loop() {
+  if (millis() - czas &gt;= czasNuty) {
+    czas = millis();
+    czasNuty = CZASY[krok];
+
+    if (NUTY[krok] &gt; 0) {
+      tone(BUZZER, NUTY[krok], czasNuty * 0.85);
+    } else {
+      noTone(BUZZER);
+    }
+
+    krok = (krok + 1) % DLUGOSC;
+  }
+}</code></pre></div>
+</section>
+
+          <nav class="page-pager" aria-label="Nawigacja między zakładkami"><a class="pager-link" href="przycisk.html"><span class="pager-label">&larr; Poprzednia zakładka</span><span class="pager-title">Przycisk</span></a><a class="pager-link pager-link--next" href="parking-helikopterow.html"><span class="pager-label">Następna zakładka &rarr;</span><span class="pager-title">Parking helikopterów</span></a></nav>
+        </article>
+        <aside class="toc-rail" id="tocRail" aria-label="Na tej stronie"><p class="toc-heading">Na tej stronie</p><ul class="toc-list" id="tocList"></ul></aside>
+      </main>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Wróć na górę strony" title="Wróć na górę">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="js/search-index.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

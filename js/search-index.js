@@ -25,6 +25,12 @@ window.SP58_SEARCH_INDEX = [
     keywords: "przycisk tact switch 6 mm input_pullup d2 d8 gnd digitalread rezystor podciagajacy 330 led chwilowy wejscie cyfrowe"
   },
   {
+    title: "Brzęczyk (Buzzer) – z generatorem i bez generatora",
+    href: "brzeczyk.html",
+    snippet: "Brzęczyk aktywny (z generatorem, D8) i pasywny (bez generatora, D9, tone()), sygnał alarmowy, syrena dwutonowa oraz połączenie szeregowe i równoległe rezystorów",
+    keywords: "brzeczyk buzzer z generatorem bez generatora aktywny pasywny tone millis sygnal alarmowy syrena dwutonowa d8 d9 rezystor 330 165 660 szeregowe rownolegle"
+  },
+  {
     title: "Parking helikopterów",
     href: "parking-helikopterow.html",
     snippet: "Bluetooth 4.0 BLE HM-10, czujnik zbliżeniowy Halla NJK-5002C, SoftwareSerial, brzęczyk, MIT App Inventor 2",
