@@ -6,34 +6,18 @@
   "use strict";
 
   /* ------------------------------------------------------------------------
-     1. Navigation Manifest (exact 8 pages — without "Dioda LED")
-     ------------------------------------------------------------------------ */
-  const PAGES = [
-    { id: "index", title: "Strona główna", href: "index.html", icon: "home" },
-    { id: "dioda-led", title: "Dioda LED", href: "dioda-led.html", icon: "lightbulb" },
-    { id: "przycisk", title: "Przycisk", href: "przycisk.html", icon: "toggle" },
-    { id: "brzeczyk", title: "Brzęczyk (Buzzer)", href: "brzeczyk.html", icon: "volume" },
-    { id: "gra-rewolwerowiec", title: "Gra rewolwerowiec", href: "gra-rewolwerowiec.html", icon: "crosshair" },
-    { id: "czujnik-ds18b20", title: "Czujnik DS18B20", href: "czujnik-ds18b20.html", icon: "thermometer" },
-    { id: "sygnalizacja-swietlna", title: "Sygnalizacja świetlna", href: "sygnalizacja-swietlna.html", icon: "traffic" },
-    { id: "dioda-rgb", title: "Dioda RGB", href: "dioda-rgb.html", icon: "palette" },
-    { id: "listwa-led-8xws2812", title: "Listwa LED 8xWS2812", href: "listwa-led-8xws2812.html", icon: "sparkles" },
-    { id: "fotorezystor", title: "Fotorezystor", href: "fotorezystor.html", icon: "sun" },
-    { id: "edison-v3", title: "Edison V3", href: "edison-v3.html", icon: "bot" },
-    { id: "parking-helikopterow", title: "Parking helikopterów", href: "parking-helikopterow.html", icon: "radio" }
-  ];
-
-  /* ------------------------------------------------------------------------
-     2. Theme Persistence (Light / Dark)
+     1. Theme Persistence (Light / Dark)
      ------------------------------------------------------------------------ */
   const THEME_KEY = "sp58_arduino_theme";
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     const btn = document.getElementById("themeToggle");
     if (btn) {
-      btn.setAttribute("aria-label", theme === "dark" ? "Przełącz na tryb jasny" : "Przełącz na tryb ciemny");
-      btn.setAttribute("title", theme === "dark" ? "Tryb jasny" : "Tryb ciemny");
-      btn.innerHTML = theme === "dark"
+      const isDark = theme === "dark";
+      btn.setAttribute("aria-label", isDark ? "Przełącz na tryb jasny" : "Przełącz na tryb ciemny");
+      btn.setAttribute("title", isDark ? "Tryb jasny" : "Tryb ciemny");
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      btn.innerHTML = isDark
         ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
         : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
     }
@@ -42,7 +26,7 @@
   function initTheme() {
     let saved = null;
     try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
-    const preferred = saved || "light";
+    const preferred = saved || document.documentElement.getAttribute("data-theme") || "light";
     applyTheme(preferred);
 
     const btn = document.getElementById("themeToggle");
@@ -56,7 +40,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Toast Feedback
+     2. Toast Feedback
      ------------------------------------------------------------------------ */
   let toastTimer = null;
   function showToast(msg) {
@@ -76,7 +60,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Mobile Sidebar Drawer
+     3. Mobile Sidebar Drawer
      ------------------------------------------------------------------------ */
   function initSidebar() {
     const sidebar = document.getElementById("sidebar");
@@ -106,18 +90,20 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Reading Progress Bar & Back-to-Top Button
+     4. Reading Progress Bar & Back-to-Top Button
      ------------------------------------------------------------------------ */
   function initScrollUI() {
     const bar = document.getElementById("readingProgress");
     const topBtn = document.getElementById("backToTop");
+    let ticking = false;
 
-    function onScroll() {
+    function updateScrollUI() {
+      ticking = false;
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (bar) {
-        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-        bar.style.width = pct.toFixed(1) + "%";
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+        bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
       }
       if (topBtn) {
         if (scrollTop > 360) topBtn.classList.add("visible");
@@ -125,8 +111,15 @@
       }
     }
 
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScrollUI);
+      }
+    }
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    updateScrollUI();
 
     if (topBtn) {
       topBtn.addEventListener("click", () => {
@@ -136,18 +129,46 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Arduino C++ Lightweight Tokenizer & Copy-to-Clipboard
+     5. Arduino C++ Lightweight Tokenizer & Copy-to-Clipboard
      ------------------------------------------------------------------------ */
   function escapeHtml(str) {
-    return str
+    return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function isSafeHref(href) {
+    if (typeof href !== "string" || !href.trim()) return false;
+    const trimmed = href.trim();
+    if (/^https:\/\//i.test(trimmed)) return true;
+    return !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed);
+  }
+
+  function trapFocus(container, e) {
+    if (e.key !== "Tab") return;
+    const focusables = Array.from(
+      container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 
   const CPP_KEYWORDS = new Set([
     "void", "int", "const", "bool", "boolean", "byte", "char", "float", "double",
-    "long", "unsigned", "signed", "short", "if", "else", "for", "while", "do",
+    "long", "unsigned", "signed", "short", "uint8_t", "uint16_t", "uint32_t",
+    "int8_t", "int16_t", "int32_t", "size_t", "enum", "struct", "static",
+    "volatile", "nullptr", "sizeof", "if", "else", "for", "while", "do",
     "return", "break", "continue", "switch", "case", "default", "true", "false",
     "String"
   ]);
@@ -156,7 +177,7 @@
     "setup", "loop", "pinMode", "digitalWrite", "digitalRead", "analogWrite",
     "analogRead", "delay", "delayMicroseconds", "millis", "micros", "tone",
     "noTone", "pulseIn", "random", "randomSeed", "Serial", "SoftwareSerial",
-    "OneWire", "DallasTemperature", "Adafruit_NeoPixel"
+    "EEPROM", "OneWire", "DallasTemperature", "Adafruit_NeoPixel"
   ]);
 
   const ARDUINO_CONSTS = new Set([
@@ -165,7 +186,7 @@
   ]);
 
   function highlightArduino(code) {
-    const tokenRe = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#\s*(?:include|define)\b|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+    const tokenRe = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#\s*(?:include|define)\b|\b(?:0[xX][0-9A-Fa-f]+|\d+(?:\.\d+)?)\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
     let out = "";
     let last = 0;
     let m;
@@ -201,6 +222,9 @@
   }
 
   function initCodeBlocks() {
+    const copiedHtml =
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Skopiowano!</span>';
+
     document.querySelectorAll(".code-card").forEach((card) => {
       const codeEl = card.querySelector("pre code");
       const copyBtn = card.querySelector(".copy-btn");
@@ -210,6 +234,9 @@
       codeEl.innerHTML = highlightArduino(rawText);
 
       if (copyBtn) {
+        const defaultHtml = copyBtn.innerHTML;
+        let copyTimer = null;
+
         copyBtn.addEventListener("click", async () => {
           try {
             if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -224,13 +251,13 @@
               document.execCommand("copy");
               document.body.removeChild(ta);
             }
-            const prev = copyBtn.innerHTML;
+            clearTimeout(copyTimer);
             copyBtn.classList.add("copied");
-            copyBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Skopiowano!</span>';
+            copyBtn.innerHTML = copiedHtml;
             showToast("Kod skopiowany do schowka");
-            setTimeout(() => {
+            copyTimer = setTimeout(() => {
               copyBtn.classList.remove("copied");
-              copyBtn.innerHTML = prev;
+              copyBtn.innerHTML = defaultHtml;
             }, 1800);
           } catch (err) {
             showToast("Nie udało się skopiować kodu");
@@ -241,11 +268,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Interactive Parts Checklists (localStorage per page)
+     6. Interactive Parts Checklists (localStorage per page)
      ------------------------------------------------------------------------ */
   function initPartsChecklists() {
     const pageId = document.body.getAttribute("data-page") || "page";
     document.querySelectorAll(".parts-list").forEach((list, listIdx) => {
+      list.setAttribute("role", "group");
+      if (!list.getAttribute("aria-label")) {
+        list.setAttribute("aria-label", "Lista komponentów");
+      }
+
       const key = "sp58_parts_" + pageId + "_" + listIdx;
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) {}
@@ -276,7 +308,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Accordion Group "Rozwiń / Zwiń wszystkie"
+     7. Accordion Group "Rozwiń / Zwiń wszystkie"
      ------------------------------------------------------------------------ */
   function initAccordionToggles() {
     document.querySelectorAll("[data-accordion-toggle]").forEach((btn) => {
@@ -303,7 +335,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Fullscreen Image Lightbox with Zoom & Keyboard Navigation
+     8. Fullscreen Image Lightbox with Zoom & Keyboard Navigation
      ------------------------------------------------------------------------ */
   function initLightbox() {
     const frames = Array.from(document.querySelectorAll(".media-frame img"));
@@ -344,8 +376,11 @@
     const lbZoom = document.getElementById("lbZoom");
     const lbClose = document.getElementById("lbClose");
     let current = 0;
+    let lastFocused = null;
 
     function show(idx) {
+      const wasOpen = lb.classList.contains("open");
+      if (!wasOpen) lastFocused = document.activeElement;
       current = (idx + frames.length) % frames.length;
       lbImg.classList.remove("zoomed");
       lbImg.src = frames[current].currentSrc || frames[current].src;
@@ -355,12 +390,17 @@
       lbNext.style.display = frames.length > 1 ? "grid" : "none";
       lb.classList.add("open");
       document.body.style.overflow = "hidden";
+      if (!wasOpen) lbClose.focus();
     }
 
     function close() {
       lb.classList.remove("open");
       lbImg.classList.remove("zoomed");
       document.body.style.overflow = "";
+      if (lastFocused && typeof lastFocused.focus === "function" && lastFocused.isConnected) {
+        lastFocused.focus();
+      }
+      lastFocused = null;
     }
 
     frames.forEach((img, idx) => {
@@ -388,16 +428,24 @@
 
     document.addEventListener("keydown", (e) => {
       if (!lb.classList.contains("open")) return;
-      if (e.key === "Escape") close();
-      else if (e.key === "ArrowLeft") show(current - 1);
-      else if (e.key === "ArrowRight") show(current + 1);
-      else if (e.key === "+" || e.key === "=") lbImg.classList.add("zoomed");
-      else if (e.key === "-") lbImg.classList.remove("zoomed");
+      if (e.key === "Tab") {
+        trapFocus(lb, e);
+      } else if (e.key === "Escape") {
+        close();
+      } else if (e.key === "ArrowLeft") {
+        show(current - 1);
+      } else if (e.key === "ArrowRight") {
+        show(current + 1);
+      } else if (e.key === "+" || e.key === "=") {
+        lbImg.classList.add("zoomed");
+      } else if (e.key === "-") {
+        lbImg.classList.remove("zoomed");
+      }
     });
   }
 
   /* ------------------------------------------------------------------------
-     10. Automatic Sticky Table of Contents & Scroll-Spy
+     9. Automatic Sticky Table of Contents & Scroll-Spy
      ------------------------------------------------------------------------ */
   function initTOC() {
     const tocList = document.getElementById("tocList");
@@ -424,23 +472,39 @@
       return a;
     });
 
+    let tocTicking = false;
     function updateActiveToc() {
+      tocTicking = false;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const atBottom = window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 8;
       let activeIdx = 0;
-      const offset = 150;
-      for (let i = 0; i < targets.length; i++) {
-        if (targets[i].getBoundingClientRect().top <= offset) {
-          activeIdx = i;
+
+      if (atBottom) {
+        activeIdx = targets.length - 1;
+      } else {
+        const offset = 150;
+        for (let i = 0; i < targets.length; i++) {
+          if (targets[i].getBoundingClientRect().top <= offset) {
+            activeIdx = i;
+          }
         }
       }
       links.forEach((l, j) => l.classList.toggle("active", j === activeIdx));
     }
 
-    window.addEventListener("scroll", updateActiveToc, { passive: true });
+    function onTocScroll() {
+      if (!tocTicking) {
+        tocTicking = true;
+        requestAnimationFrame(updateActiveToc);
+      }
+    }
+
+    window.addEventListener("scroll", onTocScroll, { passive: true });
     updateActiveToc();
   }
 
   /* ------------------------------------------------------------------------
-     11. Global Cross-Page Search Modal (Ctrl+K / Button)
+     10. Global Cross-Page Search Modal (Ctrl+K / Button)
      ------------------------------------------------------------------------ */
   function initSearch() {
     const trigger = document.getElementById("searchTrigger");
@@ -457,7 +521,7 @@
         '<div class="search-input-wrap">' +
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
           '<input id="searchInput" class="search-input" type="search" placeholder="Szukaj projektów, czujników, komend Arduino..." autocomplete="off">' +
-          '<button type="button" class="icon-btn" id="searchClose" aria-label="Zamknij wyszukiwarkę" style="width:32px;height:32px;">✕</button>' +
+          '<button type="button" class="icon-btn search-close-btn" id="searchClose" aria-label="Zamknij wyszukiwarkę">✕</button>' +
         "</div>" +
         '<div id="searchResults" class="search-results"></div>' +
       "</div>";
@@ -466,43 +530,91 @@
     const input = document.getElementById("searchInput");
     const resultsEl = document.getElementById("searchResults");
     const closeBtn = document.getElementById("searchClose");
+    let resultLinks = [];
+    let selectedIdx = -1;
+    let lastFocused = null;
 
     function norm(s) {
       return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function setSelected(idx) {
+      if (!resultLinks.length) {
+        selectedIdx = -1;
+        return;
+      }
+      selectedIdx = (idx + resultLinks.length) % resultLinks.length;
+      resultLinks.forEach((a, i) => a.classList.toggle("selected", i === selectedIdx));
+      resultLinks[selectedIdx].scrollIntoView({ block: "nearest" });
     }
 
     function render(query) {
       const q = norm(query.trim());
       const matches = q
         ? index.filter((item) => norm(item.title + " " + item.keywords + " " + item.snippet).includes(q))
-        : index;
+        : index.filter((item) => !item.href.includes("#"));
+
+      resultsEl.textContent = "";
+      resultLinks = [];
+      selectedIdx = -1;
 
       if (!matches.length) {
-        resultsEl.innerHTML = '<div class="search-empty">Brak wyników dla „' + escapeHtml(query) + '”</div>';
+        const empty = document.createElement("div");
+        empty.className = "search-empty";
+        empty.textContent = "Brak wyników dla „" + query + "”";
+        resultsEl.appendChild(empty);
         return;
       }
 
-      resultsEl.innerHTML = matches
-        .slice(0, 12)
-        .map(
-          (item) =>
-            '<a class="search-result-item" href="' + item.href + '">' +
-              '<div class="search-result-title">' + escapeHtml(item.title) + "</div>" +
-              '<div class="search-result-snippet">' + escapeHtml(item.snippet) + "</div>" +
-            "</a>"
-        )
-        .join("");
+      const frag = document.createDocumentFragment();
+      matches.forEach((item) => {
+        if (!isSafeHref(item.href)) return;
+        const a = document.createElement("a");
+        a.className = "search-result-item";
+        a.setAttribute("href", item.href);
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "search-result-title";
+        titleEl.textContent = item.title;
+
+        const snippetEl = document.createElement("div");
+        snippetEl.className = "search-result-snippet";
+        snippetEl.textContent = item.snippet;
+
+        a.appendChild(titleEl);
+        a.appendChild(snippetEl);
+        frag.appendChild(a);
+        resultLinks.push(a);
+      });
+      resultsEl.appendChild(frag);
+
+      if (q && resultLinks.length) {
+        setSelected(0);
+      }
     }
 
     function openSearch() {
+      const openLb = document.querySelector(".lightbox.open");
+      if (openLb) {
+        const lbCloseBtn = document.getElementById("lbClose");
+        if (lbCloseBtn) lbCloseBtn.click();
+      }
+      lastFocused = document.activeElement;
       modal.classList.add("open");
+      document.body.style.overflow = "hidden";
       render("");
       input.value = "";
       setTimeout(() => input.focus(), 20);
     }
 
     function closeSearch() {
+      if (!modal.classList.contains("open")) return;
       modal.classList.remove("open");
+      document.body.style.overflow = "";
+      if (lastFocused && typeof lastFocused.focus === "function" && lastFocused.isConnected) {
+        lastFocused.focus();
+      }
+      lastFocused = null;
     }
 
     trigger.addEventListener("click", openSearch);
@@ -510,7 +622,26 @@
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closeSearch();
     });
+    resultsEl.addEventListener("click", (e) => {
+      if (e.target.closest(".search-result-item")) closeSearch();
+    });
     input.addEventListener("input", () => render(input.value));
+
+    modal.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        trapFocus(modal, e);
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setSelected(selectedIdx + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setSelected(selectedIdx <= 0 ? resultLinks.length - 1 : selectedIdx - 1);
+      } else if (e.key === "Enter" && document.activeElement === input && resultLinks.length) {
+        e.preventDefault();
+        const target = resultLinks[selectedIdx >= 0 ? selectedIdx : 0];
+        if (target) target.click();
+      }
+    });
 
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {

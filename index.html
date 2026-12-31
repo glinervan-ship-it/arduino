@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Programowanie mikrokontrolerów SP58 — zbiór edukacyjnych projektów i zadań z Arduino UNO oraz robota Edison V3 dla uczniów szkoły podstawowej.">
   <title>Programowanie mikrokontrolerów SP58</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
+  <script>try{var t=localStorage.getItem("sp58_arduino_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body data-page="index">
   <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
@@ -59,7 +62,7 @@
             <span>Szukaj...</span>
             <kbd>Ctrl+K</kbd>
           </button>
-          <button type="button" class="icon-btn" id="themeToggle" aria-label="Zmień motyw"></button>
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Zmień motyw" aria-pressed="false"></button>
         </div>
       </header>
 
@@ -76,13 +79,13 @@
 <a class="topic-card" href="przycisk.html"><div class="topic-thumb"><img src="assets/images/thumbs/przycisk-komponent.webp" width="544" height="640" alt="Przycisk" fetchpriority="high" decoding="async"></div><div class="topic-body"><h2 class="topic-title">Przycisk</h2><span class="topic-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a>
 <a class="topic-card" href="brzeczyk.html"><div class="topic-thumb"><img src="assets/images/thumbs/brzeczyk-porownanie.webp" width="640" height="430" alt="Brzęczyk (Buzzer)" fetchpriority="high" decoding="async"></div><div class="topic-body"><h2 class="topic-title">Brzęczyk (Buzzer)</h2><span class="topic-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a>
 <a class="topic-card" href="gra-rewolwerowiec.html"><div class="topic-thumb"><img src="assets/images/thumbs/gra-rewolwerowiec.webp" width="640" height="360" alt="Gra rewolwerowiec" loading="lazy" decoding="async"></div><div class="topic-body"><h2 class="topic-title">Gra rewolwerowiec</h2><span class="topic-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a>
-<a class="topic-card" href="parking-helikopterow.html"><div class="topic-thumb"><img src="assets/images/thumbs/parking-02.webp" width="640" height="306" alt="Parking helikopterów" loading="lazy" decoding="async"></div><div class="topic-body"><h2 class="topic-title">Parking helikopterów</h2><span class="topic-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a>
 <a class="topic-card" href="czujnik-ds18b20.html"><div class="topic-thumb"><img src="assets/images/thumbs/ds18b20-08.webp" width="640" height="354" alt="Czujnik DS18B20" loading="lazy" decoding="async"></div><div class="topic-body"><h2 class="topic-title">Czujnik DS18B20</h2><span class="topic-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a>
-<a class="topic-card" href="edison-v3.html"><div class="topic-thumb"><img src="assets/images/thumbs/edison-01.webp" width="640" height="415" alt="Edison V3" loading="lazy" decoding="async"></div><div class="topic-body"><h2 class="topic-title">Edison V3</h2><span class="topic-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a>
 <a class="topic-card" href="sygnalizacja-swietlna.html"><div class="topic-thumb"><img src="assets/images/thumbs/sygnalizacja-02.webp" width="640" height="334" alt="Sygnalizacja świetlna" loading="lazy" decoding="async"></div><div class="topic-body"><h2 class="topic-title">Sygnalizacja świetlna</h2><span class="topic-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a>
 <a class="topic-card" href="dioda-rgb.html"><div class="topic-thumb"><img src="assets/images/thumbs/rgb-05.webp" width="640" height="245" alt="Dioda RGB" loading="lazy" decoding="async"></div><div class="topic-body"><h2 class="topic-title">Dioda RGB</h2><span class="topic-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a>
 <a class="topic-card" href="listwa-led-8xws2812.html"><div class="topic-thumb"><img src="assets/images/thumbs/ws2812-03.webp" width="640" height="332" alt="Listwa LED 8xWS2812" loading="lazy" decoding="async"></div><div class="topic-body"><h2 class="topic-title">Listwa LED 8xWS2812</h2><span class="topic-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a>
-<a class="topic-card" href="fotorezystor.html"><div class="topic-thumb"><img src="assets/images/thumbs/fotorezystor-03.webp" width="640" height="270" alt="Fotorezystor" loading="lazy" decoding="async"></div><div class="topic-body"><h2 class="topic-title">Fotorezystor</h2><span class="topic-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a></div>
+<a class="topic-card" href="fotorezystor.html"><div class="topic-thumb"><img src="assets/images/thumbs/fotorezystor-03.webp" width="640" height="270" alt="Fotorezystor" loading="lazy" decoding="async"></div><div class="topic-body"><h2 class="topic-title">Fotorezystor</h2><span class="topic-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a>
+<a class="topic-card" href="edison-v3.html"><div class="topic-thumb"><img src="assets/images/thumbs/edison-01.webp" width="640" height="415" alt="Edison V3" loading="lazy" decoding="async"></div><div class="topic-body"><h2 class="topic-title">Edison V3</h2><span class="topic-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a>
+<a class="topic-card" href="parking-helikopterow.html"><div class="topic-thumb"><img src="assets/images/thumbs/parking-02.webp" width="640" height="306" alt="Parking helikopterów" loading="lazy" decoding="async"></div><div class="topic-body"><h2 class="topic-title">Parking helikopterów</h2><span class="topic-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a></div>
           
         </article>
         
@@ -94,7 +97,7 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <script src="js/search-index.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/search-index.js" defer></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
