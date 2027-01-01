@@ -97,6 +97,24 @@ window.SP58_SEARCH_INDEX = [
     keywords: "ultradzwiekowy theremin instrument muzyczny bezdotykowy hc-sr04 brzeczyk pasywny bez generatora d8 tone notone map oktawy 262 hz 1047 hz rejestr przycisk d2 led d4 d5 d6 40 ms millis"
   },
   {
+    title: "Czujnik ruchu PIR",
+    href: "czujnik-pir.html",
+    snippet: "Pasywny czujnik podczerwieni PIR (HC-SR501): soczewka Fresnela, regulacja SX/TX, zastosowania oraz automatyczna lampa z czujnikiem ruchu (D2, D8, millis())",
+    keywords: "czujnik ruchu pir hc-sr501 passive infrared podczerwien soczewka fresnela sx tx zworka h l automatyczna lampa korytarzowa d2 d8 pin 2 pin 8 millis 3000 3 sekundy rezystor 330"
+  },
+  {
+    title: "Czujnik ruchu PIR — Automatyczna lampa z czujnikiem ruchu",
+    href: "czujnik-pir.html#automatyczna-lampa",
+    snippet: "Projekt automatycznej lampy korytarzowej na czujniku PIR (pin 2) i diodzie LED (pin 8) z 3-sekundowym podtrzymaniem czasu na millis()",
+    keywords: "automatyczna lampa z czujnikiem ruchu pir korytarzowa podtrzymanie 3 sekundy 3000 ms millis pin 2 pin 8 d2 d8 schemat kod cpp"
+  },
+  {
+    title: "Czujnik ruchu PIR — Sklepowy dzwonek powitalny z licznikiem gości",
+    href: "czujnik-pir.html#dzwonek-powitalny",
+    snippet: "Bezdotykowy dzwonek z licznikiem gości (PIR pin 2, przycisk pin 3, buzzer pasywny pin 6, 3 LED na pinach 8–10) i 3 trybami: Sklep, Retro Gra, Cichy",
+    keywords: "sklepowy dzwonek powitalny licznik gosci pir hc-sr501 ding-dong retro gra tryb cichy buzzer pasywny przycisk pin 3 pin 6 pin 8 pin 9 pin 10 tone notone millis debounce"
+  },
+  {
     title: "Czujnik DS18B20",
     href: "czujnik-ds18b20.html",
     snippet: "Inteligentny sterownik temperatury, termostat z sygnalizacją stanów alarmowych, OneWire, DallasTemperature, LED RGB",

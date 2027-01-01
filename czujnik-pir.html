@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Czujnik ruchu PIR (HC-SR501) z Arduino UNO: budowa i zasada działania soczewki Fresnela, regulacja SX/TX oraz projekt automatycznej lampy korytarzowej na millis().">
+  <title>Programowanie mikrokontrolerów SP58 - Czujnik ruchu PIR</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{var t=localStorage.getItem("sp58_arduino_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body data-page="czujnik-pir">
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu główne">
+      <a class="sidebar-brand" href="index.html">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/>
+            <path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/>
+          </svg>
+        </div>
+        <span class="brand-text">Programowanie mikrokontrolerów SP58</span>
+      </a>
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Strona główna</span></a></li>
+          <li><a class="nav-link" href="dioda-led.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Dioda LED</span></a></li>
+          <li><a class="nav-link" href="przycisk.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/></svg><span>Przycisk</span></a></li>
+          <li><a class="nav-link" href="brzeczyk.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Brzęczyk (Buzzer)</span></a></li>
+          <li><a class="nav-link" href="gra-rewolwerowiec.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg><span>Gra rewolwerowiec</span></a></li>
+          <li><a class="nav-link" href="dalmierz-hcsr04.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="11" rx="2"/><circle cx="7.5" cy="13.5" r="2.5"/><circle cx="16.5" cy="13.5" r="2.5"/><path d="M8 5a5 5 0 0 1 8 0"/></svg><span>Dalmierz ultradźwiękowy (HC-SR04)</span></a></li>
+          <li><a class="nav-link active" href="czujnik-pir.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"/><path d="M7 20a5 5 0 0 1 10 0"/><path d="M6.5 12.5a8 8 0 0 1 11 0"/><path d="M3.5 9.5a12 12 0 0 1 17 0"/></svg><span>Czujnik ruchu PIR</span></a></li>
+          <li><a class="nav-link" href="czujnik-ds18b20.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg><span>Czujnik DS18B20</span></a></li>
+          <li><a class="nav-link" href="sygnalizacja-swietlna.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg><span>Sygnalizacja świetlna</span></a></li>
+          <li><a class="nav-link" href="dioda-rgb.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Dioda RGB</span></a></li>
+          <li><a class="nav-link" href="listwa-led-8xws2812.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="6" cy="12" r="1"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg><span>Listwa LED 8xWS2812</span></a></li>
+          <li><a class="nav-link" href="fotorezystor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Fotorezystor</span></a></li>
+          <li><a class="nav-link" href="edison-v3.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg><span>Edison V3</span></a></li>
+          <li><a class="nav-link" href="parking-helikopterow.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span>Parking helikopterów</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Pokaż pasek boczny" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-site">Programowanie mikrokontrolerów SP58</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-current">Czujnik ruchu PIR</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="search-trigger" id="searchTrigger" aria-label="Otwórz pasek wyszukiwania">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Szukaj...</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Zmień motyw" aria-pressed="false"></button>
+        </div>
+      </header>
+
+      <section class="page-hero">
+        <div class="hero-inner">
+          <div class="hero-badge"><span class="hero-dot" aria-hidden="true"></span><span>Programowanie mikrokontrolerów SP58</span></div>
+          <h1>Czujnik ruchu PIR</h1>
+        </div>
+      </section>
+
+      <main class="content-layout">
+        <article class="article-content">
+
+<section class="content-card" id="opis-czujnika" data-toc="Czujnik ruchu PIR">
+  <p>Czujnik ruchu PIR (ang. Passive Infrared, popularny moduł HC-SR501) to czujnik wykrywający obecność przemieszczających się ludzi oraz zwierząt. Działa pasywnie — sam nie wysyła żadnej wiązki, lecz odbiera promieniowanie podczerwone (ciepło) naturalnie emitowane przez żywe organizmy.</p>
+  <div class="media-grid media-grid--3 media-grid--proportional mt-20" style="--cols: 1.778fr 1.778fr 0.753fr;"><figure class="media-frame"><img src="assets/images/czujnik-pir-01.webp" width="1280" height="720" alt="Czujnik ruchu PIR (HC-SR501) — widok z przodu z półkulistą soczewką Fresnela" fetchpriority="high" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/czujnik-pir-02.webp" width="1280" height="720" alt="Czujnik ruchu PIR (HC-SR501) — widok od spodu z potencjometrami regulacji, zworką trybu pracy i trzema pinami" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/czujnik-pir-03.webp" width="964" height="1280" alt="Czujnik ruchu PIR w opakowaniu FORBOT z opisem wyprowadzeń GND, WYJŚCIE i 5–20 V" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+</section>
+
+<section class="content-card" id="jak-dziala" data-toc="Jak działa czujnik PIR?">
+  <h2 class="section-heading">Jak działa czujnik PIR?</h2>
+  <ul>
+    <li>Pod białą, półkulistą kopułką (soczewką Fresnela) znajduje się element wrażliwy na podczerwień.</li>
+    <li>Soczewka dzieli obszar przed czujnikiem na wiele stref. Gdy ciepła osoba porusza się przed czujnikiem, zmienia się poziom promieniowania docierającego do detektora.</li>
+    <li>Po wykryciu takiej zmiany czujnik podaje na pinie wyjściowym sygnał wysoki (3,3 V – stan <code>HIGH</code>), a gdy ruch ustanie — wraca do stanu niskiego (0 V – stan <code>LOW</code>).</li>
+    <li>Na spodzie płytki znajdują się dwa potencjometry do regulacji: <strong>SX</strong> (czułość / zasięg detekcji, ok. 3–7 m) oraz <strong>TX</strong> (czas utrzymywania stanu <code>HIGH</code> po wykryciu ruchu) oraz zworka trybu pracy (<strong>H</strong> – powtarzalny, <strong>L</strong> – pojedynczy).</li>
+  </ul>
+  <div class="mt-20"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/czujnik-pir-info.webp" width="1280" height="720" alt="Budowa czujnika ruchu PIR — widok z przodu (soczewka Fresnela) oraz widok z tyłu (potencjometry regulacji czułości i czasu, wyprowadzenia VCC 5V, OUT sygnał i GND masa)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+</section>
+
+<section class="content-card" id="zastosowania" data-toc="Do czego służy w praktyce?">
+  <h2 class="section-heading">Do czego służy w praktyce?</h2>
+  <ul>
+    <li>Automatyczne oświetlenie na korytarzach, klatkach schodowych, podjazdach i w latarniach Smart City.</li>
+    <li>Systemy alarmowe wykrywające obecność intruza w pomieszczeniu.</li>
+    <li>Oszczędzanie energii — automatyczne wyłączanie światła, wentylacji lub ekranów, gdy nikogo nie ma w pokoju.</li>
+    <li>Interaktywne gadżety i makiety, np. automatycznie otwierane drzwi lub uruchamiane komunikaty powitalne.</li>
+  </ul>
+</section>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="automatyczna-lampa" data-toc="Automatyczna lampa z czujnikiem ruchu">
+  <h2>Automatyczna lampa z czujnikiem ruchu</h2>
+</div>
+
+<section class="content-card">
+  <h2 class="section-heading">Opis projektu</h2>
+  <p>Układ działa jak automatyczna lampa korytarzowa. Gdy czujnik PIR wykryje ruch w swoim polu widzenia, Arduino UNO natychmiast zapala diodę LED i wysyła informację do Monitora Portu Szeregowego. Po zakończeniu sygnału z czujnika dioda świeci jeszcze przez 3 sekundy (czas odmierzany nieblokująco funkcją <code>millis()</code>), a następnie gaśnie. Jeśli w trakcie odliczania pojawi się kolejny ruch, czas świecenia jest odświeżany na nowo.</p>
+</section>
+
+<section class="content-card" id="lista-komponentow" data-toc="Lista komponentów">
+  <h2 class="section-heading">Lista komponentów</h2>
+  <ul class="parts-list">
+    <li><span>Arduino UNO + kabel USB</span></li>
+    <li><span>Czujnik ruchu PIR</span></li>
+    <li><span>Dioda LED</span></li>
+    <li><span>Rezystor 330 Ω</span></li>
+    <li><span>Płytka stykowa</span></li>
+    <li><span>Przewody połączeniowe męsko-męskie</span></li>
+    <li><span>Przewody połączeniowe żeńsko-żeńskie</span></li>
+  </ul>
+</section>
+
+<section class="content-card" id="zestawienie-pinow" data-toc="Zestawienie połączeń pinów">
+  <h2 class="section-heading">Zestawienie połączeń pinów</h2>
+  <div class="mb-20"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/czujnik-pir-schemat.webp" width="1280" height="428" alt="Schemat połączeń automatycznej lampy z czujnikiem ruchu PIR (5V, D2, GND) oraz diodą LED z rezystorem 330 Ω (D8, GND)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+  <div class="table-wrap"><table class="pin-table"><thead><tr><th>Element / Moduł</th><th>Pin elementu</th><th>Pin Arduino UNO</th><th>Uwagi / elementy bierne</th></tr></thead><tbody><tr><td><strong>Czujnik ruchu PIR</strong></td><td>VCC</td><td><span class="pin-badge">5V</span></td><td>Zasilanie modułu</td></tr><tr><td><strong>Czujnik ruchu PIR</strong></td><td>WYJŚCIE (OUT)</td><td><span class="pin-badge">2</span></td><td>Sygnał cyfrowy: 0 V (brak ruchu) / 3,3 V (ruch)</td></tr><tr><td><strong>Czujnik ruchu PIR</strong></td><td>GND</td><td><span class="pin-badge">GND</span></td><td>Masa układu</td></tr><tr><td><strong>Dioda LED</strong></td><td>Anoda (+, dłuższa nóżka)</td><td><span class="pin-badge">8</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Dioda LED</strong></td><td>Katoda (-, krótsza nóżka)</td><td><span class="pin-badge">GND</span></td><td>Masa układu</td></tr></tbody></table></div>
+  <div class="media-stack mt-20">
+    <div class="media-grid media-grid--proportional" style="--cols: 1.317fr 1.675fr;"><figure class="media-frame"><img src="assets/images/czujnik-pir-uklad-01.webp" width="1280" height="972" alt="Gotowy układ automatycznej lampy z czujnikiem ruchu PIR, Arduino UNO i diodą LED — widok z góry" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/czujnik-pir-uklad-02.webp" width="1280" height="764" alt="Układ z czujnikiem ruchu PIR podłączonym do Arduino UNO i płytki stykowej — ujęcie pod kątem" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+    <div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/czujnik-pir-uklad-03.webp" width="1280" height="720" alt="Zbliżenie podłączenia czujnika PIR, diody LED z rezystorem 330 Ω na płytce stykowej i pinów Arduino UNO" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+  </div>
+</section>
+
+<section class="content-card" id="kod-cpp" data-toc="Kod C++">
+  <h2 class="section-heading">Kod C++</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Automatyczna lampa z czujnikiem ruchu PIR 
+
+const int PIN_PIR = 2;  // Pin wyjścia sygnałowego czujnika PIR
+const int PIN_LED = 8;  // Pin diody LED (przez rezystor 330 Ohm)
+
+const unsigned long CZAS_PODTRZYMANIA = 3000;  // Czas dodatkowego świecenia LED po ustaniu ruchu (ms)
+unsigned long czasOstatniegoRuchu = 0;         // Zapamiętany moment ostatniego wykrycia ruchu
+bool lampaWlaczona = false;                    // Aktualny stan lampy
+
+void setup() {
+  pinMode(PIN_PIR, INPUT);       // Czujnik PIR jako wejście cyfrowe
+  pinMode(PIN_LED, OUTPUT);      // Dioda LED jako wyjście
+  digitalWrite(PIN_LED, LOW);    // Na starcie dioda wyłączona
+
+  Serial.begin(9600);
+  Serial.println("System gotowy. Oczekiwanie na ruch...");
+}
+
+void loop() {
+  unsigned long teraz = millis();
+  int stanCzujnika = digitalRead(PIN_PIR);
+
+  // Wykrycie ruchu: włącz lampę i odśwież licznik czasu
+  if (stanCzujnika == HIGH) {
+    czasOstatniegoRuchu = teraz;
+
+    if (!lampaWlaczona) {
+      lampaWlaczona = true;
+      digitalWrite(PIN_LED, HIGH);
+      Serial.println("Wykryto ruch! Lampa: ON");
+    }
+  }
+
+  // Wyłączenie lampy po upływie czasu podtrzymania od ostatniego ruchu
+  if (lampaWlaczona &amp;&amp; (teraz - czasOstatniegoRuchu &gt;= CZAS_PODTRZYMANIA)) {
+    lampaWlaczona = false;
+    digitalWrite(PIN_LED, LOW);
+    Serial.println("Brak ruchu. Lampa: OFF");
+  }
+}</code></pre></div>
+</section>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="dzwonek-powitalny" data-toc="Sklepowy dzwonek powitalny">
+  <h2>Sklepowy dzwonek powitalny z licznikiem gości</h2>
+</div>
+
+<section class="content-card">
+  <h2 class="section-heading">Opis projektu</h2>
+  <p>Układ działa jak bezdotykowy dzwonek montowany przy wejściu do sklepu lub pracowni. Program reaguje wyłącznie na moment pojawienia się ruchu (zmiana stanu czujnika PIR z <code>LOW</code> na <code>HIGH</code>), dzięki czemu każda wchodząca osoba zwiększa licznik gości dokładnie o 1, a wynik jest wypisywany w Monitorze Portu Szeregowego. Przycisk tact switch przełącza trzy tryby powitania wskazywane przez diody LED: <strong>Sklep</strong> (zielona LED – klasyczny dwutonowy dźwięk „Ding-Dong”), <strong>Retro Gra</strong> (żółta LED – trzytonowy efekt dźwiękowy) oraz <strong>Cichy</strong> (czerwona LED – bez dźwięku, jedynie trzykrotny błysk diody). Odtwarzanie melodii i sygnalizacja świetlna są w pełni nieblokujące dzięki funkcji <code>millis()</code>.</p>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Lista komponentów</h2>
+  <ul class="parts-list">
+    <li><span>Arduino UNO + kabel USB</span></li>
+    <li><span>Czujnik ruchu PIR (HC-SR501)</span></li>
+    <li><span>Przycisk tact switch (2 wyprowadzenia, 6 mm)</span></li>
+    <li><span>Buzzer bez generatora (pasywny)</span></li>
+    <li><span>3× Dioda LED (zielona, żółta i czerwona)</span></li>
+    <li><span>4× Rezystor 330 Ω</span></li>
+    <li><span>Płytka stykowa</span></li>
+    <li><span>Przewody połączeniowe (męsko-męskie oraz żeńsko-żeńskie)</span></li>
+  </ul>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Zestawienie połączeń pinów</h2>
+  <div class="mb-20"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/czujnik-pir-dzwonek-schemat.webp" width="1280" height="557" alt="Schemat połączeń sklepowego dzwonka powitalnego — czujnik PIR (D2), przycisk (D3), buzzer pasywny (D6) oraz trzy diody LED z rezystorami 330 Ω (D8, D9, D10)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+  <div class="table-wrap"><table class="pin-table"><thead><tr><th>Element / Moduł</th><th>Pin elementu</th><th>Pin Arduino UNO</th><th>Uwagi / elementy bierne</th></tr></thead><tbody><tr><td><strong>Czujnik ruchu PIR (HC-SR501)</strong></td><td>5–20 V (VCC)</td><td><span class="pin-badge">5V</span></td><td>Przewód żeńsko-żeński połączony z męsko-męskim</td></tr><tr><td><strong>Czujnik ruchu PIR (HC-SR501)</strong></td><td>WYJŚCIE (OUT)</td><td><span class="pin-badge">2</span></td><td>Przewód żeńsko-żeński połączony z męsko-męskim</td></tr><tr><td><strong>Czujnik ruchu PIR (HC-SR501)</strong></td><td>GND</td><td><span class="pin-badge">GND</span></td><td>Przewód żeńsko-żeński połączony z męsko-męskim</td></tr><tr><td><strong>Przycisk tact switch (2 wypr.)</strong></td><td>1. wyprowadzenie</td><td><span class="pin-badge">3</span></td><td>Wewnętrzny rezystor <code>INPUT_PULLUP</code></td></tr><tr><td><strong>Przycisk tact switch (2 wypr.)</strong></td><td>2. wyprowadzenie</td><td><span class="pin-badge">GND</span></td><td>Masa układu</td></tr><tr><td><strong>Buzzer bez generatora (pasywny)</strong></td><td>+</td><td><span class="pin-badge">6</span></td><td>Szeregowo przez rezystor 330 Ω (ochrona pinu)</td></tr><tr><td><strong>Buzzer bez generatora (pasywny)</strong></td><td>-</td><td><span class="pin-badge">GND</span></td><td>Masa układu</td></tr><tr><td><strong>Dioda LED zielona (tryb Sklep)</strong></td><td>Anoda (+)</td><td><span class="pin-badge">8</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Dioda LED zielona (tryb Sklep)</strong></td><td>Katoda (-)</td><td><span class="pin-badge">GND</span></td><td>Masa układu</td></tr><tr><td><strong>Dioda LED żółta (tryb Retro)</strong></td><td>Anoda (+)</td><td><span class="pin-badge">9</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Dioda LED żółta (tryb Retro)</strong></td><td>Katoda (-)</td><td><span class="pin-badge">GND</span></td><td>Masa układu</td></tr><tr><td><strong>Dioda LED czerwona (tryb Cichy)</strong></td><td>Anoda (+)</td><td><span class="pin-badge">10</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>Dioda LED czerwona (tryb Cichy)</strong></td><td>Katoda (-)</td><td><span class="pin-badge">GND</span></td><td>Masa układu</td></tr></tbody></table></div>
+  <div class="media-stack mt-20">
+    <div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/czujnik-pir-dzwonek-01.webp" width="1280" height="920" alt="Gotowy układ sklepowego dzwonka powitalnego z czujnikiem PIR, buzzerem pasywnym, przyciskiem i trzema diodami LED — widok całości" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+    <div class="media-grid"><figure class="media-frame"><img src="assets/images/czujnik-pir-dzwonek-02.webp" width="1280" height="720" alt="Zbliżenie płytki stykowej z trzema diodami LED (aktywna żółta – tryb Retro), czterema rezystorami 330 Ω i przyciskiem tact switch" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/czujnik-pir-dzwonek-03.webp" width="1280" height="720" alt="Zbliżenie podłączenia przewodów do pinów Arduino UNO (D2, D3, D6, D8, D9, D10, 5V, GND) i płytki stykowej w trybie Sklep" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+  </div>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Kod C++</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Sklepowy dzwonek powitalny z licznikiem gosci i wyborem trybu (PIR + tact switch + buzzer pasywny)
+
+const int PIN_PIR = 2;            // Czujnik ruchu PIR
+const int PIN_PRZYCISK = 3;       // Przycisk zmiany trybu (INPUT_PULLUP)
+const int PIN_BUZZER = 6;         // Buzzer pasywny przez rezystor 330 Ohm
+const int PIN_LED_SKLEP = 8;      // LED trybu "Sklep" (rezystor 330 Ohm)
+const int PIN_LED_RETRO = 9;      // LED trybu "Retro Gra" (rezystor 330 Ohm)
+const int PIN_LED_CICHY = 10;     // LED trybu "Cichy" (rezystor 330 Ohm)
+
+const unsigned long CZAS_DEBOUNCE = 40;  // Eliminacja drgan stykow (ms)
+
+// Melodia 1: klasyczny dzwonek "Ding-Dong" (Hz i czas trwania w ms)
+const int NUTY_SKLEP[] = {880, 659};
+const unsigned long CZASY_SKLEP[] = {250, 450};
+const int DLUGOSC_SKLEP = 2;
+
+// Melodia 2: efekt z gry retro (Hz i czas trwania w ms)
+const int NUTY_RETRO[] = {988, 1319, 1568};
+const unsigned long CZASY_RETRO[] = {120, 120, 280};
+const int DLUGOSC_RETRO = 3;
+
+int tryb = 0;  // 0 = Sklep, 1 = Retro Gra, 2 = Cichy
+int poprzedniStanPir = LOW;
+unsigned int licznikGosci = 0;
+
+unsigned long czasZmianyPrzycisku = 0;
+int poprzedniOdczytPrzycisku = HIGH;
+int stabilnyStanPrzycisku = HIGH;
+
+bool powitanieAktywne = false;
+int krokPowitania = 0;
+unsigned long czasStartuKroku = 0;
+
+void zaktualizujDiodyTrybu() {
+  digitalWrite(PIN_LED_SKLEP, tryb == 0 ? HIGH : LOW);
+  digitalWrite(PIN_LED_RETRO, tryb == 1 ? HIGH : LOW);
+  digitalWrite(PIN_LED_CICHY, tryb == 2 ? HIGH : LOW);
+}
+
+void uruchomPowitanie(unsigned long teraz) {
+  powitanieAktywne = true;
+  krokPowitania = 0;
+  czasStartuKroku = teraz;
+
+  if (tryb == 0) {
+    tone(PIN_BUZZER, NUTY_SKLEP[0]);
+  } else if (tryb == 1) {
+    tone(PIN_BUZZER, NUTY_RETRO[0]);
+  } else {
+    digitalWrite(PIN_LED_CICHY, LOW);  // Pierwsze migniecie w trybie cichym
+  }
+}
+
+void setup() {
+  pinMode(PIN_PIR, INPUT);
+  pinMode(PIN_PRZYCISK, INPUT_PULLUP);
+  pinMode(PIN_BUZZER, OUTPUT);
+  pinMode(PIN_LED_SKLEP, OUTPUT);
+  pinMode(PIN_LED_RETRO, OUTPUT);
+  pinMode(PIN_LED_CICHY, OUTPUT);
+
+  poprzedniStanPir = digitalRead(PIN_PIR);
+  zaktualizujDiodyTrybu();
+
+  Serial.begin(9600);
+  Serial.println("Dzwonek gotowy. Aktywny tryb: SKLEP");
+}
+
+void loop() {
+  unsigned long teraz = millis();
+
+  // Zmiana trybu przyciskiem z eliminacja drgan stykow
+  int odczytPrzycisku = digitalRead(PIN_PRZYCISK);
+  if (odczytPrzycisku != poprzedniOdczytPrzycisku) {
+    czasZmianyPrzycisku = teraz;
+  }
+
+  if (teraz - czasZmianyPrzycisku &gt;= CZAS_DEBOUNCE) {
+    if (odczytPrzycisku != stabilnyStanPrzycisku) {
+      stabilnyStanPrzycisku = odczytPrzycisku;
+
+      if (stabilnyStanPrzycisku == LOW) {
+        tryb = (tryb + 1) % 3;
+        powitanieAktywne = false;
+        noTone(PIN_BUZZER);
+        zaktualizujDiodyTrybu();
+
+        Serial.print("Zmiana trybu na: ");
+        if (tryb == 0) Serial.println("SKLEP (Ding-Dong)");
+        else if (tryb == 1) Serial.println("RETRO GRA");
+        else Serial.println("CICHY (tylko LED)");
+      }
+    }
+  }
+  poprzedniOdczytPrzycisku = odczytPrzycisku;
+
+  // Detekcja zbocza narastajacego PIR (LOW -&gt; HIGH): zlicza jedno wejscie
+  int stanPir = digitalRead(PIN_PIR);
+  if (stanPir == HIGH &amp;&amp; poprzedniStanPir == LOW) {
+    licznikGosci++;
+    Serial.print("Wykryto wejscie! Gosc nr: ");
+    Serial.println(licznikGosci);
+    uruchomPowitanie(teraz);
+  }
+  poprzedniStanPir = stanPir;
+
+  // Nieblokujace odtwarzanie melodii lub migniec LED
+  if (!powitanieAktywne) {
+    return;
+  }
+
+  if (tryb == 0) {
+    if (teraz - czasStartuKroku &gt;= CZASY_SKLEP[krokPowitania]) {
+      krokPowitania++;
+      if (krokPowitania &lt; DLUGOSC_SKLEP) {
+        czasStartuKroku = teraz;
+        tone(PIN_BUZZER, NUTY_SKLEP[krokPowitania]);
+      } else {
+        noTone(PIN_BUZZER);
+        powitanieAktywne = false;
+      }
+    }
+  } else if (tryb == 1) {
+    if (teraz - czasStartuKroku &gt;= CZASY_RETRO[krokPowitania]) {
+      krokPowitania++;
+      if (krokPowitania &lt; DLUGOSC_RETRO) {
+        czasStartuKroku = teraz;
+        tone(PIN_BUZZER, NUTY_RETRO[krokPowitania]);
+      } else {
+        noTone(PIN_BUZZER);
+        powitanieAktywne = false;
+      }
+    }
+  } else {
+    if (teraz - czasStartuKroku &gt;= 150) {
+      krokPowitania++;
+      if (krokPowitania &lt; 6) {
+        czasStartuKroku = teraz;
+        digitalWrite(PIN_LED_CICHY, (krokPowitania % 2 == 1) ? HIGH : LOW);
+      } else {
+        digitalWrite(PIN_LED_CICHY, HIGH);
+        powitanieAktywne = false;
+      }
+    }
+  }
+}</code></pre></div>
+</section>
+
+          <nav class="page-pager" aria-label="Nawigacja między zakładkami"><a class="pager-link" href="dalmierz-hcsr04.html"><span class="pager-label">&larr; Poprzednia zakładka</span><span class="pager-title">Dalmierz ultradźwiękowy (HC-SR04)</span></a><a class="pager-link pager-link--next" href="czujnik-ds18b20.html"><span class="pager-label">Następna zakładka &rarr;</span><span class="pager-title">Czujnik DS18B20</span></a></nav>
+        </article>
+        <aside class="toc-rail" id="tocRail" aria-label="Na tej stronie"><p class="toc-heading">Na tej stronie</p><ul class="toc-list" id="tocList"></ul></aside>
+      </main>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Wróć na górę strony" title="Wróć na górę">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="js/search-index.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
