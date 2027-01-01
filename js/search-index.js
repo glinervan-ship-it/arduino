@@ -73,6 +73,30 @@ window.SP58_SEARCH_INDEX = [
     keywords: "dodajemy buzzer pasywny d6 tone notone melodie fanfary start falstart wygrana remis wersja 2.0 gra rewolwerowiec"
   },
   {
+    title: "Dalmierz ultradźwiękowy (HC-SR04)",
+    href: "dalmierz-hcsr04.html",
+    snippet: "Pomiar odległości (2–400 cm) czujnikiem ultradźwiękowym HC-SR04 (Trig D9, Echo D10), Monitor portu szeregowego oraz sygnalizacja na 3 diodach LED (D4–D6)",
+    keywords: "dalmierz ultradzwiekowy hc-sr04 hcsr04 czujnik odleglosci zblizeniowy trig echo d9 d10 d4 d5 d6 pulsein millis delaymicroseconds 40 khz 343 timeout_echo 9600 led czerwona zolta zielona przewody mesko-meskie zensko-zenskie"
+  },
+  {
+    title: "Dalmierz ultradźwiękowy (HC-SR04) — Schemat połączeń i kod C++",
+    href: "dalmierz-hcsr04.html#zestawienie-pinow",
+    snippet: "Zestawienie pinów HC-SR04 (5V, D9, D10, GND) i 3 diod LED (D4, D5, D6 z rezystorami 330 Ω) oraz nieblokujący kod C++ z pulseIn()",
+    keywords: "dalmierz hc-sr04 zestawienie pinow vcc trig echo gnd d9 d10 d4 d5 d6 rezystor 330 kod cpp zmierzodleglosccm aktualizujdiody"
+  },
+  {
+    title: "Dalmierz ultradźwiękowy (HC-SR04) — Zadania",
+    href: "dalmierz-hcsr04.html#zadania-hcsr04",
+    snippet: "Zadanie 1: Czujnik parkowania, Zadanie 2: Elektroniczna bramka (licznik przejść) oraz Zadanie 3: Alarm biurkowy z uzbrajaniem",
+    keywords: "zadania dalmierz hc-sr04 czujnik parkowania cofania brzeczyk aktywny buzzer d7 elektroniczna bramka licznik przejsc flaga bool alarm biurkowy uzbrajanie rozbrojony uzbrojony enum przycisk d2 d4 d6 input_pullup debounce millis"
+  },
+  {
+    title: "Dalmierz ultradźwiękowy (HC-SR04) — Ultradźwiękowy Theremin",
+    href: "dalmierz-hcsr04.html#ultradzwiekowy-theremin",
+    snippet: "Bezdotykowy instrument muzyczny na HC-SR04, brzęczyku pasywnym (D8, tone(), map()), przycisku (D2) i 3 diodach LED pokazujących rejestr (262–1047 Hz)",
+    keywords: "ultradzwiekowy theremin instrument muzyczny bezdotykowy hc-sr04 brzeczyk pasywny bez generatora d8 tone notone map oktawy 262 hz 1047 hz rejestr przycisk d2 led d4 d5 d6 40 ms millis"
+  },
+  {
     title: "Czujnik DS18B20",
     href: "czujnik-ds18b20.html",
     snippet: "Inteligentny sterownik temperatury, termostat z sygnalizacją stanów alarmowych, OneWire, DallasTemperature, LED RGB",

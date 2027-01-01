@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Obsługa dalmierza ultradźwiękowego HC-SR04 na Arduino UNO: pomiar odległości 2–400 cm z funkcją pulseIn() i millis(), Monitor portu szeregowego oraz sygnalizacja na 3 diodach LED.">
+  <title>Programowanie mikrokontrolerów SP58 - Dalmierz ultradźwiękowy (HC-SR04)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{var t=localStorage.getItem("sp58_arduino_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body data-page="dalmierz-hcsr04">
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu główne">
+      <a class="sidebar-brand" href="index.html">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/>
+            <path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/>
+          </svg>
+        </div>
+        <span class="brand-text">Programowanie mikrokontrolerów SP58</span>
+      </a>
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Strona główna</span></a></li>
+          <li><a class="nav-link" href="dioda-led.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Dioda LED</span></a></li>
+          <li><a class="nav-link" href="przycisk.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/></svg><span>Przycisk</span></a></li>
+          <li><a class="nav-link" href="brzeczyk.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Brzęczyk (Buzzer)</span></a></li>
+          <li><a class="nav-link" href="gra-rewolwerowiec.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg><span>Gra rewolwerowiec</span></a></li>
+          <li><a class="nav-link active" href="dalmierz-hcsr04.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="11" rx="2"/><circle cx="7.5" cy="13.5" r="2.5"/><circle cx="16.5" cy="13.5" r="2.5"/><path d="M8 5a5 5 0 0 1 8 0"/></svg><span>Dalmierz ultradźwiękowy (HC-SR04)</span></a></li>
+          <li><a class="nav-link" href="czujnik-ds18b20.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg><span>Czujnik DS18B20</span></a></li>
+          <li><a class="nav-link" href="sygnalizacja-swietlna.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg><span>Sygnalizacja świetlna</span></a></li>
+          <li><a class="nav-link" href="dioda-rgb.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Dioda RGB</span></a></li>
+          <li><a class="nav-link" href="listwa-led-8xws2812.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="6" cy="12" r="1"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg><span>Listwa LED 8xWS2812</span></a></li>
+          <li><a class="nav-link" href="fotorezystor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Fotorezystor</span></a></li>
+          <li><a class="nav-link" href="edison-v3.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg><span>Edison V3</span></a></li>
+          <li><a class="nav-link" href="parking-helikopterow.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span>Parking helikopterów</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Pokaż pasek boczny" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-site">Programowanie mikrokontrolerów SP58</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-current">Dalmierz ultradźwiękowy (HC-SR04)</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="search-trigger" id="searchTrigger" aria-label="Otwórz pasek wyszukiwania">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Szukaj...</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Zmień motyw" aria-pressed="false"></button>
+        </div>
+      </header>
+
+      <section class="page-hero">
+        <div class="hero-inner">
+          <div class="hero-badge"><span class="hero-dot" aria-hidden="true"></span><span>Programowanie mikrokontrolerów SP58</span></div>
+          <h1>Dalmierz ultradźwiękowy (HC-SR04)</h1>
+        </div>
+      </section>
+
+      <main class="content-layout">
+        <article class="article-content">
+
+<section class="content-card" id="opis-projektu" data-toc="Opis projektu">
+  <h2 class="section-heading">Opis projektu</h2>
+  <p>Projekt prezentuje obsługę ultradźwiękowego czujnika odległości HC-SR04 z wykorzystaniem płytki Arduino UNO, Monitora portu szeregowego oraz trójstopniowej sygnalizacji na 3 diodach LED (działającej na zasadzie czujnika zbliżeniowego).</p>
+</section>
+
+<section class="content-card" id="opis-modulu" data-toc="Opis modułu HC-SR04">
+  <h2 class="section-heading">Opis modułu HC-SR04</h2>
+  <p>Moduł HC-SR04 składa się z dwóch przetworników: nadajnika oznaczonego literą <strong>T</strong> oraz odbiornika oznaczonego literą <strong>R</strong>. Pomiar odległości polega na wysłaniu krótkiego impulsu ultradźwiękowego (40 kHz) i zmierzeniu czasu, po jakim fala odbita od przeszkody wróci do odbiornika. Na podstawie zmierzonego czasu oraz prędkości dźwięku w powietrzu (<em>v</em> ≈ 343 m/s) mikrokontroler wyznacza odległość w centymetrach w zakresie roboczym czujnika (2–400 cm).</p>
+  <div class="mt-20"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/dalmierz-hcsr04-info.webp" width="1280" height="720" alt="Dalmierz ultradźwiękowy HC-SR04 — budowa, piny VCC, Trig, Echo, GND oraz zasada działania pomiaru fali 40 kHz" fetchpriority="high" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+</section>
+
+<section class="content-card" id="lista-komponentow" data-toc="Lista komponentów">
+  <h2 class="section-heading">Lista komponentów</h2>
+  <ul class="parts-list">
+    <li><span>Arduino UNO + kabel USB</span></li>
+    <li><span>Dalmierz ultradźwiękowy HC-SR04</span></li>
+    <li><span>3 diody LED (zielona, żółta, czerwona)</span></li>
+    <li><span>3 rezystory 330 Ω</span></li>
+    <li><span>Płytka stykowa</span></li>
+    <li><span>Przewody połączeniowe (męsko-męskie)</span></li>
+    <li><span>Przewody połączeniowe (żeńsko-żeńskie)</span></li>
+  </ul>
+  <div class="media-grid media-grid--proportional mt-20" style="--cols: 1.446fr 1.290fr;"><figure class="media-frame"><img src="assets/images/dalmierz-hcsr04-komponenty.webp" width="1280" height="885" alt="Komplet komponentów do projektu — Arduino UNO, kabel USB, płytka stykowa, dalmierz HC-SR04, diody LED, rezystory 330 Ω oraz przewody męsko-męskie i żeńsko-żeńskie" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/dalmierz-hcsr04-komponent.webp" width="1280" height="992" alt="Dalmierz ultradźwiękowy HC-SR04 z wyprowadzeniami Vcc, Trig, Echo, Gnd oraz przetwornikami T i R" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card" id="zestawienie-pinow" data-toc="Zestawienie połączeń pinów">
+  <h2 class="section-heading">Zestawienie połączeń pinów</h2>
+  <div class="mb-20"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/dalmierz-hcsr04-schemat.webp" width="1280" height="444" alt="Schemat połączeń dalmierza ultradźwiękowego HC-SR04 (D9, D10, 5V, GND) oraz trzech diod LED z rezystorami 330 Ω (D4, D5, D6) z Arduino UNO" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+  <div class="table-wrap"><table class="pin-table"><thead><tr><th>Element / Pin</th><th>Pin Arduino UNO</th><th>Uwagi i elementy bierne</th></tr></thead><tbody><tr><td><strong>HC-SR04 – Vcc</strong></td><td><span class="pin-badge">5V</span></td><td>Zasilanie modułu napięciem 5 V DC (bez elementów biernych)</td></tr><tr><td><strong>HC-SR04 – Trig</strong></td><td><span class="pin-badge">D9</span></td><td>Wyjście cyfrowe – wyzwala pomiar impulsem 10 µs</td></tr><tr><td><strong>HC-SR04 – Echo</strong></td><td><span class="pin-badge">D10</span></td><td>Wejście cyfrowe – zwraca impuls proporcjonalny do odległości (logika 5 V)</td></tr><tr><td><strong>HC-SR04 – Gnd</strong></td><td><span class="pin-badge">GND</span></td><td>Masa układu</td></tr><tr><td><strong>LED zielona – anoda (+)</strong></td><td><span class="pin-badge">D4</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>LED żółta – anoda (+)</strong></td><td><span class="pin-badge">D5</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>LED czerwona – anoda (+)</strong></td><td><span class="pin-badge">D6</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>LED (wszystkie) – katody (-)</strong></td><td><span class="pin-badge">GND</span></td><td>Wspólna masa na szynie płytki stykowej</td></tr></tbody></table></div>
+  <div class="media-stack mt-20">
+    <div class="media-grid media-grid--proportional" style="--cols: 1.540fr 1.397fr;"><figure class="media-frame"><img src="assets/images/dalmierz-hcsr04-01.webp" width="1280" height="831" alt="Gotowy układ dalmierza ultradźwiękowego HC-SR04 z Arduino UNO i trzema diodami LED — widok całości" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/dalmierz-hcsr04-02.webp" width="1280" height="916" alt="Zbliżenie podłączenia przewodów żeńsko-żeńskich do wyprowadzeń Gnd, Echo, Trig i Vcc czujnika HC-SR04" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+    <div class="media-grid"><figure class="media-frame"><img src="assets/images/dalmierz-hcsr04-03.webp" width="1280" height="720" alt="Zbliżenie płytki stykowej z zieloną, żółtą i czerwoną diodą LED oraz trzema rezystorami 330 Ω podłączonymi do wspólnej masy GND" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure><figure class="media-frame"><img src="assets/images/dalmierz-hcsr04-04.webp" width="1280" height="720" alt="Zbliżenie podłączenia przewodów do pinów D4, D5, D6, D9, D10, 5V i GND w Arduino UNO R3" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card" id="kod-cpp" data-toc="Kod C++">
+  <h2 class="section-heading">Kod C++</h2>
+  <p><strong>Działanie programu:</strong></p>
+  <p>Program co 250 ms (z wykorzystaniem funkcji <code>millis()</code>, bez blokowania pętli <code>loop()</code>) wyzwala pomiar impulsem o długości 10 µs na pinie <code>Trig</code>. Następnie funkcja <code>pulseIn()</code> mierzy czas trwania stanu wysokiego na pinie <code>Echo</code> i przelicza go na odległość w centymetrach, wysyłając wynik do Monitora portu szeregowego (prędkość 9600 bps). Jednocześnie, w zależności od odległości obiektu (np. zbliżanej ręki), program zapala odpowiednią diodę LED:</p>
+  <ul>
+    <li><strong>czerwona</strong> – obiekt bardzo blisko (poniżej 15 cm),</li>
+    <li><strong>żółta</strong> – obiekt w średniej odległości (15–30 cm),</li>
+    <li><strong>zielona</strong> – obiekt daleko (powyżej 30 cm),</li>
+    <li><strong>wszystkie zgaszone</strong> – obiekt poza zakresem pomiarowym (przekroczony <code>TIMEOUT_ECHO</code>).</li>
+  </ul>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Definicja pinów dalmierza HC-SR04
+const byte PIN_TRIG = 9;
+const byte PIN_ECHO = 10;
+
+// Definicja pinów diod LED
+const byte PIN_LED_ZIELONA  = 4;
+const byte PIN_LED_ZOLTA    = 5;
+const byte PIN_LED_CZERWONA = 6;
+
+// Progi odległości dla sygnalizacji LED [cm]
+const float PROG_BLISKO = 15.0;
+const float PROG_SREDNIO = 30.0;
+
+// Parametry czasowe pomiaru
+const unsigned long INTERWAL_POMIARU = 250; // Odstęp między pomiarami [ms]
+const unsigned long TIMEOUT_ECHO = 30000;   // Maksymalny czas oczekiwania na echo [us] (~5 m)
+
+unsigned long ostatniPomiar = 0;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(PIN_TRIG, OUTPUT);
+  pinMode(PIN_ECHO, INPUT);
+  digitalWrite(PIN_TRIG, LOW); // Stan niski na starcie
+
+  pinMode(PIN_LED_ZIELONA, OUTPUT);
+  pinMode(PIN_LED_ZOLTA, OUTPUT);
+  pinMode(PIN_LED_CZERWONA, OUTPUT);
+  zgasWszystkieDiody();
+}
+
+void loop() {
+  unsigned long aktualnyCzas = millis();
+
+  // Nieblokujące wykonywanie pomiaru co określony interwał
+  if (aktualnyCzas - ostatniPomiar &gt;= INTERWAL_POMIARU) {
+    ostatniPomiar = aktualnyCzas;
+
+    float odleglosc = zmierzOdlegloscCm();
+    aktualizujDiody(odleglosc);
+
+    if (odleglosc &lt; 0) {
+      Serial.println("Poza zakresem pomiarowym");
+    } else {
+      Serial.print("Odleglosc: ");
+      Serial.print(odleglosc, 1);
+      Serial.println(" cm");
+    }
+  }
+}
+
+// Funkcja wykonująca pojedynczy pomiar i zwracająca wynik w cm (-1 przy braku echa)
+float zmierzOdlegloscCm() {
+  // Wysłanie impulsu wyzwalającego 10 us na pin Trig
+  digitalWrite(PIN_TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(PIN_TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(PIN_TRIG, LOW);
+
+  // Pomiar czasu trwania stanu wysokiego na pinie Echo
+  unsigned long czasImpulsu = pulseIn(PIN_ECHO, HIGH, TIMEOUT_ECHO);
+
+  // Brak odpowiedzi (przekroczony timeout)
+  if (czasImpulsu == 0) {
+    return -1.0;
+  }
+
+  // Przeliczenie czasu [us] na odległość [cm] (prędkość dźwięku ~0.0343 cm/us, droga w obie strony)
+  return (czasImpulsu * 0.0343) / 2.0;
+}
+
+// Sterowanie diodami LED w zależności od zmierzonej odległości
+void aktualizujDiody(float odleglosc) {
+  zgasWszystkieDiody();
+
+  if (odleglosc &lt; 0) {
+    return; // Poza zakresem – wszystkie diody pozostają zgaszone
+  } else if (odleglosc &lt; PROG_BLISKO) {
+    digitalWrite(PIN_LED_CZERWONA, HIGH);
+  } else if (odleglosc &lt;= PROG_SREDNIO) {
+    digitalWrite(PIN_LED_ZOLTA, HIGH);
+  } else {
+    digitalWrite(PIN_LED_ZIELONA, HIGH);
+  }
+}
+
+// Pomocnicza funkcja wyłączająca wszystkie diody LED
+void zgasWszystkieDiody() {
+  digitalWrite(PIN_LED_ZIELONA, LOW);
+  digitalWrite(PIN_LED_ZOLTA, LOW);
+  digitalWrite(PIN_LED_CZERWONA, LOW);
+}</code></pre></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="content-card" id="zadania-hcsr04" data-toc="Zadania">
+  <div class="accordion-controls">
+    <h2 class="section-heading">Zadania</h2>
+    <button type="button" class="toggle-all-btn" data-accordion-toggle="zadania-hcsr04">Rozwiń wszystkie</button>
+  </div>
+
+  <h3>Zadanie 1: Czujnik parkowania</h3>
+  <p><strong>Treść zadania:</strong> Rozbuduj układ podstawowy o brzęczyk z generatorem (aktywny), tworząc samochodowy czujnik parkowania. Zmodyfikuj program tak, aby oprócz zapalania odpowiednich diod LED układ ostrzegał kierowcę krótkimi piknięciami (60 ms) o tempie zależnym od strefy (z użyciem funkcji <code>millis()</code>, bez blokowania pomiarów):</p>
+  <ul>
+    <li><strong>Poza zakresem pomiarowym</strong> – brzęczyk milczy.</li>
+    <li><strong>Strefa zielona (powyżej 30 cm)</strong> – bardzo rzadkie pikanie (przerwa 800 ms).</li>
+    <li><strong>Strefa żółta (15–30 cm)</strong> – szybsze pikanie (przerwa 300 ms).</li>
+    <li><strong>Strefa czerwona (poniżej 15 cm)</strong> – bardzo szybkie pikanie (przerwa 80 ms).</li>
+  </ul>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Rozwiązanie — Zadanie 1: Czujnik parkowania</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><p><strong>Zestawienie połączeń pinów (dodatkowy element):</strong></p><div class="media-block"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/dalmierz-hcsr04-z1-schemat.webp" width="1280" height="461" alt="Zadanie 1 — schemat połączeń czujnika parkowania z dalmierzem HC-SR04, trzema diodami LED (D4–D6) oraz brzęczykiem aktywnym (D7)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><div class="table-wrap"><table class="pin-table"><thead><tr><th>Element / Pin</th><th>Pin Arduino UNO</th><th>Uwagi i elementy bierne</th></tr></thead><tbody><tr><td><strong>Brzęczyk aktywny (+)</strong></td><td><span class="pin-badge">D7</span></td><td>Wyjście cyfrowe – sterowanie stanem <code>HIGH</code> / <code>LOW</code></td></tr><tr><td><strong>Brzęczyk aktywny (-)</strong></td><td><span class="pin-badge">GND</span></td><td>Wspólna szyna masy na płytce stykowej</td></tr></tbody></table></div><div class="mt-18"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/dalmierz-hcsr04-z1-01.webp" width="1280" height="780" alt="Zadanie 1 — gotowy układ czujnika parkowania z dalmierzem HC-SR04, trzema diodami LED i brzęczykiem aktywnym na płytce stykowej" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><p class="mt-18"><strong>Kod C++ (rozwiązanie):</strong></p><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Definicja pinów dalmierza HC-SR04
+const byte PIN_TRIG = 9;
+const byte PIN_ECHO = 10;
+
+// Definicja pinów diod LED i brzęczyka aktywnego
+const byte PIN_LED_ZIELONA  = 4;
+const byte PIN_LED_ZOLTA    = 5;
+const byte PIN_LED_CZERWONA = 6;
+const byte PIN_BUZZER       = 7;
+
+// Progi odległości [cm]
+const float PROG_BLISKO  = 15.0;
+const float PROG_SREDNIO = 30.0;
+
+// Parametry czasowe pomiaru i pikania [ms]
+const unsigned long INTERWAL_POMIARU = 100;
+const unsigned long CZAS_PIKNIECIA   = 60;  // Stały czas pojedynczego piknięcia
+const unsigned long PRZERWA_ZIELONA  = 800; // Bardzo rzadkie pikanie
+const unsigned long PRZERWA_ZOLTA    = 300; // Szybsze pikanie
+const unsigned long PRZERWA_CZERWONA = 80;  // Bardzo szybkie pikanie
+const unsigned long TIMEOUT_ECHO     = 30000; // Maksymalny czas oczekiwania na echo [us] (~5 m)
+
+unsigned long ostatniPomiar = 0;
+unsigned long ostatniaZmianaBuzzera = 0;
+float aktualnaOdleglosc = -1.0;
+bool stanBuzzera = false;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(PIN_TRIG, OUTPUT);
+  pinMode(PIN_ECHO, INPUT);
+  digitalWrite(PIN_TRIG, LOW);
+
+  pinMode(PIN_LED_ZIELONA, OUTPUT);
+  pinMode(PIN_LED_ZOLTA, OUTPUT);
+  pinMode(PIN_LED_CZERWONA, OUTPUT);
+  pinMode(PIN_BUZZER, OUTPUT);
+
+  zgasWszystkieDiody();
+  digitalWrite(PIN_BUZZER, LOW);
+}
+
+void loop() {
+  unsigned long aktualnyCzas = millis();
+
+  // Nieblokujący pomiar odległości
+  if (aktualnyCzas - ostatniPomiar &gt;= INTERWAL_POMIARU) {
+    ostatniPomiar = aktualnyCzas;
+
+    aktualnaOdleglosc = zmierzOdlegloscCm();
+    aktualizujDiody(aktualnaOdleglosc);
+
+    if (aktualnaOdleglosc &lt; 0) {
+      Serial.println("Poza zakresem pomiarowym");
+    } else {
+      Serial.print("Odleglosc: ");
+      Serial.print(aktualnaOdleglosc, 1);
+      Serial.println(" cm");
+    }
+  }
+
+  // Nieblokująca obsługa brzęczyka zależna od strefy
+  obsluzBuzzer(aktualnaOdleglosc, aktualnyCzas);
+}
+
+// Funkcja wykonująca pojedynczy pomiar i zwracająca wynik w cm (-1 przy braku echa)
+float zmierzOdlegloscCm() {
+  digitalWrite(PIN_TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(PIN_TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(PIN_TRIG, LOW);
+
+  unsigned long czasImpulsu = pulseIn(PIN_ECHO, HIGH, TIMEOUT_ECHO);
+
+  if (czasImpulsu == 0) {
+    return -1.0;
+  }
+
+  return (czasImpulsu * 0.0343) / 2.0;
+}
+
+// Sterowanie diodami LED w zależności od zmierzonej odległości
+void aktualizujDiody(float odleglosc) {
+  zgasWszystkieDiody();
+
+  if (odleglosc &lt; 0) {
+    return;
+  } else if (odleglosc &lt; PROG_BLISKO) {
+    digitalWrite(PIN_LED_CZERWONA, HIGH);
+  } else if (odleglosc &lt;= PROG_SREDNIO) {
+    digitalWrite(PIN_LED_ZOLTA, HIGH);
+  } else {
+    digitalWrite(PIN_LED_ZIELONA, HIGH);
+  }
+}
+
+// Sterowanie brzęczykiem aktywnym (3 tempa pikania dla poszczególnych stref)
+void obsluzBuzzer(float odleglosc, unsigned long aktualnyCzas) {
+  if (odleglosc &lt; 0) {
+    // Poza zakresem – cisza
+    stanBuzzera = false;
+    digitalWrite(PIN_BUZZER, LOW);
+    return;
+  }
+
+  // Dobór czasu przerwy między piknięciami dla aktualnej strefy
+  unsigned long czasPrzerwy;
+  if (odleglosc &lt; PROG_BLISKO) {
+    czasPrzerwy = PRZERWA_CZERWONA;
+  } else if (odleglosc &lt;= PROG_SREDNIO) {
+    czasPrzerwy = PRZERWA_ZOLTA;
+  } else {
+    czasPrzerwy = PRZERWA_ZIELONA;
+  }
+
+  if (stanBuzzera) {
+    // Jeśli brzęczyk pika – wyłącz go po upływie CZAS_PIKNIECIA
+    if (aktualnyCzas - ostatniaZmianaBuzzera &gt;= CZAS_PIKNIECIA) {
+      ostatniaZmianaBuzzera = aktualnyCzas;
+      stanBuzzera = false;
+      digitalWrite(PIN_BUZZER, LOW);
+    }
+  } else {
+    // Jeśli trwa cisza – włącz brzęczyk po upływie przerwy dla danej strefy
+    if (aktualnyCzas - ostatniaZmianaBuzzera &gt;= czasPrzerwy) {
+      ostatniaZmianaBuzzera = aktualnyCzas;
+      stanBuzzera = true;
+      digitalWrite(PIN_BUZZER, HIGH);
+    }
+  }
+}
+
+// Pomocnicza funkcja wyłączająca wszystkie diody LED
+void zgasWszystkieDiody() {
+  digitalWrite(PIN_LED_ZIELONA, LOW);
+  digitalWrite(PIN_LED_ZOLTA, LOW);
+  digitalWrite(PIN_LED_CZERWONA, LOW);
+}</code></pre></div></div></details>
+
+  <h3 class="task-heading">Zadanie 2: Elektroniczna bramka (licznik przejść)</h3>
+  <p><strong>Treść zadania:</strong> Zbuduj elektroniczną bramkę zliczającą osoby lub przedmioty przechodzące przed czujnikiem HC-SR04. Wykorzystaj 1 diodę LED oraz przycisk tact switch (2-pin). Napisz program, który:</p>
+  <ul>
+    <li>wykrywa obiekt znajdujący się bliżej niż 30 cm i zwiększa licznik przejść o 1,</li>
+    <li>zapala diodę LED na czas obecności obiektu przed czujnikiem i wyświetla aktualny stan licznika w Monitorze portu szeregowego,</li>
+    <li>wykorzystuje zmienną flagową (<code>bool</code>), aby zatrzymany przed czujnikiem obiekt nie był zliczany wielokrotnie – kolejne zliczenie następuje dopiero po opuszczeniu strefy przez obiekt,</li>
+    <li>po naciśnięciu przycisku zeruje licznik i wypisuje komunikat o resecie.</li>
+  </ul>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Rozwiązanie — Zadanie 2: Elektroniczna bramka (licznik przejść)</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><p><strong>Zestawienie połączeń pinów:</strong></p><div class="media-block"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/dalmierz-hcsr04-z2-schemat.webp" width="1280" height="452" alt="Zadanie 2 — schemat połączeń elektronicznej bramki z dalmierzem HC-SR04 (D9, D10), diodą LED (D4) i przyciskiem zerowania (D2)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><div class="table-wrap"><table class="pin-table"><thead><tr><th>Element / Pin</th><th>Pin Arduino UNO</th><th>Uwagi i elementy bierne</th></tr></thead><tbody><tr><td><strong>HC-SR04 – Vcc</strong></td><td><span class="pin-badge">5V</span></td><td>Zasilanie modułu (+5 V)</td></tr><tr><td><strong>HC-SR04 – Trig</strong></td><td><span class="pin-badge">D9</span></td><td>Wyjście cyfrowe – impuls wyzwalający 10 µs</td></tr><tr><td><strong>HC-SR04 – Echo</strong></td><td><span class="pin-badge">D10</span></td><td>Wejście cyfrowe – czas trwania powrotu fali</td></tr><tr><td><strong>HC-SR04 – Gnd</strong></td><td><span class="pin-badge">GND</span></td><td>Wspólna masa układu</td></tr><tr><td><strong>LED – anoda (+)</strong></td><td><span class="pin-badge">D4</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>LED – katoda (-)</strong></td><td><span class="pin-badge">GND</span></td><td>Wspólna szyna masy na płytce stykowej</td></tr><tr><td><strong>Przycisk tact switch (pin 1)</strong></td><td><span class="pin-badge">D2</span></td><td>Wejście z podciąganiem wewnętrznym (<code>INPUT_PULLUP</code>)</td></tr><tr><td><strong>Przycisk tact switch (pin 2)</strong></td><td><span class="pin-badge">GND</span></td><td>Wspólna szyna masy na płytce stykowej</td></tr></tbody></table></div><div class="mt-18"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/dalmierz-hcsr04-z2-01.webp" width="1280" height="797" alt="Zadanie 2 — gotowy układ elektronicznej bramki z dalmierzem HC-SR04, zieloną diodą LED i przyciskiem tact switch na płytce stykowej" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><p class="mt-18"><strong>Kod C++:</strong></p><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Definicja pinów dalmierza HC-SR04
+const byte PIN_TRIG = 9;
+const byte PIN_ECHO = 10;
+
+// Definicja pinów diody LED i przycisku zerowania
+const byte PIN_LED      = 4;
+const byte PIN_PRZYCISK = 2;
+
+// Parametry detekcji i czasy [cm / ms / us]
+const float PROG_BRAMKI              = 30.0;  // Maksymalna odległość wykrycia obiektu [cm]
+const unsigned long INTERWAL_POMIARU = 100;   // Odstęp między pomiarami [ms]
+const unsigned long CZAS_DEBOUNCE    = 50;    // Eliminacja drgań styków przycisku [ms]
+const unsigned long TIMEOUT_ECHO     = 30000; // Limit oczekiwania na echo [us]
+
+unsigned long ostatniPomiar = 0;
+unsigned long ostatniReset  = 0;
+
+int licznikPrzejsc = 0;
+bool obiektWykryty = false; // Zmienna flagowa blokująca wielokrotne zliczanie
+bool poprzedniStanPrzycisku = HIGH;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(PIN_TRIG, OUTPUT);
+  pinMode(PIN_ECHO, INPUT);
+  digitalWrite(PIN_TRIG, LOW);
+
+  pinMode(PIN_LED, OUTPUT);
+  digitalWrite(PIN_LED, LOW);
+
+  pinMode(PIN_PRZYCISK, INPUT_PULLUP); // Wciśnięcie przycisku podaje stan LOW
+
+  Serial.println("Bramka gotowa. Licznik: 0");
+}
+
+void loop() {
+  unsigned long aktualnyCzas = millis();
+
+  // Obsługa przycisku zerowania licznika
+  obsluzPrzycisk(aktualnyCzas);
+
+  // Nieblokujący pomiar odległości i aktualizacja licznika
+  if (aktualnyCzas - ostatniPomiar &gt;= INTERWAL_POMIARU) {
+    ostatniPomiar = aktualnyCzas;
+
+    float odleglosc = zmierzOdlegloscCm();
+    bool wStrefie = (odleglosc &gt; 0 &amp;&amp; odleglosc &lt; PROG_BRAMKI);
+
+    if (wStrefie) {
+      digitalWrite(PIN_LED, HIGH);
+
+      // Zlicz tylko w momencie wejścia obiektu w strefę (zmiana flagi z false na true)
+      if (!obiektWykryty) {
+        obiektWykryty = true;
+        licznikPrzejsc++;
+        Serial.print("Liczba przejsc: ");
+        Serial.println(licznikPrzejsc);
+      }
+    } else {
+      digitalWrite(PIN_LED, LOW);
+      obiektWykryty = false; // Odblokowanie bramki po opuszczeniu strefy przez obiekt
+    }
+  }
+}
+
+// Funkcja wykonująca pojedynczy pomiar i zwracająca wynik w cm (-1 przy braku echa)
+float zmierzOdlegloscCm() {
+  digitalWrite(PIN_TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(PIN_TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(PIN_TRIG, LOW);
+
+  unsigned long czasImpulsu = pulseIn(PIN_ECHO, HIGH, TIMEOUT_ECHO);
+
+  if (czasImpulsu == 0) {
+    return -1.0;
+  }
+
+  return (czasImpulsu * 0.0343) / 2.0;
+}
+
+// Obsługa przycisku zerowania z prostym debouncingiem na millis()
+void obsluzPrzycisk(unsigned long aktualnyCzas) {
+  bool aktualnyStan = digitalRead(PIN_PRZYCISK);
+
+  if (aktualnyStan == LOW &amp;&amp; poprzedniStanPrzycisku == HIGH) {
+    if (aktualnyCzas - ostatniReset &gt;= CZAS_DEBOUNCE) {
+      ostatniReset = aktualnyCzas;
+      licznikPrzejsc = 0;
+      Serial.println("Licznik wyzerowany. Liczba przejsc: 0");
+    }
+  }
+
+  poprzedniStanPrzycisku = aktualnyStan;
+}</code></pre></div></div></details>
+
+  <h3 class="task-heading">Zadanie 3: Alarm biurkowy z uzbrajaniem</h3>
+  <p><strong>Treść zadania:</strong> Zbuduj prosty system alarmowy chroniący biurko z wykorzystaniem dalmierza HC-SR04, 2 diod LED (zielonej i czerwonej), brzęczyka z generatorem (aktywnego) oraz przycisku tact switch (2-pin). Napisz program obsługujący trzy stany pracy urządzenia (z użyciem <code>millis()</code>):</p>
+  <ul>
+    <li><strong>Tryb rozbrojony</strong> – świeci dioda zielona, brzęczyk milczy, a ruch przed czujnikiem jest ignorowany.</li>
+    <li><strong>Tryb uzbrojony</strong> – świeci dioda czerwona, a czujnik stale monitoruje strefę do 30 cm.</li>
+    <li><strong>Alarm</strong> – naruszenie strefy w trybie uzbrojonym uruchamia ciągły sygnał dźwiękowy brzęczyka oraz szybkie miganie diody czerwonej (co 150 ms). Alarm nie wyłącza się samoczynnie po odejściu intruza.</li>
+    <li><strong>Przycisk</strong> – w trybie rozbrojonym uzbraja alarm, a w trybie uzbrojonym lub podczas trwania alarmu całkowicie go rozbraja i wycisza. Każda zmiana stanu powinna być raportowana w Monitorze portu szeregowego.</li>
+  </ul>
+  <details class="accordion-item"><summary class="accordion-summary"><div class="accordion-title">Rozwiązanie — Zadanie 3: Alarm biurkowy z uzbrajaniem</div><span class="accordion-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary><div class="accordion-body"><p><strong>Zestawienie połączeń pinów:</strong></p><div class="media-block"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/dalmierz-hcsr04-z3-schemat.webp" width="1280" height="485" alt="Zadanie 3 — schemat połączeń alarmu biurkowego z dalmierzem HC-SR04 (D9, D10), dwiema diodami LED (D4, D6), brzęczykiem aktywnym (D7) i przyciskiem (D2)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><div class="table-wrap"><table class="pin-table"><thead><tr><th>Element / Pin</th><th>Pin Arduino UNO</th><th>Uwagi i elementy bierne</th></tr></thead><tbody><tr><td><strong>HC-SR04 – Vcc</strong></td><td><span class="pin-badge">5V</span></td><td>Zasilanie modułu (+5 V)</td></tr><tr><td><strong>HC-SR04 – Trig</strong></td><td><span class="pin-badge">D9</span></td><td>Wyjście cyfrowe – impuls wyzwalający 10 µs</td></tr><tr><td><strong>HC-SR04 – Echo</strong></td><td><span class="pin-badge">D10</span></td><td>Wejście cyfrowe – czas trwania powrotu fali</td></tr><tr><td><strong>HC-SR04 – Gnd</strong></td><td><span class="pin-badge">GND</span></td><td>Wspólna masa układu</td></tr><tr><td><strong>LED zielona – anoda (+)</strong></td><td><span class="pin-badge">D4</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>LED czerwona – anoda (+)</strong></td><td><span class="pin-badge">D6</span></td><td>Szeregowo przez rezystor 330 Ω</td></tr><tr><td><strong>LED (obie) – katody (-)</strong></td><td><span class="pin-badge">GND</span></td><td>Wspólna szyna masy na płytce stykowej</td></tr><tr><td><strong>Brzęczyk aktywny (+)</strong></td><td><span class="pin-badge">D7</span></td><td>Wyjście cyfrowe – sterowanie stanem <code>HIGH</code> / <code>LOW</code></td></tr><tr><td><strong>Brzęczyk aktywny (-)</strong></td><td><span class="pin-badge">GND</span></td><td>Wspólna szyna masy na płytce stykowej</td></tr><tr><td><strong>Przycisk tact switch (pin 1)</strong></td><td><span class="pin-badge">D2</span></td><td>Wejście z podciąganiem wewnętrznym (<code>INPUT_PULLUP</code>)</td></tr><tr><td><strong>Przycisk tact switch (pin 2)</strong></td><td><span class="pin-badge">GND</span></td><td>Wspólna szyna masy na płytce stykowej</td></tr></tbody></table></div><div class="mt-18"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/dalmierz-hcsr04-z3-01.webp" width="1280" height="921" alt="Zadanie 3 — gotowy układ alarmu biurkowego z dalmierzem HC-SR04, zieloną i czerwoną diodą LED, brzęczykiem aktywnym i przyciskiem uzbrajania" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div><p class="mt-18"><strong>Kod C++:</strong></p><div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Definicja pinów dalmierza HC-SR04
+const byte PIN_TRIG = 9;
+const byte PIN_ECHO = 10;
+
+// Definicja pinów diod LED, brzęczyka i przycisku
+const byte PIN_LED_ZIELONA  = 4;
+const byte PIN_LED_CZERWONA = 6;
+const byte PIN_BUZZER       = 7;
+const byte PIN_PRZYCISK     = 2;
+
+// Parametry detekcji i czasy [cm / ms / us]
+const float PROG_ALARMU              = 30.0;  // Zasięg strefy chronionej [cm]
+const unsigned long INTERWAL_POMIARU = 100;   // Odstęp między pomiarami [ms]
+const unsigned long INTERWAL_MIGANIA = 150;   // Szybkość migania diody podczas alarmu [ms]
+const unsigned long CZAS_DEBOUNCE    = 50;    // Eliminacja drgań styków przycisku [ms]
+const unsigned long TIMEOUT_ECHO     = 30000; // Limit oczekiwania na echo [us]
+
+// Stany pracy alarmu
+enum StanSystemu {
+  ROZBROJONY,
+  UZBROJONY,
+  ALARM
+};
+
+StanSystemu aktualnyStan = ROZBROJONY;
+
+unsigned long ostatniPomiar     = 0;
+unsigned long ostatnieMiganie   = 0;
+unsigned long ostatnieWcisniecie = 0;
+
+bool stanDiodyAlarmowej     = false;
+bool poprzedniStanPrzycisku = HIGH;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(PIN_TRIG, OUTPUT);
+  pinMode(PIN_ECHO, INPUT);
+  digitalWrite(PIN_TRIG, LOW);
+
+  pinMode(PIN_LED_ZIELONA, OUTPUT);
+  pinMode(PIN_LED_CZERWONA, OUTPUT);
+  pinMode(PIN_BUZZER, OUTPUT);
+  pinMode(PIN_PRZYCISK, INPUT_PULLUP); // Wciśnięcie przycisku podaje stan LOW
+
+  ustawStan(ROZBROJONY);
+}
+
+void loop() {
+  unsigned long aktualnyCzas = millis();
+
+  // Stała obsługa przycisku (uzbrajanie / rozbrajanie / wyłączanie alarmu)
+  obsluzPrzycisk(aktualnyCzas);
+
+  // Monitorowanie strefy wyłącznie w trybie UZBROJONY
+  if (aktualnyStan == UZBROJONY) {
+    if (aktualnyCzas - ostatniPomiar &gt;= INTERWAL_POMIARU) {
+      ostatniPomiar = aktualnyCzas;
+
+      float odleglosc = zmierzOdlegloscCm();
+      if (odleglosc &gt; 0 &amp;&amp; odleglosc &lt; PROG_ALARMU) {
+        ustawStan(ALARM);
+      }
+    }
+  }
+
+  // Miganie czerwoną diodą podczas trwania alarmu
+  if (aktualnyStan == ALARM) {
+    if (aktualnyCzas - ostatnieMiganie &gt;= INTERWAL_MIGANIA) {
+      ostatnieMiganie = aktualnyCzas;
+      stanDiodyAlarmowej = !stanDiodyAlarmowej;
+      digitalWrite(PIN_LED_CZERWONA, stanDiodyAlarmowej ? HIGH : LOW);
+    }
+  }
+}
+
+// Przełączanie stanu systemu oraz konfiguracja wyjść (LED i brzęczyk)
+void ustawStan(StanSystemu nowyStan) {
+  aktualnyStan = nowyStan;
+
+  if (aktualnyStan == ROZBROJONY) {
+    digitalWrite(PIN_LED_ZIELONA, HIGH);
+    digitalWrite(PIN_LED_CZERWONA, LOW);
+    digitalWrite(PIN_BUZZER, LOW);
+    Serial.println("System ROZBROJONY");
+  } else if (aktualnyStan == UZBROJONY) {
+    digitalWrite(PIN_LED_ZIELONA, LOW);
+    digitalWrite(PIN_LED_CZERWONA, HIGH);
+    digitalWrite(PIN_BUZZER, LOW);
+    Serial.println("System UZBROJONY - strefa monitorowana");
+  } else if (aktualnyStan == ALARM) {
+    digitalWrite(PIN_LED_ZIELONA, LOW);
+    digitalWrite(PIN_BUZZER, HIGH); // Ciągły sygnał dźwiękowy
+    stanDiodyAlarmowej = true;
+    digitalWrite(PIN_LED_CZERWONA, HIGH);
+    ostatnieMiganie = millis();
+    Serial.println("ALARM! Naruszenie strefy!");
+  }
+}
+
+// Obsługa przycisku z debouncingiem na millis()
+void obsluzPrzycisk(unsigned long aktualnyCzas) {
+  bool stanPrzycisku = digitalRead(PIN_PRZYCISK);
+
+  if (stanPrzycisku == LOW &amp;&amp; poprzedniStanPrzycisku == HIGH) {
+    if (aktualnyCzas - ostatnieWcisniecie &gt;= CZAS_DEBOUNCE) {
+      ostatnieWcisniecie = aktualnyCzas;
+
+      if (aktualnyStan == ROZBROJONY) {
+        ustawStan(UZBROJONY);
+      } else {
+        // Z trybu UZBROJONY lub ALARM zawsze wracamy do ROZBROJONY
+        ustawStan(ROZBROJONY);
+      }
+    }
+  }
+
+  poprzedniStanPrzycisku = stanPrzycisku;
+}
+
+// Funkcja wykonująca pojedynczy pomiar i zwracająca wynik w cm (-1 przy braku echa)
+float zmierzOdlegloscCm() {
+  digitalWrite(PIN_TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(PIN_TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(PIN_TRIG, LOW);
+
+  unsigned long czasImpulsu = pulseIn(PIN_ECHO, HIGH, TIMEOUT_ECHO);
+
+  if (czasImpulsu == 0) {
+    return -1.0;
+  }
+
+  return (czasImpulsu * 0.0343) / 2.0;
+}</code></pre></div></div></details>
+</section>
+
+<hr class="section-divider">
+
+<div class="project-banner" id="ultradzwiekowy-theremin" data-toc="Ultradźwiękowy Theremin">
+  <h2>Ultradźwiękowy Theremin</h2>
+</div>
+
+<section class="content-card">
+  <h2 class="section-heading">Opis projektu</h2>
+  <p>Projekt pozwala zbudować bezdotykowy instrument muzyczny wzorowany na klasycznym thereminie. Wysokość dźwięku generowanego przez brzęczyk bez generatora (pasywny) zależy bezpośrednio od odległości dłoni od czujnika HC-SR04 w zakresie 5–40 cm – im bliżej czujnika znajduje się dłoń, tym wyższy ton wydaje instrument (zakres 2 oktaw: od 262 Hz do 1047 Hz).</p>
+  <p>Przycisk tact switch pełni funkcję „klawisza” (spustu dźwięku) – instrument gra wyłącznie wtedy, gdy przycisk jest przytrzymany, co pozwala na precyzyjne rozpoczynanie i przerywanie dźwięków oraz szybkie wyciszenie układu. Trzy diody LED wizualizują aktualny rejestr muzyczny:</p>
+  <ul>
+    <li><strong>dioda zielona</strong> – rejestr niski (poniżej 500 Hz),</li>
+    <li><strong>dioda żółta</strong> – rejestr średni (500–750 Hz),</li>
+    <li><strong>dioda czerwona</strong> – rejestr wysoki (powyżej 750 Hz).</li>
+  </ul>
+  <p>Program wykonuje pomiary co 40 ms z wykorzystaniem funkcji <code>millis()</code>, co zapewnia płynną zmianę częstotliwości bez blokowania obsługi przycisku. Aktualna odległość i częstotliwość są dodatkowo przesyłane do Monitora portu szeregowego (9600 bps).</p>
+  <div class="video-wrap mt-20">
+    <div class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/-QgTF8p-284" title="Ultradźwiękowy Theremin — prezentacja wideo na YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <p class="video-caption"><a href="https://youtu.be/-QgTF8p-284" target="_blank" rel="noopener noreferrer"><span>Obejrzyj film bezpośrednio na YouTube</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></p>
+  </div>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Lista komponentów</h2>
+  <ul class="parts-list">
+    <li><span>Arduino UNO + kabel USB</span></li>
+    <li><span>Dalmierz ultradźwiękowy HC-SR04</span></li>
+    <li><span>Brzęczyk bez generatora (pasywny)</span></li>
+    <li><span>Przycisk tact switch (2-pin, 6 mm)</span></li>
+    <li><span>3 diody LED (zielona, żółta, czerwona)</span></li>
+    <li><span>4 rezystory 330 Ω (3 do diod LED + 1 do brzęczyka pasywnego)</span></li>
+    <li><span>Płytka stykowa</span></li>
+    <li><span>Przewody połączeniowe</span></li>
+  </ul>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Zestawienie połączeń pinów</h2>
+  <div class="mb-20"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/dalmierz-hcsr04-theremin-schemat.webp" width="1280" height="596" alt="Schemat połączeń Ultradźwiękowego Theremina — dalmierz HC-SR04 (D9, D10), brzęczyk pasywny z rezystorem 330 Ω (D8), przycisk (D2) oraz trzy diody LED (D4, D5, D6)" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+  <div class="table-wrap"><table class="pin-table"><thead><tr><th>Element / Pin</th><th>Pin Arduino UNO</th><th>Uwagi i elementy bierne</th></tr></thead><tbody><tr><td><strong>HC-SR04 – Vcc</strong></td><td><span class="pin-badge">5V</span></td><td>Zasilanie modułu (+5 V)</td></tr><tr><td><strong>HC-SR04 – Trig</strong></td><td><span class="pin-badge">D9</span></td><td>Wyjście cyfrowe – impuls wyzwalający 10 µs</td></tr><tr><td><strong>HC-SR04 – Echo</strong></td><td><span class="pin-badge">D10</span></td><td>Wejście cyfrowe – czas trwania powrotu fali</td></tr><tr><td><strong>HC-SR04 – Gnd</strong></td><td><span class="pin-badge">GND</span></td><td>Wspólna masa układu</td></tr><tr><td><strong>Brzęczyk pasywny (+)</strong></td><td><span class="pin-badge">D8</span></td><td>Szeregowo przez rezystor 330 Ω – wyjście dla funkcji <code>tone()</code></td></tr><tr><td><strong>Brzęczyk pasywny (-)</strong></td><td><span class="pin-badge">GND</span></td><td>Wspólna szyna masy na płytce stykowej</td></tr><tr><td><strong>Przycisk tact switch (pin 1)</strong></td><td><span class="pin-badge">D2</span></td><td>Wejście z podciąganiem wewnętrznym (<code>INPUT_PULLUP</code>)</td></tr><tr><td><strong>Przycisk tact switch (pin 2)</strong></td><td><span class="pin-badge">GND</span></td><td>Wspólna szyna masy na płytce stykowej</td></tr><tr><td><strong>LED zielona – anoda (+)</strong></td><td><span class="pin-badge">D4</span></td><td>Szeregowo przez rezystor 330 Ω (rejestr niski)</td></tr><tr><td><strong>LED żółta – anoda (+)</strong></td><td><span class="pin-badge">D5</span></td><td>Szeregowo przez rezystor 330 Ω (rejestr średni)</td></tr><tr><td><strong>LED czerwona – anoda (+)</strong></td><td><span class="pin-badge">D6</span></td><td>Szeregowo przez rezystor 330 Ω (rejestr wysoki)</td></tr><tr><td><strong>LED (wszystkie) – katody (-)</strong></td><td><span class="pin-badge">GND</span></td><td>Wspólna szyna masy na płytce stykowej</td></tr></tbody></table></div>
+  <div class="mt-20"><div class="media-single"><figure class="media-frame media-frame--featured"><img src="assets/images/dalmierz-hcsr04-theremin-01.webp" width="1280" height="826" alt="Gotowy układ Ultradźwiękowego Theremina podłączony do Arduino UNO — dalmierz HC-SR04, brzęczyk pasywny, przycisk i trzy diody LED na płytce stykowej" loading="lazy" decoding="async"><span class="media-zoom-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></figure></div></div>
+</section>
+
+<section class="content-card">
+  <h2 class="section-heading">Kod C++</h2>
+  <div class="code-card"><div class="code-toolbar"><div class="code-toolbar-left"><div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-lang">Arduino IDE (C++)</span></div><button type="button" class="copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopiuj kod</span></button></div><pre><code>// Definicja pinów dalmierza HC-SR04
+const byte PIN_TRIG = 9;
+const byte PIN_ECHO = 10;
+
+// Definicja pinów brzęczyka pasywnego, przycisku i diod LED
+const byte PIN_BUZZER       = 8;
+const byte PIN_PRZYCISK     = 2;
+const byte PIN_LED_ZIELONA  = 4;
+const byte PIN_LED_ZOLTA    = 5;
+const byte PIN_LED_CZERWONA = 6;
+
+// Zakres gry dłonią [mm] (5 cm - 40 cm; milimetry zapewniają płynniejsze przejścia)
+const int DYSTANS_MIN_MM = 50;
+const int DYSTANS_MAX_MM = 400;
+
+// Zakres generowanych częstotliwości [Hz] (C4 - C6)
+const int TON_MIN_HZ = 262;
+const int TON_MAX_HZ = 1047;
+
+// Progi rejestrów dla diod LED [Hz]
+const int PROG_SREDNI_HZ = 500;
+const int PROG_WYSOKI_HZ = 750;
+
+// Parametry czasowe
+const unsigned long INTERWAL_POMIARU = 40;   // Częsty pomiar dla płynnej gry [ms]
+const unsigned long TIMEOUT_ECHO     = 5000; // Limit oczekiwania na echo [us] (~85 cm)
+
+unsigned long ostatniPomiar = 0;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(PIN_TRIG, OUTPUT);
+  pinMode(PIN_ECHO, INPUT);
+  digitalWrite(PIN_TRIG, LOW);
+
+  pinMode(PIN_BUZZER, OUTPUT);
+  pinMode(PIN_PRZYCISK, INPUT_PULLUP); // Wciśnięcie przycisku podaje stan LOW
+
+  pinMode(PIN_LED_ZIELONA, OUTPUT);
+  pinMode(PIN_LED_ZOLTA, OUTPUT);
+  pinMode(PIN_LED_CZERWONA, OUTPUT);
+
+  wyciszInstrument();
+}
+
+void loop() {
+  unsigned long aktualnyCzas = millis();
+
+  // Natychmiastowe wyciszenie po puszczeniu przycisku
+  if (digitalRead(PIN_PRZYCISK) == HIGH) {
+    wyciszInstrument();
+    return;
+  }
+
+  // Nieblokujący odczyt odległości i aktualizacja dźwięku co INTERWAL_POMIARU
+  if (aktualnyCzas - ostatniPomiar &gt;= INTERWAL_POMIARU) {
+    ostatniPomiar = aktualnyCzas;
+
+    int odlegloscMm = zmierzOdlegloscMm();
+
+    // Gra tylko wtedy, gdy dłoń znajduje się w strefie aktywnej (5-40 cm)
+    if (odlegloscMm &gt;= DYSTANS_MIN_MM &amp;&amp; odlegloscMm &lt;= DYSTANS_MAX_MM) {
+      // Im bliżej czujnika, tym wyższa częstotliwość dźwięku
+      int czestotliwosc = map(odlegloscMm, DYSTANS_MIN_MM, DYSTANS_MAX_MM, TON_MAX_HZ, TON_MIN_HZ);
+
+      tone(PIN_BUZZER, czestotliwosc);
+      aktualizujDiody(czestotliwosc);
+
+      Serial.print("Dystans: ");
+      Serial.print(odlegloscMm / 10.0, 1);
+      Serial.print(" cm | Ton: ");
+      Serial.print(czestotliwosc);
+      Serial.println(" Hz");
+    } else {
+      wyciszInstrument();
+    }
+  }
+}
+
+// Funkcja wykonująca pomiar i zwracająca odległość w milimetrach (-1 przy braku echa)
+int zmierzOdlegloscMm() {
+  digitalWrite(PIN_TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(PIN_TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(PIN_TRIG, LOW);
+
+  unsigned long czasImpulsu = pulseIn(PIN_ECHO, HIGH, TIMEOUT_ECHO);
+
+  if (czasImpulsu == 0) {
+    return -1;
+  }
+
+  // Przeliczenie czasu [us] na milimetry (prędkość dźwięku ~0.343 mm/us, droga w obie strony)
+  return (int)((czasImpulsu * 0.343) / 2.0);
+}
+
+// Wizualizacja aktualnego rejestru na diodach LED
+void aktualizujDiody(int czestotliwosc) {
+  zgasWszystkieDiody();
+
+  if (czestotliwosc &lt; PROG_SREDNI_HZ) {
+    digitalWrite(PIN_LED_ZIELONA, HIGH);
+  } else if (czestotliwosc &lt;= PROG_WYSOKI_HZ) {
+    digitalWrite(PIN_LED_ZOLTA, HIGH);
+  } else {
+    digitalWrite(PIN_LED_CZERWONA, HIGH);
+  }
+}
+
+// Wyłączenie dźwięku i wszystkich diod LED
+void wyciszInstrument() {
+  noTone(PIN_BUZZER);
+  zgasWszystkieDiody();
+}
+
+void zgasWszystkieDiody() {
+  digitalWrite(PIN_LED_ZIELONA, LOW);
+  digitalWrite(PIN_LED_ZOLTA, LOW);
+  digitalWrite(PIN_LED_CZERWONA, LOW);
+}</code></pre></div>
+</section>
+
+          <nav class="page-pager" aria-label="Nawigacja między zakładkami"><a class="pager-link" href="gra-rewolwerowiec.html"><span class="pager-label">&larr; Poprzednia zakładka</span><span class="pager-title">Gra rewolwerowiec</span></a><a class="pager-link pager-link--next" href="czujnik-ds18b20.html"><span class="pager-label">Następna zakładka &rarr;</span><span class="pager-title">Czujnik DS18B20</span></a></nav>
+        </article>
+        <aside class="toc-rail" id="tocRail" aria-label="Na tej stronie"><p class="toc-heading">Na tej stronie</p><ul class="toc-list" id="tocList"></ul></aside>
+      </main>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Wróć na górę strony" title="Wróć na górę">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="js/search-index.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

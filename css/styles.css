@@ -984,6 +984,44 @@ code:not(pre code) {
   transform: translateY(0);
 }
 
+/* Responsive Video Embed (YouTube) */
+.video-wrap {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0f172a;
+  box-shadow: var(--shadow-sm);
+}
+
+.video-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-caption,
+.content-card .video-caption {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.video-caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
 /* Layout & Spacing Utilities */
 .media-stack {
   display: flex;

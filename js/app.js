@@ -176,8 +176,8 @@
   const ARDUINO_FUNCS = new Set([
     "setup", "loop", "pinMode", "digitalWrite", "digitalRead", "analogWrite",
     "analogRead", "delay", "delayMicroseconds", "millis", "micros", "tone",
-    "noTone", "pulseIn", "random", "randomSeed", "Serial", "SoftwareSerial",
-    "EEPROM", "OneWire", "DallasTemperature", "Adafruit_NeoPixel"
+    "noTone", "pulseIn", "map", "constrain", "random", "randomSeed", "Serial",
+    "SoftwareSerial", "EEPROM", "OneWire", "DallasTemperature", "Adafruit_NeoPixel"
   ]);
 
   const ARDUINO_CONSTS = new Set([
